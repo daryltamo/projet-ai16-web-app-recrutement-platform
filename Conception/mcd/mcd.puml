@@ -1,0 +1,136 @@
+@startuml MTRecruiting
+
+skinparam groupInheritance 3
+
+abstract class User 
+
+User <|-- Candidate
+User <|-- Recruiter
+User <|-- Administrator
+
+Candidate "0..*" -- "1..2" JobOffer : applies for>
+Candidate "1..2" -- "1..*" Application : has >
+Administrator "1..1"-- "1..*" Recruiter : validates >
+Organisation *-- "1..*" Recruiter : employes >
+JobOffer "1..*" -- "1..*" JobDescrip : is attached to >
+Organisation *-- "1..*" JobDescrip
+Recruiter "1..1" - "1..*" JobOffer : publishes >
+Recruiter "1..1" - "1..*" Candidate : recruits >
+
+class User{
+email : VARCHAR {key}
+password : VARCHAR 
+name : VARCHAR
+surname : VARCHAR
+phone_number : INT
+date_creation_account : DATE
+status : Status
+}
+
+class Candidate{
+
+}
+
+note top of Candidate
+    Un candidat peut modifier son dossier ou compléter sa candidature tant que l'offre est encore disponible.
+end note
+
+class Organisation{
+siren : INT {key}
+name : VARCHAR
+assos_type : Assos
+registered_office : VARCHAR 
+}
+
+class Recruiter{
+
+}
+
+note top of Recruiter
+    Les offres d'emploi sont éditées uniquement par des recruteurs qui peuvent aussi étendre leur durée de validité.
+end note
+
+note "Les recruteurs de l'organisation utilisent le formulaire qui permet de joindre une organisation existante. L'ajout d'organisation se fait via un formulaire et est validé par l'administrateur" as N1
+
+class Administrator{
+
+}
+
+note "L'administrateur est le seul qui peut donner les droits d'administration sur la plateforme à un compte." as N2
+
+class JobOffer{
+num : INT {key}
+job_offer_state : StateJobOffer
+validity_date : DATE
+indication : VARCHAR
+num_docs_req : INT
+}
+
+note right of JobOffer::indication
+    Une indication (text) sur la liste des pièces démandées dans le dossier de candidature
+end note
+
+class JobDescrip{
+title : VARCHAR
+job_status : JobStatus
+line_manager : VARCHAR
+job_type : JobType
+location : VARCHAR
+pace : VARCHAR
+salary_range : INTERVAL
+description : TEXT
+}
+
+note right of JobDescrip::pace
+    ex. ; 35 heures/semaine, télétravail possible, etc
+end note
+
+note left of JobDescrip::description
+    missions et activités, compétences attendues, etc
+end note 
+
+class Application{
+id : INT {key}
+application_date : DATE
+docs_in_file : Docs
+}
+
+
+enum Status{
+active
+non_active
+}
+
+enum Assos{
+association
+Eurl
+Sarl
+SASU
+}
+
+enum StateJobOffer{
+not_published
+published
+expired    
+}
+
+enum JobStatus{
+manager
+supervisor
+}
+
+enum JobType{
+cybersecurity
+IT
+}
+
+enum Docs{
+cv
+cover_letter
+id
+photo
+diploma
+}
+
+
+@enduml
