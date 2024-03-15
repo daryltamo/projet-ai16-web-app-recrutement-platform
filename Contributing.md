@@ -1,8 +1,10 @@
 - Authors:
-  - Ruben Mougoué Njietcheu Sieshieyo
+  - Ruben Mougouï¿½ Njietcheu Sieshieyo
     - mail: ruben.mougoue-njietcheu-sieshieyo@etu.utc.fr
   - Emmanuel Daryl Simo Tamo
     - mail: emmanuel-daryl.simo-tamo@etu.utc.fr
+  - Mathieu Fernandes
+    -mail: mathieu.fernandes@etu.utc.fr
 - Reviewers:
   - Ahmed Lounis
     - mail: ahmed.lounis@hds.utc.fr
