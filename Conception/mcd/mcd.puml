@@ -8,14 +8,19 @@ User <|-- Candidate
 User <|-- Recruiter
 User <|-- Administrator
 
-Candidate "0..*" -- "1..2" JobOffer : applies for>
-Candidate "1..2" -- "1..*" Application : has >
+Candidate "0..*" -- "0..*" JobOffer
+(Candidate, JobOffer) .. Application
 Administrator "1..1"-- "1..*" Recruiter : validates >
 Organisation *-- "1..*" Recruiter : employes >
-JobOffer "1..*" -- "1..*" JobDescrip : is attached to >
+Organisation "0..*" -- "0..*" Recruiter
+(Organisation, Recruiter) .. Demande
+Demande "0..*" -- "1..1" Administrator : validates <
+JobOffer "0..*" -- "1..1" JobDescrip : is attached to >
 Organisation *-- "1..*" JobDescrip
 Recruiter "1..1" - "1..*" JobOffer : publishes >
 Recruiter "1..1" - "1..*" Candidate : recruits >
+Recruiter "0..*" - "0..*" JobOffer : edits >
+
 
 class User{
 email : VARCHAR {key}
@@ -36,7 +41,8 @@ note top of Candidate
 end note
 
 class Organisation{
-siren : INT {key}
+id : INT {key}
+siren : VARCHAR
 name : VARCHAR
 assos_type : Assos
 registered_office : VARCHAR 
@@ -46,11 +52,6 @@ class Recruiter{
 
 }
 
-note top of Recruiter
-    Les offres d'emploi sont éditées uniquement par des recruteurs qui peuvent aussi étendre leur durée de validité.
-end note
-
-note "Les recruteurs de l'organisation utilisent le formulaire qui permet de joindre une organisation existante. L'ajout d'organisation se fait via un formulaire et est validé par l'administrateur" as N1
 
 class Administrator{
 
@@ -93,6 +94,10 @@ class Application{
 id : INT {key}
 application_date : DATE
 docs_in_file : Docs
+}
+
+class Demande{
+id : INT {key}
 }
 
 
