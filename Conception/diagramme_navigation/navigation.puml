@@ -1,0 +1,40 @@
+@startuml "MT_Recruiting_Site_Navigation_Diagram"
+(*) --> "Page d'acceuil\n\n"
+
+if "Je suis admin ?" then
+  --> [non] if "J'ai un compte ?" then
+              --> [oui] "Page de\nconnexion\n"
+              if "Candidat ou Recruteur ?" then
+                --> [Candidat] "Page d'accueil\ncandidat\n"
+                --> ===B2===
+                ===B2=== --> "Page de gestion\nd'affichage des offres\n"
+                ===B2=== --> "Page de gestion\ndes candidatures\n"
+                ===B2=== --> "Page de gestion\nde candidature à une offre\n"
+                ===B2=== --> "Page Devenir\nRecruteur\n"
+                --> if "L'organisation existe ?" then
+                      --> [oui] "Page de demande\nd'attribution d'une\norganisation"
+                    else
+                      --> [non] "Formulaire\nde création\nd'une organisation\n"
+                    endif
+              else
+                --> [Recruteur] "Page d'accueil\nrecruteur\n"
+                --> ===B3===
+                ===B3=== --> "Page de gestion\ndes candidatures\naux offres\n"
+                ===B3=== --> "Page de gestion\ndes offres\n"
+                ===B3=== --> "Page de création\nd'une nouvelle offre\n"
+                
+              endif
+            else
+              --> [non] "Page de\ncréation\nde compte\n"
+            endif
+  
+else
+  --> [oui] "Page d'accueil\nAdmin\n"
+  --> ===B1===
+  ===B1=== --> "Page de gestion\ndes utilistateurs\n"
+  ===B1=== --> "Page de gestion\ndes organisations\n"
+  ===B1=== --> "Page de gestion\ndes recruteur\n"
+  
+endif
+
+@enduml

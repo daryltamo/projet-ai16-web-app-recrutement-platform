@@ -1,4 +1,4 @@
-@startuml MTRecruiting
+@startuml "MTRecruiting_Use_Case_Diagram"
 
 left to right direction
 skinparam packageStyle rectangle
@@ -13,7 +13,7 @@ user <|-- recruiter
 recruiter <|-- admin
 
 rectangle "MTRecruiting" {
-    usecase "Filtrer" as filter
+    usecase "Filtrer les offres" as filterOffers
     usecase "Créer \nun compte" as createAccount
     usecase "Gérer\n des offres" as manageOffers
     usecase "Candidater à\n une offre" as applyToAnOffer
@@ -23,7 +23,7 @@ rectangle "MTRecruiting" {
     usecase "S'authentifier" as authenticate
     usecase "Demander l'ajout \nd'une organisation" as createAngOrganisationCreationRequest
     usecase "Gérer les comptes" as manageAccounts
-
+    usecase "Valider l'ajout d'une organisation" as acceptAnOrganizationCreationRequest
     'listOffers .> authenticate : include
     listOffers --> authenticate #line.dashed : include
     manageOffers --> authenticate #line.dashed : include
@@ -33,14 +33,16 @@ rectangle "MTRecruiting" {
     createAngOrganisationCreationRequest --> authenticate #line.dashed : include
     manageAccounts --> authenticate #line.dashed : include
 
-    'listOffers .> filter : extends
-    listOffers --> filter #line.dashed : extends
+    'listOffers .> filterOffers : extends
+    listOffers --> filterOffers #line.dashed : extends
 }
 
 ' Précisions sur les comportements de certains cas utilisation
-note right of filter : filtrer par\nlieu, titre,\ntype de poste, etc.
-note left of createAccount : notification par\ne-mail une fois\nle compte créé
-note left of createAngOrganisationCreationRequest : la demande\nse fait via\nun formulaire à\nvérifier par l'admin
+note left of manageAccounts: Donner des privilèges\nà un compte\nValider un compte\nSupprimer un compte\nActiver un compte\nDésactiver un compte
+note right of manageOffers: Modifier une offre\nSupprimer une offre\nAjouter une offre
+note right of filterOffers : filtrer par\nlieu, titre,\ntype de poste, etc.
+note right of createAccount : notification par\ne-mail une fois\nle compte créé
+note left of createAngOrganisationCreationRequest : La demande\nse fait via\nun formulaire à\nvérifier par l'admin
 
 user --> createAccount
 
@@ -53,34 +55,32 @@ recruiter --> downloadApplicantsFiles
 recruiter --> createAngOrganisationCreationRequest
 
 admin --> manageAccounts
+admin --> acceptAnOrganizationCreationRequest
 
+' rectangle "Gérer les comptes" {
+'     usecase "Valider un compte" as validateAccount
+'     usecase "Activer \nun compte" as activateAccount
+'     usecase "Désactiver \nun compte" as deactivateAccount
+'     usecase "Supprimer un compte" as deleteAccount
+'     usecase "Donner les droits\nd'admin à un compte" as giveAdminRights
+'     usecase "Valider l'ajout d'une organisation" as validateAnOrganisationCreationRequest
+' }
 
-rectangle "Gérer les comptes" {
-    usecase "Valider un compte" as validateAccount
-    usecase "Activer \nun compte" as activateAccount
-    usecase "Désactiver \nun compte" as deactivateAccount
-    usecase "Supprimer un compte" as deleteAccount
-    usecase "Donner les droits\nd'admin à un compte" as giveAdminRights
-    usecase "Valider l'ajout d'une organisation" as validateAnOrganisationCreationRequest
+' admin --> validateAccount
+' admin --> activateAccount
+' admin --> deactivateAccount
+' admin --> giveAdminRights
+' admin --> validateAnOrganisationCreationRequest
+' admin --> deleteAccount
 
-}
+' rectangle "Gérer les offres" {
+'     usecase "Ajouter une offre" as addAnOffer
+'     usecase "Modifier une offre" as modifyAnOffer
+'     usecase "Supprimer une offre" as deleteAnOffer
+' }
 
-admin --> validateAccount
-admin --> activateAccount
-admin --> deactivateAccount
-admin --> giveAdminRights
-admin --> validateAnOrganisationCreationRequest
-admin --> deleteAccoun
-
-rectangle "Gérer les offres" {
-    usecase "Ajouter une offre" as addAnOffer
-    usecase "Modifier une offre" as modifyAnOffer
-    usecase "Supprimer une offre" as deleteAnOffer
-}
-
-recruiter --> addAnOffer
-recruiter --> modifyAnOffer
-recruiter --> deleteAnOffer
-
+' recruiter --> addAnOffer
+' recruiter --> modifyAnOffer
+' recruiter --> deleteAnOffer
 
 @enduml
