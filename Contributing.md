@@ -1,5 +1,5 @@
 - Authors:
-  - Ruben Mougou� Njietcheu Sieshieyo
+  - Ruben Mougoue Njietcheu Sieshieyo
     - mail: ruben.mougoue-njietcheu-sieshieyo@etu.utc.fr
   - Emmanuel Daryl Simo Tamo
     - mail: emmanuel-daryl.simo-tamo@etu.utc.fr
