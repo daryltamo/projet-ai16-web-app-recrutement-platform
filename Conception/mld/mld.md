@@ -1,5 +1,6 @@
 # Modèle Logique de Données
 
+
 ## Héritage par classe mère
 
 - Utilisateur(#id, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut, t:{Utilisateur, Administrateur, Recruteur, Candidat}) avec t, email, mot_de_passe NOT NULL
@@ -39,7 +40,8 @@
 
 - Edite(#recruteur=>Recruteur, #offre_demploi=>OffreDemploi)
 
-- Demande(#id, #organisation=> Organisation, #recruteur=> Recruteur, #admin=>Administrateur)
+- Demande(#id, #organisation=> Organisation, #recruteur=> Recruteur, #admin=>Administrateur, type_demande:[demande_ajout_organisation, demande_joindre_organisation])
+
 
 
 # Dépendances Fonctionnelles Elementaires et Normalisation Formelle
@@ -62,6 +64,6 @@ EstAttachee : Ø
 
 Edite : Ø
 
-Demande : Ø 
+Demande : (id, organisation, recruiter, admin) -> type_demande:[demande_ajout_organisation, demande_joindre_organisation]
 
 La normalisation est en 3NF
