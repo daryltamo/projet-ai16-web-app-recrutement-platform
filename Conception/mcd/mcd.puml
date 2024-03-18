@@ -99,6 +99,7 @@ pièces_dossier : Docs
 
 class Demande{
 id : INT {key}
+type_demande : TypeDemande
 }
 
 
@@ -136,6 +137,11 @@ lettreDeMotivation
 id
 photo
 diplome
+}
+
+enum TypeDemande{
+demande_ajout_organisation
+demande_joindre_organisation
 }
 
 
