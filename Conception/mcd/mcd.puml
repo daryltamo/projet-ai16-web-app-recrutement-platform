@@ -2,103 +2,110 @@
 
 skinparam groupInheritance 3
 
-abstract class User 
+abstract class Utilisateur
 
-User <|-- Candidate
-User <|-- Recruiter
-User <|-- Administrator
+Utilisateur <|-- Candidat
+Utilisateur <|-- Recruteur
+Utilisateur <|-- Administrateur
 
-Candidate "0..*" -- "1..2" JobOffer : applies for>
-Candidate "1..2" -- "1..*" Application : has >
-Administrator "1..1"-- "1..*" Recruiter : validates >
-Organisation *-- "1..*" Recruiter : employes >
-JobOffer "1..*" -- "1..*" JobDescrip : is attached to >
-Organisation *-- "1..*" JobDescrip
-Recruiter "1..1" - "1..*" JobOffer : publishes >
-Recruiter "1..1" - "1..*" Candidate : recruits >
+Candidat "0..*" -- "0..*" OffreDemploi
+(Candidat, OffreDemploi) .. Candidature
+Administrateur "1..1"-- "0..*" Recruteur : valide >
+Organisation *-- "1..*" Recruteur : emploie >
+Organisation "0..*" -- "0..*" Recruteur
+(Organisation, Recruteur) .. Demande
+Demande "0..*" -- "1..1" Administrateur : valide <
+OffreDemploi "0..*" -- "1..*" FicheDePoste : est attacheé >
+Organisation *-- "1..*" FicheDePoste 
+Recruteur "1..1" - "0..*" OffreDemploi : publie >
+Recruteur "1..1" - "1..*" Candidat : recruite >
+Recruteur "0..*" - "0..*" OffreDemploi : edite >
 
-class User{
-email : VARCHAR {key}
-password : VARCHAR 
-name : VARCHAR
-surname : VARCHAR
-phone_number : INT
-date_creation_account : DATE
-status : Status
+
+class Utilisateur{
+id : INT {key}
+email : VARCHAR 
+mot_de_passe : VARCHAR 
+nom : VARCHAR
+prénom : VARCHAR
+num_téléphone : INT
+date_création_compte : DATE
+statut : Statut
 }
 
-class Candidate{
+class Candidat{
 
 }
 
-note top of Candidate
+note top of Candidat
     Un candidat peut modifier son dossier ou compléter sa candidature tant que l'offre est encore disponible.
 end note
 
 class Organisation{
-siren : INT {key}
-name : VARCHAR
-assos_type : Assos
-registered_office : VARCHAR 
+id : INT {key}
+siren : VARCHAR
+nom : VARCHAR
+type_assos : Assos
+siège_social : VARCHAR 
 }
 
-class Recruiter{
+class Recruteur{
 
 }
 
-note top of Recruiter
-    Les offres d'emploi sont éditées uniquement par des recruteurs qui peuvent aussi étendre leur durée de validité.
-end note
 
-note "Les recruteurs de l'organisation utilisent le formulaire qui permet de joindre une organisation existante. L'ajout d'organisation se fait via un formulaire et est validé par l'administrateur" as N1
-
-class Administrator{
+class Administrateur{
 
 }
 
 note "L'administrateur est le seul qui peut donner les droits d'administration sur la plateforme à un compte." as N2
 
-class JobOffer{
+class OffreDemploi{
 num : INT {key}
-job_offer_state : StateJobOffer
-validity_date : DATE
+etat : EtatOffreDemploi
+date_validité : DATE
 indication : VARCHAR
 num_docs_req : INT
 }
 
-note right of JobOffer::indication
+note right of OffreDemploi::indication
     Une indication (text) sur la liste des pièces démandées dans le dossier de candidature
 end note
 
-class JobDescrip{
-title : VARCHAR
-job_status : JobStatus
-line_manager : VARCHAR
-job_type : JobType
-location : VARCHAR
-pace : VARCHAR
-salary_range : INTERVAL
+class FicheDePoste{
+intitulé : VARCHAR
+statut_poste : StatutPoste
+resp_hierarch : VARCHAR
+type_métier : TypeMetier
+lieu_mission: VARCHAR
+rythme : VARCHAR
+fourchette_salaire : INTERVAL
 description : TEXT
 }
 
-note right of JobDescrip::pace
+note right of FicheDePoste::rythme
     ex. ; 35 heures/semaine, télétravail possible, etc
 end note
 
-note left of JobDescrip::description
+note left of FicheDePoste::description
     missions et activités, compétences attendues, etc
 end note 
 
-class Application{
+class Candidature{
 id : INT {key}
-application_date : DATE
-docs_in_file : Docs
+date_candidature : DATE
+pièces_dossier : Docs
+}
+
+class Demande{
+id : INT {key}
+type_demande : TypeDemande
 }
 
 
-enum Status{
-active
-non_active
+enum Statut{
+actif
+non_actif
 }
 
 enum Assos{
@@ -108,28 +115,33 @@ Sarl
 SASU
 }
 
-enum StateJobOffer{
-not_published
-published
-expired    
+enum EtatOffreDemploi{
+non_publié
+publié
+expiré    
 }
 
-enum JobStatus{
-manager
-supervisor
+enum StatutPoste{
+cadre
+ETAM
 }
 
-enum JobType{
-cybersecurity
+enum TypeMetier{
+cybersecurité
 IT
 }
 
 enum Docs{
 cv
-cover_letter
+lettreDeMotivation
 id
 photo
-diploma
+diplome
+}
+
+enum TypeDemande{
+demande_ajout_organisation
+demande_joindre_organisation
 }
 
 
