@@ -22,21 +22,21 @@
 
 ## Héritage par classes filles
 
-- Recruteur(#id, #organisation=>Organisation, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut, admin=>Administrateur)
+- Recruteur(#id, #organisation=>Organisation, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut, admin=>Administrateur) avec email, mot_de_passe, nom, prénom NOT NULL
 
-- Administrateur(#id, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut)
+- Administrateur(#id, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut) avec email, mot_de_passe, nom, prénom NOT NULL
 
-- Candidat(#id, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut, recruteur=>Recruteur)
+- Candidat(#id, email, mot_de_passe, nom, prénom, num_téléphone, date_création_compte, statut, recruteur=>Recruteur) avec email, mot_de_passe, nom, prénom NOT NULL
 
-- Organisation(#id, siren, nom, siège_social, type_assos:[association, Eurl, Sarl, SASU]) avec siren UNIQUE
+- Organisation(#id, siren, nom, siège_social, type_assos:[association, Eurl, Sarl, SASU]) avec siren UNIQUE, nom NOT NULL
 
-- OffreDemploi(#num, date_validité, indication, num_docs_req, job_offer_state:[non_publié, publié, expiré])
+- OffreDemploi(#num, date_validité, indication, num_docs_req, etat:[non_publié, publié, expiré])
 
 - FicheDePoste(#intitulé, #organisation=>Organisation, statut_poste:[cadre, ETAM], resp_hierarch, type_métier:[cybersecurité, IT], lieu_mission, rythme, fourchette_salaire, description)
 
-- Candidature(#id, #candidat=>Candidature, #offreDemploi=>OffreDemploi, date_candidature, pièces_dossier)
+- Candidature(#id, #candidat=>Candidat, #offreDemploi=>OffreDemploi, date_candidature, pièces_dossier)
 
-- EstAttachee(#offre_emploi=>OffreDemploi, #fiche_poste=>FicheDePoste)
+- EstAttachee(#offre_emploi=>OffreDemploi, #fiche_poste_int=>FicheDePoste(intitulé), #fiche_poste_org(organisation))
 
 - Edite(#recruteur=>Recruteur, #offre_demploi=>OffreDemploi)
 
