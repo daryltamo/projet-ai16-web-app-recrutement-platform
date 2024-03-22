@@ -9,8 +9,8 @@ actor RECRUTEUR as recruiter
 actor ADMINISTRATEUR as admin
 
 user <|-- candidate
-user <|-- recruiter
-recruiter <|-- admin
+user <|-- admin
+candidate <|-- recruiter
 
 rectangle "MTRecruiting" {
     usecase "Filtrer les offres" as filterOffers
@@ -46,6 +46,7 @@ note left of createAngOrganisationCreationRequest : La demande\nse fait via\nun 
 
 user --> createAccount
 
+candidate --> applyToAnOffer
 candidate --> listOffers
 candidate --> authenticate
 
