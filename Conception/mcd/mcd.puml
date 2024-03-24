@@ -1,86 +1,68 @@
 @startuml MTRecruiting
 
-skinparam groupInheritance 3
-
-abstract class Utilisateur
-
-Utilisateur <|-- Candidat
-Utilisateur <|-- Recruteur
-Utilisateur <|-- Administrateur
-
-Candidat "0..*" -- "0..*" OffreDemploi
-(Candidat, OffreDemploi) .. Candidature
-Administrateur "1..1"-- "0..*" Recruteur : valide >
-Organisation *-- "1..*" Recruteur : emploie >
-Organisation "0..*" -- "0..*" Recruteur
-(Organisation, Recruteur) .. Demande
-Demande "0..*" -- "1..1" Administrateur : valide <
-OffreDemploi "0..*" -- "1..*" FicheDePoste : est attacheé >
-Organisation *-- "1..*" FicheDePoste 
-Recruteur "1..1" - "0..*" OffreDemploi : publie >
-Recruteur "1..1" - "1..*" Candidat : recruite >
-Recruteur "0..*" - "0..*" OffreDemploi : edite >
-
+skinparam class {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
 
 class Utilisateur{
-id : INT {key}
-email : VARCHAR 
-mot_de_passe : VARCHAR 
-nom : VARCHAR
-prénom : VARCHAR
-num_téléphone : INT
-date_création_compte : DATE
-statut : Statut
+    + id_utilisateur : INTEGER {key}
+    + email : VARCHAR 
+    + mot_de_passe : VARCHAR 
+    + nom : VARCHAR
+    + prénom : VARCHAR
+    + num_téléphone : INTEGER
+    + date_création_compte : DATE
+    + statut : Statut
 }
 
 class Candidat{
 
 }
 
-note top of Candidat
-    Un candidat peut modifier son dossier ou compléter sa candidature tant que l'offre est encore disponible.
+note top
+        Un candidat peut modifier son dossier ou compléter sa candidature tant que l'offre est encore disponible.
 end note
 
 class Organisation{
-id : INT {key}
-siren : VARCHAR
-nom : VARCHAR
-type_assos : Assos
-siège_social : VARCHAR 
+    + siren : VARCHAR {KEY}
+    + nom : VARCHAR
+    + type_assos : Assos
+    + siège_social : VARCHAR 
 }
 
 class Recruteur{
-
 }
 
-
-class Administrateur{
-
-}
-
-note "L'administrateur est le seul qui peut donner les droits d'administration sur la plateforme à un compte." as N2
-
-class OffreDemploi{
-num : INT {key}
-etat : EtatOffreDemploi
-date_validité : DATE
-indication : VARCHAR
-num_docs_req : INT
-}
-
-note right of OffreDemploi::indication
-    Une indication (text) sur la liste des pièces démandées dans le dossier de candidature
+note left
+        Le recruteur qui edite une offre doit appartenir à la meme organisation que celui qui à publier l'offre
 end note
 
+class Administrateur{
+}
+
+note right
+        L'administrateur est le seul qui peut donner les droits d'administration sur la plateforme à un compte.
+end note
+
+class OffreDemploi{
+    + num : INTEGER {key}
+    + etat : EtatOffreDemploi
+    + date_validité : DATE
+    + indication : VARCHAR
+    + num_docs_req : INTEGER
+}
+
 class FicheDePoste{
-intitulé : VARCHAR
-statut_poste : StatutPoste
-resp_hierarch : VARCHAR
-type_métier : TypeMetier
-lieu_mission: VARCHAR
-rythme : VARCHAR
-fourchette_salaire : INTERVAL
-description : TEXT
+    + intitulé : VARCHAR {KEY}
+    + statut_poste : StatutPoste
+    + resp_hierarch : VARCHAR
+    + type_métier : TypeMetier
+    + lieu_mission: VARCHAR
+    + rythme : VARCHAR
+    + fourchette_salaire : INTERVAL
+    + description : TEXT
 }
 
 note right of FicheDePoste::rythme
@@ -92,57 +74,75 @@ note left of FicheDePoste::description
 end note 
 
 class Candidature{
-id : INT {key}
-date_candidature : DATE
-pièces_dossier : Docs
+    + date_candidature : DATE
+}
+
+class PiècesJointes{
+    + id_pièce_jointe : INTEGER {KEY}
+    + pièce_dossier : TypePiècesJointes
 }
 
 class Demande{
-id : INT {key}
-type_demande : TypeDemande
+    + type_demande : TypeDemande
 }
 
-
 enum Statut{
-actif
-non_actif
+    actif
+    non_actif
 }
 
 enum Assos{
-association
-Eurl
-Sarl
-SASU
+    association
+    Eurl
+    Sarl
+    SASU
 }
 
 enum EtatOffreDemploi{
-non_publié
-publié
-expiré    
+    non_publié
+    publié
+    expiré    
 }
 
 enum StatutPoste{
-cadre
-ETAM
+    cadre
+    ETAM
 }
 
 enum TypeMetier{
-cybersecurité
-IT
+    cybersecurité
+    IT
 }
 
-enum Docs{
-cv
-lettreDeMotivation
-id
-photo
-diplome
+enum TypePiècesJointes{
+    cv
+    lettreDeMotivation
+    id
+    photo
+    diplome
 }
 
 enum TypeDemande{
-demande_ajout_organisation
-demande_joindre_organisation
+    demande_ajout_organisation
+    demande_joindre_organisation
 }
 
+Candidat "0..*" -- "0..*" OffreDemploi
+(Candidat, OffreDemploi) .. Candidature
+Organisation *-- "0..*" Recruteur : emploie >
+Organisation "0..*" -- "0..*" Recruteur
+(Organisation, Recruteur) .. Demande
+Demande "0..*" -- "1..1" Administrateur : valide <
+OffreDemploi "0..*" -- "1..1" FicheDePoste : est attacheé >
+Organisation *-- "0..*" FicheDePoste 
+Recruteur "1..1" - "1..*" Candidat : recruite >
+Recruteur "1..*" - "0..*" OffreDemploi : gère >
+Candidature o-- "0..*" PiècesJointes
+Candidat "0..*" -- "0..*" Organisation
+(Candidat, Organisation) .. Demande 
+
+Utilisateur <|-- Candidat
+Utilisateur <|-- Recruteur
+Utilisateur <|-- Administrateur
 
 @enduml
