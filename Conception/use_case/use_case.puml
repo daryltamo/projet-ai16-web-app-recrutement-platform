@@ -85,3 +85,4 @@ admin --> acceptAnOrganizationCreationRequest
 ' recruiter --> deleteAnOffer
 
 @enduml
+
