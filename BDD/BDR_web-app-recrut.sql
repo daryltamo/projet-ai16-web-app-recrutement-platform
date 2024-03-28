@@ -46,18 +46,18 @@ CREATE TABLE FicheDePoste (
 
 -- Création de la table Candidature
 CREATE TABLE Candidature (
-    id_candidature SERIAL PRIMARY KEY,
+    --- id_candidature SERIAL PRIMARY KEY,
     candidat INTEGER REFERENCES Utilisateur(id_utilisateur),
     offre_demploi INTEGER REFERENCES OffreDemploi(num),
     date_candidature DATE,
-    CONSTRAINT unique_candidature UNIQUE (candidat, offre_demploi)
+    PRIMARY KEY(candidat, offre_demploi)
 );
 
 -- Création de la table PiècesJointes
 CREATE TABLE PiècesJointes (
     id_pièce_jointe SERIAL PRIMARY KEY,
-    candidature_candidat INTEGER REFERENCES Candidature(id),
-    candidature_offre_demploi INTEGER REFERENCES Candidature(id),
+    candidature_candidat INTEGER REFERENCES Candidature(candidat),
+    candidature_offre_demploi INTEGER REFERENCES Candidature(offre_demploi),
     chemin VARCHAR
 );
 
