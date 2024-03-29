@@ -1,5 +1,5 @@
 @startuml "MT_Recruiting_Site_Navigation_Diagram"
-(*) --> "Page d'acceuil\n\n"
+(*) --> "Page d'accueil\n\n"
 
 if "Je suis admin ?" then
   --> [non] if "J'ai un compte ?" then
@@ -10,6 +10,7 @@ if "Je suis admin ?" then
                 ===B2=== --> "Page de gestion\nd'affichage des offres\n"
                 ===B2=== --> "Page de gestion\ndes candidatures\n"
                 ===B2=== --> "Page de gestion\nde candidature à une offre\n"
+                ===B2=== --> "Page de profil\ncandidat\n"
                 ===B2=== --> "Page Devenir\nRecruteur\n"
                 --> if "L'organisation existe ?" then
                       --> [oui] "Page de demande\nd'attribution d'une\norganisation"
@@ -22,6 +23,8 @@ if "Je suis admin ?" then
                 ===B3=== --> "Page de gestion\ndes candidatures\naux offres\n"
                 ===B3=== --> "Page de gestion\ndes offres\n"
                 ===B3=== --> "Page de création\nd'une nouvelle offre\n"
+                ===B3=== --> "Page d'édition\nd'une nouvelle\n fiche de poste"
+                ===B3=== --> "Page de profil\nrecruteur\n"
                 
               endif
             else
@@ -34,6 +37,7 @@ else
   ===B1=== --> "Page de gestion\ndes utilistateurs\n"
   ===B1=== --> "Page de gestion\ndes organisations\n"
   ===B1=== --> "Page de gestion\ndes recruteur\n"
+  ===B1=== --> "Page de profil\nadmin\n"
   
 endif
 
