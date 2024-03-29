@@ -1,0 +1,70 @@
+@font-face {
+    font-family: Kanit-Regular;
+    src: url(../fonts/Kanit-Regular.ttf);
+}
+
+@font-face {
+    font-family: Kanit-Bold;
+    src: url(../fonts/Kanit-Bold.ttf);
+}
+
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Kanit;
+    justify-content: center;
+    align-items: center;
+}
+
+header {
+    background-color: #0074D9;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+nav {
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav, a{
+    text-decoration: none;
+    font-family: Kanit-Bold;
+    color: white;
+    font-size: larger;
+    margin-left: 15px;
+}
+
+ul {
+    margin-right: 10%;
+    list-style-type: none;
+    font-family: Kanit-Bold;
+    color: black;
+    font-size: 36px;
+}
+
+h1 {
+    text-align: center;
+    font-family: Kanit-Bold;
+    color: black;
+    font-size: 120px;
+    margin-left: 5%;
+}
+
+.deconnexion {
+    color: #f7483b;
+}
+
+.disposition_horizontale {
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+}
+
+.disposition_verticale {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+}
