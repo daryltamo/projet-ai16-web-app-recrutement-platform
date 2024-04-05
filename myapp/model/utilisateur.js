@@ -1,7 +1,7 @@
 var db = require('./db.js');
 module.exports = {
     read: function (email, callback) {
-        sql_query =  "select * from utilisateur where email= ?"
+        sql_query =  "select * from utilisateur where email= ?";
         db.query(sql_query, email, function (err, results) {
             if (err) throw err;
             callback(results);
@@ -28,8 +28,13 @@ module.exports = {
         });
     },
 
-    creat: function (email, nom, prenom, mot_de_passe, type_utilisateur, callback) {
-        //todo
+    create: function (email, nom, prenom, mot_de_passe, type_utilisateur, num_telephone, date_creation, statut, organisation, callback) {
+        sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation, statut, organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)"
+        rows = db.query(sql_query, email, nom, prenom, mot_de_passe, type_utilisateur, num_telephone, date_creation, statut, organisation, function(err, results){
+            if (err) throw err;
+        }
         return false;
     }
+
+    
 }
