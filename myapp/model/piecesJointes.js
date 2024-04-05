@@ -1,35 +1,57 @@
 var db = require('./db.js');
 module.exports = {
     read: function (id_piece_jointe, callback) {
-        sql_query = "select * from piecesJointes where id_piece_jointe= ?";
-        db.query(sql_query, id_piece_jointe, function (err, results) {
+        sql_query = "SELECT * FROM piecesJointes WHERE id-piece_jointe= ?";
+        
+        rows = db.query(sql_query, id_piece_jointe, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
+
     readall: function (callback) {
-        sql_query
-        db.query("select * from pieceJointes", function (err, results) {
+        sql_query = "SELECT * FROM piecesJointes";
+
+        rows = db.query(sql_query, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
-    areValid: function (email, password, callback) {
-        sql = "SELECT pwd FROM USERS WHERE email = ?";
-        rows = db.query(sql, email, function (err, results) {
+
+    create: function (id_piece_jointe, id_candidat, num_offre, chemin_fichier, callback) {
+        sql_query = "INSERT INTO piecesJointes (id-piece_jointe, candidature_candidat, candidature_offre_demploi, chemin) VALUES (?, ?, ?, ?)";
+
+        db.query(sql_query, id_piece_jointe, id_candidat, num_offre, chemin_fichier, function(err, results){
             if (err) throw err;
-            if (rows.length == 1 && rows[0].pwd === password) {
-                callback(true)
-            } else {
-                callback(false);
-            }
+            callback(results);
         });
+        //todo
+        
     },
 
-    creat: function (email, nom, prenom, pwd, type, callback) {
-        //todo
-        return false;
-    }
+    update: function (id_piece_jointe, id_candidat, num_offre, chemin_fichier, callback) {
+        sql_query = "UPDATE piecesJointes  SET candidaure_candidat= ?, candidature_offre_demploi = ?, chemin= ? WHERE id-piece_jointe = ?";
+        
+        db.query(sql_query, id_candidat, num_offre, chemin_fichier, id_piece_jointe, function(err, results){
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+        // Est-ce la bonne façon d'ajouter des données
+        // dans une table où la clé primaire est auto incrémentale ?
+
+    },
+
+    delete: function (id_piece_jointe, callback) {
+        sql_query = "DELETE FROM piecesJointes WHERE id-piece_jointe= ?";
+
+        db.query(sql_query, id_piece_jointe, function(err, results){
+            if (err) throw err;
+            callback(results);
+        });
+
+    },
+
 }

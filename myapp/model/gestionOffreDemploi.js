@@ -1,34 +1,47 @@
 var db = require('./db.js');
 module.exports = {
-    read: function (email, callback) {
-
-        db.query("select * from gestionOffreDemploi where email= ?",email, function (err, results) {
+    read: function (id_recruteur, num_offre, callback) {
+        sql_query = "SELECT * FROM gestionOffreDemploi WHERE recruteur= ? AND  num_offre_demploi= ?";
+        db.query(sql_query, id_recruteur, num_offre, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
+
     readall: function (callback) {
-        db.query("select * from gestionOffreDemploi", function (err, results) {
+        sql_query = "SELECT * FROM gestionOffreDemploi";
+        db.query(sql_query, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
-    areValid: function (email, password, callback) {
-        sql = "SELECT pwd FROM USERS WHERE email = ?";
-        rows = db.query(sql, email, function (err, results) {
+
+    create:  function (id_recruteur, num_offre, callback){
+        sql_query = "INSERT INTO gestionOffreDemploi (recruteur, num_offre_demploi) VALUES (?, ?)";
+        db.query(sql_query, id_recruteur, num_offre, function (err, results) {
             if (err) throw err;
-            if (rows.length == 1 && rows[0].pwd === password) {
-                callback(true)
-            } else {
-                callback(false);
-            }
+            callback(results);
         });
+        // todo
+
     },
 
-    creat: function (email, nom, prenom, pwd, type, callback) {
-        //todo
-        return false;
-    }
+    update: function (id_recruteur, num_offre, callback) {
+        // todo
+
+    },
+
+    delete: function (id_recruteur, num_offre, callback) {
+        sql_query = "DELETE FROM gestionOffreDemploi WHERE recruteur= ? AND  num_offre_demploi= ?";
+        db.query(sql_query, id_recruteur, num_offre, function (err, results) {
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },    
+
+    // other functions are to be implemented here
 }

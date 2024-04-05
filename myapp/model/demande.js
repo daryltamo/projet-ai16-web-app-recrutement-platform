@@ -1,34 +1,64 @@
 var db = require('./db.js');
 module.exports = {
     read: function (email, callback) {
+        sql_query = "SELECT * FROM demande WHERE email = ?";
 
-        db.query("select * from demande where email= ?",email, function (err, results) {
+        db.query(sql_query, email, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
+        return results;
     },
+
     readall: function (callback) {
-        db.query("select * from demande", function (err, results) {
+        sql_query = "SELECT * FROM demande";
+        
+        db.query(sql_query, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
+        return results;
     },
-    areValid: function (email, password, callback) {
-        sql = "SELECT pwd FROM USERS WHERE email = ?";
-        rows = db.query(sql, email, function (err, results) {
+    
+    create: function (id_demande, id_organisation, id_utilisateur, type_demande, callback) {
+        sql_query = "INSERT INTO demande (id_demande, id_organisation, id_utilisateur, type_demande) VALUES (?,?,?,?)";
+        db.query(sql_query, id_demande, id_organisation, id_utilisateur, type_demande, function (err, results) {
             if (err) throw err;
-            if (rows.length == 1 && rows[0].pwd === password) {
-                callback(true)
-            } else {
-                callback(false);
-            }
+            callback(results);
         });
+        // todo
+        // Est-ce la bonne façon d'ajouter des données
+        // dans une table où la clé primaire est auto incrémentale ?
+
+        return results;
     },
 
-    creat: function (email, nom, prenom, pwd, type, callback) {
-        //todo
-        return false;
-    }
+    update: function (id_demande, id_organisation, id_utilisateur, type_demande, callback) {
+
+        sql_query = "UPDATE demande SET organisation= ?, utilisateur= ? type_demande= ? WHERE id_demande= ?";
+        
+        db.query(sql_query, id_organisation, id_utilisateur, type_demande, id_demande,  function(err, results){
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },
+
+    delete: function (id_demande, callback) {
+        sql_query = "DELETE * FROM demande WHERE id_demande= ?";
+        db.query(sql_query, id_demande, function (err, results) {
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },
+
+
+    isDemandValid: function (email, password, callback) {
+        // todo
+    },
 }

@@ -1,34 +1,60 @@
 var db = require('./db.js');
 module.exports = {
-    read: function (email, callback) {
+    read: function (intitule_poste, id_organisation, callback) {
+        sql_query = "SELECT * FROM ficheDePoste WHERE intitule = ? and organisation = ?";
 
-        db.query("select * from ficheDePoste where email= ?",email, function (err, results) {
+        db.query(sql_query, intitule_poste, id_organisation, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
+
     readall: function (callback) {
-        db.query("select * from ficheDePoste", function (err, results) {
+        sql_query = "SELECT * FROM ficheDePoste";
+
+        db.query(sql_query, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
-    areValid: function (email, password, callback) {
-        sql = "SELECT pwd FROM USERS WHERE email = ?";
-        rows = db.query(sql, email, function (err, results) {
+    
+    create: function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, callback) {
+        sql_query = "INSERT INTO ficheDePoste (intitule, organisation, statut, responsable_hierarchique, type_metier, lieu_mission, rythme, fourchette_salariale, description) VALUES (?,?,?,?,?,?,?,?,?)";
+        db.query(sql_query, intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, function (err, results) {
             if (err) throw err;
-            if (rows.length == 1 && rows[0].pwd === password) {
-                callback(true)
-            } else {
-                callback(false);
-            }
+            callback(results);
         });
+        
+        // todo
+        
     },
 
-    creat: function (email, nom, prenom, pwd, type, callback) {
-        //todo
-        return false;
-    }
+    update: function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, callback) {
+
+        sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, fourchette_salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";
+        
+        db.query(sql_query, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, intitule_poste, id_organisation, function(err, results){
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },
+
+    delete: function (intitule_poste, id_organisation, callback) {
+        sql_query = "DELETE FROM offreDemploi WHERE intitule= ? AND organisation= ?";
+        db.query(sql_query, num_offre, intitule_poste, id_organisation, function (err, results) {
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },
+
+    doesFicheDePosteExist: function (intitule_poste, id_organisation, callback) {
+        // todo
+        
+    },
 }

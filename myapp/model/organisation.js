@@ -1,34 +1,72 @@
 var db = require('./db.js');
 module.exports = {
-    read: function (email, callback) {
-
-        db.query("select * from organisation where email= ?",email, function (err, results) {
+    read: function (siren_org, callback) {
+        sql_query = "SELECT * FROM organisation WHERE siren= ?"
+        
+        db.query(sql_query, siren_org, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
+
     readall: function (callback) {
-        db.query("select * from organisation", function (err, results) {
+        sql_query = "SELECT * FROM organisation"
+        
+        db.query(sql_query, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
-    areValid: function (email, password, callback) {
-        sql = "SELECT pwd FROM USERS WHERE email = ?";
-        rows = db.query(sql, email, function (err, results) {
+
+    create:  function (siren_org, nom_org, siege_social_org, type_assos_org, callback){
+        sql_query = "INSERT INTO organisation (siren, nom, siege_social, type_assos) VALUES (?, ?, ?, ?)";
+        
+        db.query(sql_query, siren_org, nom_org, siege_social_org, type_assos_org, function (err, results) {
             if (err) throw err;
-            if (rows.length == 1 && rows[0].pwd === password) {
-                callback(true)
-            } else {
-                callback(false);
-            }
+            callback(results);
         });
+        // todo
+
     },
 
-    creat: function (email, nom, prenom, pwd, type, callback) {
-        //todo
-        return false;
+    update: function (siren_org, nom_org, siege_social_org, type_assos_org, callback) {
+        sql_query = "UPDATE organisation SET nom= ?, siege_social= ?, type_assos= ? WHERE siren= ?";
+        
+        db.query(sql_query, nom_org, siege_social_org, type_assos_org, siren_org, function(err, results){
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },
+
+    delete: function (siren_org, callback) {
+        sql_query = "DELETE FROM organisation WHERE siren= ?";
+        
+        db.query(sql_query, siren_org, function (err, results) {
+            if (err) throw err;
+            callback(results);
+        });
+        // todo
+
+    },
+
+    listRecruitersInOrganisation (siren_org, callback) {
+        sql_query = "SELECT * FROM utilisateur WHERE type_utilisateur= ? AND organisation= ?";
+        need_user_type = "Recruteur"
+
+        db.query(sql_query, need_user_type, siren_org, function (err, results) {
+            if (err) throw err;
+            callback(results);
+        });
+
+        // todo
+        // could also be implemented by filtering the results of users/readall()
+
     }
+
+    
+    // other functions are to be implemented here
 }
