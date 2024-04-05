@@ -11,7 +11,7 @@
 body, html {
     height: 100%;
     margin: 0;
-    font-family: Kanit;
+    font-family: Kanit-Regular;
     justify-content: center;
     align-items: center;
 }
@@ -31,26 +31,32 @@ nav {
 
 nav, a{
     text-decoration: none;
-    font-family: Kanit-Bold;
+    font-family: Kanit-Regular;
     color: white;
-    font-size: larger;
-    margin-left: 15px;
+    font-size: 20px;
+    margin-left: 20px;
 }
 
 ul {
     margin-right: 10%;
     list-style-type: none;
-    font-family: Kanit-Bold;
+    font-family: Kanit-Regular;
     color: black;
     font-size: 36px;
 }
 
-h1 {
+h2 {
     text-align: center;
     font-family: Kanit-Bold;
     color: black;
-    font-size: 120px;
+    font-size: 80px;
     margin-left: 5%;
+}
+
+.logo {
+    max-width: 5%;
+    margin-left: 10px;
+    height: auto;
 }
 
 .deconnexion {
@@ -59,12 +65,16 @@ h1 {
 
 .disposition_horizontale {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    justify-content:space-between;
+    justify-content:space-around;
 }
 
-.disposition_verticale {
+.disposition_categorie_bouton {
     display: flex;
     flex-direction: column;
-    margin-bottom: 30px;
+    max-width: 10%;
+    height: 10%;
+    font-size: 20px;
+    text-align: center;
 }
