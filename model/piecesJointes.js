@@ -1,14 +1,15 @@
 var db = require('./db.js');
 module.exports = {
-    read: function (email, callback) {
-
-        db.query("select * from piecesJointes where email= ?",email, function (err, results) {
+    read: function (id_piece_jointe, callback) {
+        sql_query = "select * from piecesJointes where id_piece_jointe= ?";
+        db.query(sql_query, id_piece_jointe, function (err, results) {
             if (err) throw err;
             callback(results);
         });
 
     },
     readall: function (callback) {
+        sql_query
         db.query("select * from pieceJointes", function (err, results) {
             if (err) throw err;
             callback(results);
