@@ -1,0 +1,94 @@
+<body>
+    <!-- <h1>
+    <%= title %>
+    </h1> -->
+    <table border>
+    <thead>
+    <tr>
+    <th>Firstname</th>
+    <th>Lastname</th>
+    <th>Email</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% users.forEach((user)=> { %>
+    <tr>
+    <td>
+    <%= user.prenom %>
+    </td>
+    <td>
+    <%= user.nom %>
+    </td>
+    <td>
+    <%= user.email %>
+    </td>
+    </tr>
+    <% }) %>
+</tbody>
+</table>
+<form action="/users" method="post" id="userForm">
+    <label for="email">email :</label>
+    <input type="email" id="email" name="email" required><br>
+    <label for="mot_de_passe">mdp:</label>
+    <input type="text" id="mot_de_passe" name="mot_de_passe" required><br>
+    <label for="nom">nom:</label>
+    <input type="text" id="nom" name="nom" required><br>
+    <label for="prenom">prenom:</label>
+    <input type="text" id="prenom" name="prenom" required><br>
+    <label for="num_telephone">num_telephone:</label>
+    <input type="text" id="num_telephone" name="num_telephone" required><br>
+    <label for="creation">Date creation</label>
+    <input type="date" id="date_creation_compte" name="date_creation_compte" required><br>
+    <label for="statut">Statut:</label>
+    <input type="number" id="statut" name="statut" required><br>
+    <label for="organisation">Organisation:</label>
+    <input type="number" id="id_organisation" name="id_organisation" required><br>
+   
+    <label for="role">type_utilisateur:</label>
+    <select id="type_utilisateur" name="type_utilisateur" required>
+        <option value="candidat">Candidat </option>
+        <option value="admin">Administrateur</option>
+        <option value="RC">Recruteur</option>
+    </select><br>
+     <button type="submit">Send</button>
+</form>
+<script>
+    document.getElementById('userForm').addEventListener('submit', function (event) {
+        event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+        // Récupérer les valeurs du formulaire
+        var formData = {
+            nom: document.getElementById('nom').value,
+            prenom: document.getElementById('prenom').value,
+            num_telephone: document.getElementById('num_telephone').value,
+            date_creation_compte: document.getElementById('date_creation_compte').value,
+            statut: document.getElementById('statut').value,
+            id_organisation: document.getElementById('id_organisation').value,
+            type_utilisateur: document.getElementById('type_utilisateur').value,
+            email: document.getElementById('email').value,
+            mot_de_passe: document.getElementById('mot_de_passe').value
+        };
+
+        // Envoi des données du formulaire en utilisant fetch API
+        fetch('/users/adduser', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                alert('Utilisateur enregistré avec succès!');
+                window.location.href = '/users/usersList'; // Redirection vers la liste des utilisateurs après l'enregistrement
+
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('Erreur lors de l\'enregistrement de l\'utilisateur.');
+            });
+    });
+</script>
+
+</body>
