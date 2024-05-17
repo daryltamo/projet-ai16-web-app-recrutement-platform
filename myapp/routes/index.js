@@ -1,9 +1,12 @@
 var express = require('express');
 var router = express.Router();
+var userModel =require("../model/utilisateur");
 
-/* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+  result=userModel.readall(function(result){
+
+    res.render('utilisateur', { title: 'Liste des utilisateurs', users: result });
+  });
 });
 
 module.exports = router;
