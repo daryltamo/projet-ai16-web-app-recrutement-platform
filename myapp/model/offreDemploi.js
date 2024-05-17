@@ -10,12 +10,12 @@ module.exports = {
                 console.log('Job offer created successfully with ID ', result.insertId, '.');
                 return result.insertId
             } else {
-                console.error('Error when creating job offer.');
+                console.log('Error when creating job offer.');
                 return null;
             }
         }
         catch (error) {
-            console.error('Error when creating job Offer.', error);
+            console.log('Error when creating job Offer.', error);
             return null;
         }
     },
@@ -27,12 +27,12 @@ module.exports = {
             if (result.length > 0) {
                 return result[0];
             } else {
-                console.error('No job offer found with the given num_offre.');
+                console.log('No job offer found with the given num_offre.');
                 return null;
             }
         }
         catch (error) {
-            console.error('Error when reading job Offer.', error);
+            console.log('Error when reading(read) offreDemploi.', error);
             return null;
         }
     },
@@ -42,14 +42,14 @@ module.exports = {
         try {
             const result = await db.query(sql_query);
             if (result.length > 0) {
-                return result[0];
+                return result;
             } else {
-                console.error('No job offer found with the given num_offre.');
+                console.log('No job offer found with the given num_offre.');
                 return null;
             }
         }
         catch (error) {
-            console.error('Error when reading all job offers.', error);
+            console.log('Error when reading(readall) offreDemploi.', error);
             return null;
         }
     },
@@ -57,23 +57,36 @@ module.exports = {
     update: async function (num_offre, date_validite, indication, num_docs_req, etat, recruteur) {
         let sql_query = "UPDATE offreDemploi SET date_validite= ?, indication= ?, num_docs_req= ?, etat= ?, id_recruteur= ? WHERE num= ?";
         try {
-            updated_offer = await db.query(sql_query, [date_validite, indication, num_docs_req, etat, recruteur, num_offre]);
-            return updated_offer;
+            const result = await db.query(sql_query, [date_validite, indication, num_docs_req, etat, recruteur, num_offre]);
+            if (result.affectedRows > 0) {
+                console.log('Job offer with ID', num_offre, 'updated successfully.');
+                return true; // updated succeeded
+            } else {
+                console.log('No job offer found with the given num_offre.');
+                return false; // update failed
+            }
         }
         catch (error) {
-            console.error('Error when updating job Offer.', error);
-            return null;
+            console.log('Error when updating job Offer.', error);
+            return false; // update failed
         }
     },
 
     delete: async function (num_offre) {
         let sql_query = "DELETE FROM offreDemploi WHERE num= ?";
         try {
-            deleted_offer = await db.query(sql_query, num_offre);
+            const result = await db.query(sql_query, num_offre);
+            if (result.affectedRows > 0) {
+                console.log('offreDemploi with ID', num_offre, 'deleted successfully.');
+                return true; // delete succeeded
+            } else {
+                console.log('offreDemploi found with the given num_offre.');
+                return false; // delete failed
+            }
         }
         catch (error) {
-            console.error('Error when deleting job offer.', error);
-            return null;
+            console.log('Error when deleting offreDemploi.', error);
+            return false; // delete failed
         }
     },
 
@@ -92,12 +105,12 @@ module.exports = {
                 }
 
             } else {
-                console.error('No job offer found with the given num_offre.');
+                console.log('No job offer found with the given num_offre.');
                 return false;
             } 
         }
         catch (error) {
-            console.error('Error when checking if job offer is valid.');
+            console.log('Error when checking if job offer is valid.', error);
             return false;
         }
     },
@@ -111,12 +124,12 @@ module.exports = {
                 console.log('Job offer published successfully.');
                 return true;
             } else {
-                console.error('No job offer found with the given num_offre.');
+                console.log('No job offer found with the given num_offre.');
                 return false;
             }
         }
         catch (error) {
-            console.error('Error when publishing offer.', error);
+            console.log('Error when publishing offer.', error);
             return false;
         }
     },
