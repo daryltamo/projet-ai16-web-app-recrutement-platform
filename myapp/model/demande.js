@@ -1,5 +1,3 @@
-
-
 var db = require('./db.js');
 module.exports = {
     // ajouter une nouvelle demande dans la BD
