@@ -6,9 +6,11 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var organisationRouter = require('./routes/organisation');
 var inscriptionRouter = require('./routes/inscription');
 
 var app = express();
+
 
 // Serve static files from the "public" directory
 app.use(express.static(path.join(__dirname, 'public')));
@@ -24,7 +26,9 @@ app.use(cookieParser());
 app.use(express.static('./views'));
 
 app.use('/', indexRouter);
-app.use('/', usersRouter);
+app.use('/index', indexRouter);
+app.use('/users', usersRouter);
+app.use('/organisation', organisationRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

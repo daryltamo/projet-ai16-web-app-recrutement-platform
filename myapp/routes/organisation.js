@@ -2,49 +2,55 @@ var express = require('express');
 var router = express.Router();
 var organisationModel =require("../model/organisation");
 
-router.get('/', function(req, res, next) {
-  result=organisationModel .readall(function(result){
-    res.render('organisation', { title: 'Liste des organisations', organisations: result });
-  });
+
+// GET route for /organisation
+router.get('/', async function(req, res, next) {
+
+    organisationModel.readall().then(result => {
+        if (result !== null) {
+            console.log('Organisations found (get /organisation).');
+            console.log(result);
+            res.render('organisation', { title: 'Liste des organisations', organisations: result });
+        }
+        else {
+            console.log('Error when reading all organisations: Error: Error when reading all organisations: ');
+            res.status(500).json({ error: "Echec de la lecure des oganisations." });
+            // throw new Error('No organisations found - Error when reading(readall) organisations.');
+        }
+    })
+    .catch(error => {
+        console.log('Error when reading all organisations: ' + error);
+        // res.status(500).json({ error: "Echec de la lecure des oganisations." });
+        next(error);
+    });
 });
 
-router.post('/', function (req, res, next){
-    console.log('Test d\'ajout organisation')
-    const { nom, description, date_creation, id_administrateur } = req.body
-        // const date_courante = new Date();
-        // const annee = date_courante.getFullYear();
-        // const mois = String(date_courante.getMonth() + 1).padStart(2, '0');
-        // const jour = String(date_courante.getDay() + 1).padStart(2, '0');
-        // const formatDate = date_courante.toISOString().slice(0, 19).replace('T', ' ');
-    
-        organisationModel.create(nom, description, date_creation, id_administrateur, function (success) {
+// POST route for /organisation
+router.post('/organisation', async function (req, res, next){
+    try {
+        console.log('Test d\'ajout organisation')
+        const { nom, description, date_creation, id_administrateur } = req.body
+        const success  = await organisationModel.create(nom, description, date_creation, id_administrateur);
+        
         if (success) {
-            console.log("Organisation ajoutée correctement");
-    
+            console.log("Organisation ajoutee correctement.");
             res.json({
-                message: "Organisation bien ajoutée" 
-                // user: {
-                //     nom,
-                //     prenom,
-                //     tel,
-                //     creation,
-                //     statut,
-                //     role,
-                //     droits_recruteur,
-                //     droits_admin,
-                //     organisation,
-                //     email
-                // }
+                message: "Organisation bien ajoutee" 
             });
-    
-        } else {
+        }
+        else {
             console.log("Organisation non ajoutée");
             res.status(500).json({ error: "Echec d'ajout de l'organisation" });
         }
-    });
-    });
+    } catch(error){
+        next(error);
+        console.log('Error when creating organisation: ' + error);
+        res.status(500).json({ error: "Echec d'ajout de l'organisation." });
+    }
+});
 
-    router.get('/:id', function(req, res, next) {
+    // GET route for /organisation/:id
+    router.get('/organisation/:id', async function(req, res, next) {
         const id = req.params.id;
         organisationModel.read(id, function(result) {
             if (result) {
@@ -55,7 +61,8 @@ router.post('/', function (req, res, next){
         });
     });
 
-    router.put('/:id', function(req, res, next) {
+    // PUT route for /organisation/:id
+    router.put('/organisation/:id', async function(req, res, next) {
         const id = req.params.id;
         const { nom, description, date_creation, id_administrateur } = req.body;
         organisationModel.update(id, nom, description, date_creation, id_administrateur, function(success) {
@@ -67,7 +74,8 @@ router.post('/', function (req, res, next){
         });
     });
 
-    router.delete('/:id', function(req, res, next) {
+    // DELETE route for /organisation/:id
+    router.delete('/organisation/:id', async function(req, res, next) {
         const id = req.params.id;
         organisationModel.delete(id, function(success) {
             if (success) {

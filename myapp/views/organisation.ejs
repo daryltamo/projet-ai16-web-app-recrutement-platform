@@ -1,0 +1,105 @@
+<body>
+    <h1>
+        <%= title %>
+    </h1>
+    <table border>
+        <thead>
+            <tr>
+                <th>siren</th>
+                <th>Nom</th>
+                <th>Siege Social</th>
+                <th>Type Assos</th> 
+            </tr>
+        </thead>
+        <tbody>
+            <% for(let i=0; i < organisations.length; i++) { %>
+                <tr>
+                    <td>
+                        <%= organisations[i].siren %>
+                    </td>
+                    <td>
+                        <%= organisations[i].nom %>
+                    </td>
+                    <td>
+                        <%= organisations[i].siege_social %>
+                    </td>
+                    <td>
+                        <%= organisations[i].type_assos %>
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+    <form action="/users/adduser" method="post" id="userForm">
+        <label for="nom">nom:</label>
+        <input type="text" id="nom" name="nom" required><br>
+        <label for="prenom">prenom:</label>
+        <input type="text" id="prenom" name="prenom" required><br>
+        <label for="tel">tel:</label>
+        <input type="text" id="tel" name="tel" required><br>
+        <label for="creation">Date creation</label>
+        <input type="date" id="creation" name="creation" required><br>
+        <label for="status">Statut:</label>
+        <select id="status" name="statut" required>
+            <option value="actif">Actif</option>
+            <option value="inactif">Inactif</option>
+        </select><br>
+        <label for="role">Role:</label>
+        <select id="role" name="role" required>
+            <option value="candidat">candidat </option>
+            <option value="admin">admin</option>
+            <option value="RC">RC</option>
+        </select><br>
+        <label for="droits_recruteur">Droit recruteur:</label>
+        <input type="number" id="droits_recruteur" name="droits_recruteur" required><br>
+        <label for="droits_admin">Droit admin:</label>
+        <input type="number" id="droits_admin" name="droits_admin" required><br>
+        <label for="organisation">Organisation:</label>
+        <input type="number" id="organisation" name="organisation" required><br>
+        <label for="email">email :</label>
+        <input type="email" id="email" name="email" required><br>
+        <label for="mot_de_passe">mdp:</label>
+        <input type="text" id="mot_de_passe" name="mot_de_passe" required><br>
+        <button type="submit">Send</button>
+    </form>
+    <script>
+        document.getElementById('userForm').addEventListener('submit', function (event) {
+            event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+            // Récupérer les valeurs du formulaire
+            var formData = {
+                nom: document.getElementById('nom').value,
+                prenom: document.getElementById('prenom').value,
+                tel: document.getElementById('tel').value,
+                creation: document.getElementById('creation').value,
+                statut: document.getElementById('status').value,
+                role: document.getElementById('role').value,
+                droits_recruteur: document.getElementById('droits_recruteur').value,
+                droits_admin: document.getElementById('droits_admin').value,
+                organisation: document.getElementById('organisation').value,
+                email: document.getElementById('email').value,
+                mot_de_passe: document.getElementById('mot_de_passe').value
+            };
+
+            // Envoi des données du formulaire en utilisant fetch API
+            fetch('/users/adduser', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                    alert('Utilisateur enregistré avec succès!');
+                    window.location.href = '/users/usersList';
+
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert('Erreur lors de l\'enregistrement de l\'utilisateur.');
+                });
+        });
+    </script>
+</body>

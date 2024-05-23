@@ -1,7 +1,5 @@
 var db = require('./db.js');
 
-// All Organisations
-var ALL_ORGS = null;
 
 module.exports = {
     create: async function (siren_org, nom_org, siege_social_org, type_assos_org){
@@ -9,13 +7,9 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [siren_org, nom_org, siege_social_org, type_assos_org]);
             if (result.affectedRows === 1) {
-                console.log('organisation(siren=' + result.insertId + ') created successfully.');
-                // Set ALL_ORGS back to null when changes are made to the organisation table
-                ALL_ORGS = null;
                 return result.insertId
             } else {
-                console.log('Error when creating organisation(siren=' + siren_org + ').');
-                return null;
+                throw new Error('Error when creating organisation(siren=' + siren_org + ').');
             }
         }
         catch (error) {
@@ -29,11 +23,9 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [siren_org]);
             if (result.length === 1) {
-                console.log('organisation(siren=' + siren_org + ') found.');
                 return result[0];
             } else {
-                console.log('No organisation(siren=' + siren_org + ') found.');
-                return null;
+                throw new Error('No organisation(siren=' + siren_org + ') found.');
             }
         }
         catch (error) {
@@ -43,20 +35,13 @@ module.exports = {
     },
 
     readall: async function () {
-        if (ALL_ORGS !== null) {
-            return ALL_ORGS;
-        }
-
         let sql_query = "SELECT * FROM organisation"
         try {
             const result = await db.query(sql_query);
             if (result.length > 0) {
-                console.log('(organisation found(readall).');
-                ALL_ORGS = result;
                 return result;
             } else {
-                console.log('No organisation found.');
-                return null;
+                throw new Error('No organisation found(readall).');
             }
         }
         catch (error) {
@@ -70,18 +55,14 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [nom_org, siege_social_org, type_assos_org, siren_org]);
             if (result.affectedRows === 1) {
-                console.log('organisation(siren=' + siren_org + ') updated successfully.');
-                // Set ALL_ORGS back to null when changes are made to the organisation table
-                ALL_ORGS = null;
                 return true; // update succeeded
             } else {
-                console.log('No organisation(siren=' + siren_org + ') found.');
+                throw new Error('No organisation(siren=' + siren_org + ') found.');
                 return false; // update failed
             }
         }
         catch (error) {
-            console.log('Error when updating organisation(siren=' + siren_org + '): ' + error);
-            return false; // update failed
+            console.log('Error when updating organisation(siren=' + siren_org + '): ' + error); // update failed
         }
     },
 
@@ -90,13 +71,9 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [siren_org]);
             if (result.affectedRows === 1) {
-                console.log('Organisation(siren=' + siren_org + ') deleted successfully.');
-                // Set ALL_ORGS back to null when changes are made to the organisation table
-                ALL_ORGS = null;
                 return true; // delete succeeded
             } else {
-                console.log('Error when deleting organisation(siren=' + siren_org + '): ');
-                return false; // delete failed
+                throw new Error('Error when deleting organisation(siren=' + siren_org + '): '); // delete failed
             }
         }
         catch (error) {

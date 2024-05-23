@@ -2,67 +2,80 @@ const express = require('express');
 const router = express.Router();
 var offreDemploiModel =require("../model/offreDemploi");
 
-
-
 // GET route for /offreDemploi
-router.get('/', function(req, res, next) {
-    // Your code here
-    result=offreDemploiModel.readall(function(result){
-        res.render('offreDemploi', { title: 'Liste des offres d\'emploi', offresDemploi: result });
-      });
+router.get('/offreDemploi', async function(req, res, next) {
+    try {
+        const result= await offreDemploiModel.readall();
+        if (result) {
+            console.log('offresDemploi found.');
+            res.render('offreDemploi', { title: 'Liste des offres d\'emploi', offresDemploi: result });
+        }
+        else {
+            throw new Error('No offresDemploi found.');
+        }
+    }
+    catch (error) {
+        console.log('Error when reading all offreDemploi: ' + error);
+        res.status(500).json({ error: "Echec de lecture des offres d'emploi." });
+        next(error);
+    }
 });
 
 // POST route for /offreDemploi
-router.post('/', function (req, res, next){
-    // Your code here
-    console.log('Test d\'ajout offreDemploi');
-    const { titre, description, date_debut, date_fin, id_organisation } = req.body
-        // const date_courante = new Date();
-        // const annee = date_courante.getFullYear();
-        // const mois = String(date_courante.getMonth() + 1).padStart(2, '0');
-        // const jour = String(date_courante.getDay() + 1).padStart(2, '0');
-        // const formatDate = date_courante.toISOString().slice(0, 19).replace('T', ' ');
-    
-        offreDemploiModel.create(titre, description, date_debut, date_fin, id_organisation, function (success) {
+router.post('/offreDemploi',  async function (req, res, next){
+    try {
+        console.log('Test d\'ajout offreDemploi');
+        const { date_validite, indication, num_docs_req, etat, recruteur } = req.body ;
+        const success = await offreDemploiModel.create(date_validite, indication, num_docs_req, etat, recruteur);
+        
         if (success) {
-            console.log("OffreDemploi ajoutée correctement");
-    
+            console.log("OffreDemploi ajoutee correctement.");
             res.json({
-                message: "OffreDemploi bien ajoutée" 
-                // user: {
-                //     nom,
-                //     prenom,
-                //     tel,
-                //     creation,
-                //     statut,
-                //     role,
-                //     droits_recruteur,
-                //     droits_admin,
-                //     organisation,
-                //     email
-                // }
+                message: "OffreDemploi bien ajoutee" 
             });
-    
         } else {
             console.log("OffreDemploi non ajoutée");
             res.status(500).json({ error: "Echec d'ajout de l'offreDemploi" });
-        }
-    });
+        }    
+    }
+    catch(error){
+        console.log('Error when creating offreDemploi: ' + error);
+        res.status(500).json({ error: "Echec d'ajout de l'offreDemploi." });
+        next(error);
+    }
 });
 
 // GET route for /offreDemploi/:id
-router.get('/:id', function(req, res, next) {
+router.get('/offreDemploi/:id', async function(req, res, next) {
     // Your code here
+    try {
+
+    }
+    catch(error) {
+
+    }
 });
 
 // PUT route for /offreDemploi/:id
-router.put('/:id', function (req, res, next) {
+router.put('/offreDemploi/:id', async function (req, res, next) {
     // Your code here
+    try {
+
+    }
+    catch(error) {
+
+    }
 });
 
 // DELETE route for /offreDemploi/:id
-router.delete('/:id', function (req, res, next) {
+router.delete('/offreDemploi/:id', async function (req, res, next) {
     // Your code here
+    try {
+
+    }
+    catch(error) {
+
+    }
 });
 
 module.exports = router;
