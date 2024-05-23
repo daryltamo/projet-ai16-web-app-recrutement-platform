@@ -2,20 +2,17 @@ var db = require('./db.js');
 
 
 module.exports = {
-    create: async function (siren_org, nom_org, siege_social_org, type_assos_org){
+    create: function (siren_org, nom_org, siege_social_org, type_assos_org, callback){
         let sql_query = "INSERT INTO organisation (siren, nom, siege_social, type_assos) VALUES (?, ?, ?, ?)";
-        try {
-            const result = await db.query(sql_query, [siren_org, nom_org, siege_social_org, type_assos_org]);
-            if (result.affectedRows === 1) {
-                return result.insertId
-            } else {
-                throw new Error('Error when creating organisation(siren=' + siren_org + ').');
-            }
-        }
-        catch (error) {
-            console.log('Error when creating organisation(siren=' + siren_org + '): ' + error);
-            return null;
-        }
+        db.query(sql_query, [siren_org, nom_org, siege_social_org, type_assos_org], function(err, result) {
+        if (err) {
+            console.log('Error when creating organisation: ' + err);
+            callback(false);
+            return ;
+            
+        } else
+            callback(true);
+        });
     },
 
     read: async function (siren_org) {
@@ -34,20 +31,15 @@ module.exports = {
         }
     },
 
-    readall: async function () {
+    readall: function (callback) {
         let sql_query = "SELECT * FROM organisation"
-        try {
-            const result = await db.query(sql_query);
-            if (result.length > 0) {
-                return result;
-            } else {
-                throw new Error('No organisation found(readall).');
-            }
-        }
-        catch (error) {
-            console.log('Error when reading(readall) organisation.' + error);
-            return null;
-        }
+        const result = db.query(sql_query, function(err, result) {
+
+        if (err)
+            throw err;
+        else
+            callback(result);
+        });
     },
 
     update: async function (siren_org, nom_org, siege_social_org, type_assos_org) {
