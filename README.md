@@ -14,7 +14,11 @@
 
 - Le site ne semble pas responsive
 
-- Définir une valeur par défaut pour l'id_organisation lors de l'ajout d'un nouvel utilisateur
+- Définir une valeur par défaut pour l'id_organisation lors de l'ajout d'un nouvel utilisateurG
+
+- Gérer la date de création du compte en format européen
+
+- Pouvoir tester la compatibilité de mot de passe en frontend
 
 #### Questions sur le cahier des charges (A poser au prof) émergées lors de la séance de TD du 1er Mars 2024
 ---
