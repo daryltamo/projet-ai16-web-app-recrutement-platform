@@ -38,6 +38,7 @@ module.exports = {
         let sql_query = "SELECT * FROM ficheDePoste";
         try {
             const result = await db.query(sql_query);
+            console.log("result:\n\n" + result.length + "\n\n");
             console.log(result);
             if (result.length > 0) {
                 console.log("Fiches de postes trouvées (readall).");
@@ -51,22 +52,6 @@ module.exports = {
         }
     },
 
-    // readall: async function (id_organisation) {
-    //     let sql_query = "SELECT * FROM ficheDePoste WHERE organisation = ?";
-    //     try {
-    //         const result = await db.query(sql_query, [id_organisation]);
-    //         if (result.length > 0) {
-    //             console.log("Fiches de postes trouvées (readall) pour l'organisation(id_organisation=" + id_organisation + ").");
-    //             return result;
-    //         } else {
-    //             throw new Error("Aucune fiche de poste trouvée.");
-    //         }
-    //     } catch (error) {
-    //         console.log("Erreur lors de la lecture (readall) de  ficheDePoste pour l'organisation(id_organisation=" + id_organisation + "): " + error);
-    //         return null;
-    //     }
-    // },
-    
     update: async function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
         let sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, fourchette_salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";
         try {

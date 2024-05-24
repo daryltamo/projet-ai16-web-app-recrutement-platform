@@ -3,7 +3,7 @@ var router = express.Router();
 var ficheDePosteModel = require('../model/ficheDePoste.js');
 
 // GET route for fiche de poste
-router.get('/', async function(req, res, next) {
+router.get('/', async function(req, res) {
     try {
         const result = await ficheDePosteModel.readall();
         if (result) {
@@ -12,19 +12,20 @@ router.get('/', async function(req, res, next) {
                 fichesDePoste: result
             });
         } else {
-            throw new Error('Aucune fiche de poste trouvée.');
+            res.status(404).json({
+                error: 'Aucune fiche de poste trouvée.'
+            });
         }
     } catch (error) {
         res.status(500).json({
             error: "Echec de la lecture des fiche de postes.",
         });
         console.log("Echec de la lecture des ficheDePoste: " + error);
-        next(error);
     }
 });
 
 // POST route for fiche de poste
-router.post('/addJobDescription', async function (req, res, next){
+router.post('/addJobDescription', async function (req, res){
     try {
         const intitule = req.body.intitule;
         const id_organisation = req.body.id_organisation;
@@ -48,7 +49,6 @@ router.post('/addJobDescription', async function (req, res, next){
             error: "Echec de l'ajout de la fiche de poste",
         });
         console.log("Echec de l'ajout de ficheDePoste(intitule= " + intitule + ", id_organisation= " + id_organisation + "): "  + error);
-        next(error);
     }
 });
 
