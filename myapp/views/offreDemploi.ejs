@@ -1,0 +1,94 @@
+<body>
+    <h1>
+        <%= title %>
+    </h1>
+    <table border>
+        <thead>
+            <tr>
+                <th>Numero de l'offre</th>
+                <th>Date de fin de validité</th>
+                <th>Indication</th>
+                <th>Documents requis</th>
+                <th>Etat</th> 
+                <th>Recruteur</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% offresDemploi.forEach((offer)=> { %>
+                <tr>
+                    <td>
+                        <%= offer.num %>
+                    </td>
+                    <td>
+                        <%= offer.date_validite %>
+                    </td>
+                    <td>
+                        <%= offer.indication %>
+                    </td>
+                    <td>
+                        <%= offer.num_docs_req %>
+                    </td>
+                    <td>
+                        <%= offer.etat %>
+                    </td>
+                    <td>
+                        <%= offer.id_recruteur %>
+                    </td>
+                </tr>
+            <% } ) %>
+        </tbody>
+    </table>
+    <form action="/offreDemploi/addoffer" method="post" id="offreDemploiForm">
+        <label for="Date de fin de validité">Date de fin de validité:</label>
+        <input type="date" id="date_validite" name="date_validite" required><br>
+        
+        <label for="Indication">Indication:</label>
+        <input type="text" id="indication" name="indication" required><br>
+        
+        <label for="Documents requis">Documents requis:</label>
+        <input type="text" id="num_docs_req" name="num_docs_req" required><br>
+        
+        <label for="Etat">Etat:</label>
+        <input type="text" id="etat" name="etat" required><br>
+
+        <label for="Recruteur">Recruteur:</label>
+        <input type="text" id="id_recruteur" name="id_recruteur" required><br>
+        
+        <button type="submit">Send</button>
+    </form>
+    <script>
+        document.getElementById('offreDemploiForm').addEventListener('submit', function (event) {
+            event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+            // Récupérer les valeurs du formulaire
+            var formData = {
+                date_validite: document.getElementById('date_validite').value,
+                indication: document.getElementById('indication').value,
+                num_docs_req: document.getElementById('num_docs_req').value,
+                etat: document.getElementById('etat').value,
+                id_recruteur: document.getElementById('id_recruteur').value,
+            };
+
+            // Envoi des données du formulaire en utilisant fetch API
+            fetch('/offreDemploi/addoffer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                    alert('offre d\'emploi enregistree avec succès!');
+                    window.location.href = '/offreDemploi';
+
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert('Erreur lors de l\'enregistrement de l\'offre d\'emploi.');
+                });
+        });
+    </script>
+</body>
+

@@ -30,27 +30,31 @@
             <% } ) %>
         </tbody>
     </table>
-    <form action="/organisation/addorgr" method="post" id="userForm">
-        <label for="siren_org">siren_org:</label>
+    <form action="/organisation/addorgr" method="post" id="organisationForm">
+        <label for="Siren de l'organisation">Siren de l'organisation:</label>
         <input type="text" id="siren_org" name="siren_org" required><br>
-        <label for="nom">nom:</label>
-        <input type="text" id="nom" name="nom" required><br>
-        <label for="siege_social">siege_social:</label>
+        
+        <label for="Nom del'organisation">Nom del'organisation:</label>
+        <input type="text" id="nom_org" name="nom_org" required><br>
+        
+        <label for="Siège social">Siège social:</label>
         <input type="text" id="siege_social" name="siege_social" required><br>
-        <label for="type_assos">type_assos:</label>
+        
+        <label for="Type d'association">Type d'association:</label>
         <input type="text" id="type_assos" name="type_assos" required><br>
+        
         <button type="submit">Send</button>
     </form>
     <script>
-        document.getElementById('userForm').addEventListener('submit', function (event) {
+        document.getElementById('organisationForm').addEventListener('submit', function (event) {
             event.preventDefault();  // Empêcher la soumission normale du formulaire
 
             // Récupérer les valeurs du formulaire
             var formData = {
                 siren_org: document.getElementById('siren_org').value,
-                nom: document.getElementById('nom').value,
+                nom_org: document.getElementById('nom_org').value,
                 prenom: document.getElementById('siege_social').value,
-                tel: document.getElementById('type_assos').value,
+                type_assos: document.getElementById('type_assos').value,
             };
 
             // Envoi des données du formulaire en utilisant fetch API
@@ -75,3 +79,4 @@
         });
     </script>
 </body>
+
