@@ -12,6 +12,8 @@
 
 - Se décider entre anglais et français (et tout changer) 
 
+- Le site ne semble pas responsive
+
 #### Questions sur le cahier des charges (A poser au prof) émergées lors de la séance de TD du 1er Mars 2024
 ---
  - Est-ce qu'un recruteur doit obligatoirement être associer ou faire partie d'une organisation ?
