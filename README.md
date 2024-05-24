@@ -14,6 +14,8 @@
 
 - Le site ne semble pas responsive
 
+- Définir une valeur par défaut pour l'id_organisation lors de l'ajout d'un nouvel utilisateur
+
 #### Questions sur le cahier des charges (A poser au prof) émergées lors de la séance de TD du 1er Mars 2024
 ---
  - Est-ce qu'un recruteur doit obligatoirement être associer ou faire partie d'une organisation ?
