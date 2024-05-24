@@ -1,3 +1,17 @@
+## A faire (qui seront pas dans les tds mais nécessaire pour terminer le projet) :
+
+- Création d'une fonction pour enregistrer les informations de session (id utilisateur, id de la candidature actuelle...), cette fonction sera appelé à chaque changement des informations de session. La partie 2 du cours sur NodeJS semble faire une bonne présentation.
+
+- Reproduire le tableau dynamique (actullement dans utilisateur) pour les autres données (offres, candidats...)
+
+- Terminer les visuels des sites et lier les pages
+
+- Revoir les routes (actuellement, c'est surtout de la bidouille pour que ça fonctionne)
+
+- Changer les callbacks en promises
+
+- Se décider entre anglais et français (et tout changer) 
+
 #### Questions sur le cahier des charges (A poser au prof) émergées lors de la séance de TD du 1er Mars 2024
 ---
  - Est-ce qu'un recruteur doit obligatoirement être associer ou faire partie d'une organisation ?
