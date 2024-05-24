@@ -9,6 +9,7 @@ var usersRouter = require('./routes/users');
 var organisationRouter = require('./routes/organisation');
 var offreDemploiRouter = require('./routes/offreDemploi');
 var inscriptionRouter = require('./routes/inscription');
+var ficheDePosteRouter = require('./routes/ficheDePoste');
 
 var app = express();
 
@@ -31,6 +32,7 @@ app.use('/index', indexRouter);
 app.use('/users', usersRouter);
 app.use('/organisation', organisationRouter);
 app.use('/offreDemploi', offreDemploiRouter);
+app.use('/ficheDePoste', ficheDePosteRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

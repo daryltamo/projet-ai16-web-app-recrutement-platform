@@ -3,16 +3,53 @@ var router = express.Router();
 var ficheDePosteModel = require('../model/ficheDePoste.js');
 
 // GET route for fiche de poste
-router.get('/', function(req, res, next) {
-    // Add your code here
-    result=ficheDePosteModel.readall(function(result){
-        res.render('ficheDePoste', { title: 'Liste des fiches de poste', fichesDePoste: result });
-      });
+router.get('/', async function(req, res, next) {
+    try {
+        const result = await ficheDePosteModel.readall();
+        if (result) {
+            res.render('ficheDePoste', {
+                title: 'Liste des fiches de poste',
+                fichesDePoste: result
+            });
+        } else {
+            throw new Error('Aucune fiche de poste trouvée.');
+        }
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de la lecture des fiche de postes.",
+        });
+        console.log("Echec de la lecture des ficheDePoste: " + error);
+        next(error);
+    }
 });
 
 // POST route for fiche de poste
-router.post('/', function (req, res, next){
-    // Add your code here
+router.post('/addJobDescription', async function (req, res, next){
+    try {
+        const intitule = req.body.intitule;
+        const id_organisation = req.body.id_organisation;
+        const statut_poste = req.body.statut_poste;
+        const resp_hierarch = req.body.resp_hierarch;
+        const type_metier = req.body.type_metier;
+        const lieu_mission = req.body.lieu_mission;
+        const rythme = req.body.rythme;
+        const fourchette_salaire = req.body.rythme;
+        const description = req.body.description;
+        const success = await ficheDePosteModel.create(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description);
+        if(success) {
+            res.json({
+                message: "ficheDePoste ajoutée avec succès",
+            })
+        } else {
+            throw new Error("Echec de la requete SQL d'ajout d'une ficheDePoste.");
+        }
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de l'ajout de la fiche de poste",
+        });
+        console.log("Echec de l'ajout de ficheDePoste(intitule= " + intitule + ", id_organisation= " + id_organisation + "): "  + error);
+        next(error);
+    }
 });
 
 // PUT route for fiche de poste

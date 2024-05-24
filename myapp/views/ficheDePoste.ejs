@@ -1,0 +1,85 @@
+<body>
+    <h1>
+        <%= title %>
+    </h1>
+    <table border>
+        <thead>
+            <tr>
+                <th>Intitulé de poste</th>
+                <th>Organisation</th>
+                <th>Satut du poste</th>
+                <th>Responsable hiérarchique</th>
+                <th>Type Métier</th> 
+                <th>Lieu de la mission</th>
+                <th>Rythme</th>
+                <th>Fourchette salariale</th> 
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% fichesDePoste.forEach((jobDescr)=> { %>
+                <tr>
+                    <td>
+                        <%= jobDescr.intitule %>
+                    </td>
+                    <td>
+                        <%= jobDescr.id_organisation %>
+                    </td>
+                    <td>
+                        <%= jobDescr.statut_poste %>
+                    </td>
+                    <td>
+                        <%= jobDescr.resp_hierarch %>
+                    </td>
+                    <td>
+                        <%= jobDescr.type_metier %>
+                    </td>
+                    <td>
+                        <%= jobDescr.lieu_mission%>
+                    </td>
+                    <td>
+                        <%= jobDescr.rythme %>
+                    </td>
+                    <td>
+                        <%= jobDescr.fourchette_salaire %>
+                    </td>
+                    <td>
+                        <%= jobDescr.description %>
+                    </td>
+                </tr>
+            <% } ) %>
+        </tbody>
+    </table>
+    <form action="/ficheDePoste/addJobDescribtion" method="post" id="jobDescriptionForm">
+        <label for="Intitule du poste">Intitule du poste:</label>
+        <input type="text" id="intitule" name="intitule" required><br>
+        
+        <label for="ID Organisation">ID Organisation:</label>
+        <input type="text" id="id_organisation" name="id_organisation" required><br>
+        
+        <label for="Statut du poste">Statut du poste:</label>
+        <input type="text" id="statut_poste" name="statut_poste" required><br>
+        
+        <label for="Responsable hiérarchique">Responsable hiérarchique:</label>
+        <input type="text" id="resp_hierarch" name="resp_hierarch" required><br>
+
+        <label for="Type du métier">Type du métier:</label>
+        <input type="text" id="type_metier" name="type_metier" required><br>
+        
+        <label for="Lieu de la mission">Lieu de la mission:</label>
+        <input type="text" id="lieu_mission" name="lieu_mission" required><br>
+        
+        <label for="Rythme">Rythme:</label>
+        <input type="text" id="rythme" name="rythme" required><br>
+        
+        <label for="Fourchette salaire">Fourchette salariale:</label>
+        <input type="text" id="fourchette_salaire" name="fourchette_salaire" required><br>
+
+        <label for="Description">Description:</label>
+        <input type="text" id="description" name="description" required><br>
+
+        <button type="submit">Send</button>
+    </form>
+    
+</body>
+

@@ -3,20 +3,18 @@
 var db = require('./db.js');
 module.exports = {
     create: async function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
-        sql_query = "INSERT INTO ficheDePoste (intitule, organisation, statut, responsable_hierarchique, type_metier, lieu_mission, rythme, fourchette_salariale, description) VALUES (?,?,?,?,?,?,?,?,?)";
+        let sql_query = "INSERT INTO ficheDePoste (intitule, organisation, statut, responsable_hierarchique, type_metier, lieu_mission, rythme, fourchette_salariale, description) VALUES (?,?,?,?,?,?,?,?,?)";
         try {
             const result = await db.query(sql_query, [intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description]);
             if (result.affectedRows === 1) {
-                console.log('ficheDePoste(id=', result.insertId, ') created successfully.');
-                return result.insertId
+                console.log("ficheDePoste(id=", result.insertId, ") créée avec succès.");
+                return true;
             } else {
-                console.log('Error when creating ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ').');
-                return null;
+                throw new Error("Echec de la requête sql de création d'une ficheDePoste.");
             }
-        }
-        catch (error) {
-            console.log('Error when creating ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + '): ' + error);
-            return null;
+        } catch (error) {
+            console.log("Erreur lors de la création de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
+            return false;
         }  
     },
 
@@ -25,51 +23,62 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [intitule_poste, id_organisation]);
             if (result.length > 0) {
-                console.log('ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ') found.');
+                console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") trouvée (read).");
                 return result[0];
             } else {
-                console.log('No ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ') found.');
-                return null;
+                throw new Error("Aucune fiche de poste trouvée.");
             }
-        }
-        catch (error) {
-            console.log('Error when reading(read) ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + '): ' + error);
+        } catch (error) {
+            console.log("Erreur lors de la lecture (read) de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
             return null;
         }
     },
 
-    readall: async function (id_organisation) {
-        let sql_query = "SELECT * FROM ficheDePoste WHERE organisation = ?";
+    readall: async function () {
+        let sql_query = "SELECT * FROM ficheDePoste";
         try {
-            const result = await db.query(sql_query, [id_organisation]);
+            const result = await db.query(sql_query);
+            console.log(result);
             if (result.length > 0) {
-                console.log('ficheDePostes found for organisation(id_organisation=' + id_organisation + ').');
+                console.log("Fiches de postes trouvées (readall).");
                 return result;
             } else {
-                console.log('No ficheDePoste found for organisation(id_organisation=' + id_organisation + ').');
-                return null;
+                throw new Error("Aucune fiche de poste trouvée.");
             }
-        }
-        catch (error) {
-            console.log('Error when reading(readall) ficheDePoste for organisation(id_organisation=' + id_organisation + '): ' + error);
+        } catch (error) {
+            console.log("Erreur lors de la lecture (readall) de  ficheDePoste: " + error);
             return null;
         }
     },
+
+    // readall: async function (id_organisation) {
+    //     let sql_query = "SELECT * FROM ficheDePoste WHERE organisation = ?";
+    //     try {
+    //         const result = await db.query(sql_query, [id_organisation]);
+    //         if (result.length > 0) {
+    //             console.log("Fiches de postes trouvées (readall) pour l'organisation(id_organisation=" + id_organisation + ").");
+    //             return result;
+    //         } else {
+    //             throw new Error("Aucune fiche de poste trouvée.");
+    //         }
+    //     } catch (error) {
+    //         console.log("Erreur lors de la lecture (readall) de  ficheDePoste pour l'organisation(id_organisation=" + id_organisation + "): " + error);
+    //         return null;
+    //     }
+    // },
     
     update: async function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
         let sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, fourchette_salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";
         try {
             const result = await db.query(sql_query, [statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, intitule_poste, id_organisation]);
             if (result.affectedRows === 1) {
-                console.log('ficheDePoste(id=', result.insertId, ') updated successfully.');
+                console.log("ficheDePoste(id=", result.insertId, ") mise à jour avec succès.");
                 return true; // update succeeded
             } else {
-                console.log('Error when updating ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ').');
-                return false; // update failed
+                throw new Error("Echec de la requête SQL.")
             }
-        }
-        catch (error) {
-            console.log('Error when updating ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + '): ' + error);
+        } catch (error) {
+            console.log("Erreur lors de la mise à jour de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
             return false; // update failed
         }
     },
@@ -79,15 +88,13 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [intitule_poste, id_organisation]);
             if (result.affectedRows === 1) {
-                console.log('ficheDePoste(id=' + result.insertId + ') deleted successfully.');
+                console.log("ficheDePoste(id=" + result.insertId + ") supprimée avec succès.");
                 return true; // delete succeeded
             } else {
-                console.log('Error when deleting ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ').');
-                return false; // delete failed
+                throw new Error("Echec de la requête SQL.")
             }
-        }
-        catch (error) {
-            console.log('Error when deleting ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + '): ' + error);
+        } catch (error) {
+            console.log("Erreur lors de la suppression de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
             return false; // delete failed
         }
     },
@@ -97,15 +104,13 @@ module.exports = {
         try {
             const result = await db.query(sql_query, [intitule_poste, id_organisation]);
             if (result.length > 0) {
-                console.log('ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ') exists.');
+                console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") existe.");
                 return true;
             } else {
-                console.log('ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ') does not exist.');
-                return false;
+                throw new Error("ficheDePoste non trouvée.");
             }
-        }
-        catch (error) {
-            console.log('Error when checking ficheDePoste(intitule=' + intitule_poste + ', organisation=' + id_organisation + ') existence. ' + error);
+        } catch (error) {
+            console.log("Erreur lors de la vérification de l'existence de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
             return false;
         }
     },

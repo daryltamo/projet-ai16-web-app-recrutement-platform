@@ -29,10 +29,10 @@ router.post('/', function (req, res, next){
         if (isvalid) {
             userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut,id_organisation, type_utilisateur, function (success) {
                 if (success) {
-                    console.log("User ajouté correctement");
+                    console.log("User ajoutï¿½ correctement");
 
                     res.json({
-                        message: "User bien ajouté" 
+                        message: "User bien ajoutï¿½" 
                         // user: {
                         //     nom,
                         //     prenom,
@@ -48,7 +48,7 @@ router.post('/', function (req, res, next){
                     });
 
                 } else {
-                    console.log("User non ajouté");
+                    console.log("User non ajoutï¿½");
                     res.status(500).json({ error: "Echec d'ajout de l user" });
                 }
             });
