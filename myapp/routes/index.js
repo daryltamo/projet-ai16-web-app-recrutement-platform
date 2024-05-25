@@ -7,7 +7,10 @@ router.get('/', function(req, res, next) {
     const result = userModel.readall();
     if (result) {
         console.log('Utilisateurs found.');
-        res.render('utilisateur', { title: 'Liste des utilisateurs', users: result });
+        res.render('utilisateur', {
+          title: 'Liste des utilisateurs',
+          users: result
+        });
     }
     else {
         throw new Error('No utilisateurs found.');

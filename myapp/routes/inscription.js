@@ -9,16 +9,16 @@ router.get('/', function (req, res, next) {
       res.render('inscription', { title: 'Liste des inscriptions'});
     });
 
-// router.post('/', function (req, res, next){
+router.post('/', function (req, res, next){
 
-//   result=userModel.create(function(result){
+  result=userModel.create(function(result){
 
-//   });
-// });
+  });
+});
 
-router.post('/users', function (req, res, next) {
+// router.post('/users', function (req, res, next) {
         
-        });
+//         });
   
 
 module.exports = router;
