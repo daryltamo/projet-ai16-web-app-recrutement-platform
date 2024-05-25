@@ -1,5 +1,3 @@
-
-
 var db = require('./db.js');
 module.exports = {
     create: async function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
@@ -34,23 +32,46 @@ module.exports = {
         }
     },
 
-    readall: async function () {
+    // readall: async function () {
+    //     let sql_query = "SELECT * FROM ficheDePoste";
+    //     try {
+    //         const result = await db.query(sql_query);
+    //         console.log("result:\n\n" + result.length + "\n\n");
+            
+    //         if (result.length > 0) {
+    //             console.log("Fiches de postes trouvées (readall).");
+    //             return result;
+    //         } else {
+    //             throw new Error("Aucune fiche de poste trouvée.");
+    //         }
+    //     } catch (error) {
+    //         console.log("Erreur lors de la lecture (readall) de  ficheDePoste: " + error);
+    //         return null;
+    //     }
+    // },
+
+    //////////////////////// TEST //////////////////////////
+    readall: function (callback) {
         let sql_query = "SELECT * FROM ficheDePoste";
         try {
-            const result = await db.query(sql_query);
-            console.log("result:\n\n" + result.length + "\n\n");
-            console.log(result);
-            if (result.length > 0) {
-                console.log("Fiches de postes trouvées (readall).");
-                return result;
-            } else {
-                throw new Error("Aucune fiche de poste trouvée.");
-            }
+            db.query(sql_query, function(err, result) {
+                if (err)
+                    throw err;
+                else {
+                    if(result.length > 0) {
+                        console.log("Fiches de postes trouvées avec succès.");
+                        callback(result);
+                    } else {
+                        throw new Error("Aucune fiche de poste trouvée.");
+                    }
+                }
+            });
         } catch (error) {
-            console.log("Erreur lors de la lecture (readall) de  ficheDePoste: " + error);
-            return null;
+            console.log("Erreur lors de la lecture des fiches de poste: " + error);
+            callback(null);
         }
     },
+    //////////////////////// END TEST //////////////////////////
 
     update: async function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
         let sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, fourchette_salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";

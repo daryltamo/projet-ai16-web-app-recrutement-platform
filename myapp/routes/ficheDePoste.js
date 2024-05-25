@@ -24,6 +24,30 @@ router.get('/', async function(req, res) {
     }
 });
 
+////////////////////// TEST //////////////////////////
+router.get('/', function(req, res) {
+    try {
+        ficheDePosteModel.readall(function(result) {
+            if (result) {
+                res.render('ficheDePoste', {
+                    title: 'Liste des fiches de poste',
+                    fichesDePoste: result
+                });
+            } else {
+                res.status(404).json({
+                    error: 'Aucune fiche de poste trouvée.'
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de la lecture des fiche de postes.",
+        });
+        console.log("Echec de la lecture des ficheDePoste: " + error);
+    }
+});
+////////////////////// END TEST //////////////////////////
+
 // POST route for fiche de poste
 router.post('/addJobDescription', async function (req, res){
     try {

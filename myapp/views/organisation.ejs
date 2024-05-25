@@ -30,7 +30,7 @@
             <% } ) %>
         </tbody>
     </table>
-    <form action="/organisation/addorgr" method="post" id="organisationForm">
+    <form action="/organisation/addOrganisation" method="post" id="organisationCreationRequestForm">
         <label for="Siren de l'organisation">Siren de l'organisation:</label>
         <input type="text" id="siren_org" name="siren_org" required><br>
         
@@ -46,7 +46,7 @@
         <button type="submit">Send</button>
     </form>
     <script>
-        document.getElementById('organisationForm').addEventListener('submit', function (event) {
+        document.getElementById('organisationCreationRequestForm').addEventListener('submit', function (event) {
             event.preventDefault();  // Empêcher la soumission normale du formulaire
 
             // Récupérer les valeurs du formulaire
