@@ -9,6 +9,6 @@
     - name: Mathieu Fernandes
     -mail: <mathieu.fernandes@etu.utc.fr>
 - Reviewers:
-  - Ahmed Loun
+  - Ahmed Lounis
     - name: Ahmed Lounis
     - mail: <ahmed.lounis@hds.utc.fr>
