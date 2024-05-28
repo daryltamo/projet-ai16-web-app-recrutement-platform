@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>MT Rec - Accueil</title>
     <link rel="stylesheet" href="stylesheets/accueil.css">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
 </head>
 <header>
   <img src="../images/mt-logo.png" class="logo">
@@ -40,10 +41,69 @@
                   <td>
                       <%= user.email %>
                   </td>
+                  <td>
+                    <button class="btn btn-outline btn-warning"> Modifier </button>
+                </td>
+                <td>
+                    <button class="btn btn-outline btn-success" onclick="deleteUser('<%= user.email %>')"> Supprimer </button>
+                    </button>
+                </td>
               </tr>
           <% }) %>
       </tbody>
 
   </table>
+  
+  <form action="/users" method="post" id="utilisateurForm">
+    <label for="email">E-mail</label>
+    <input type="text" id="email" name="email" required><br>
+
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" name="nom" required><br>
+
+    <label for="prenom">Prénom</label>
+    <input type="text" id="prenom" name="prenom" required><br>
+
+    <label for="telephone">Téléphone</label>
+    <input type="tel" id="telephone" name="telephone" required><br>
+
+    <label for="mdp">Mot de passe</label>
+    <input type="password"  id="mdp"name="mdp" required><br>
+
+    <!-- <label for="mdp_repete">Mot de passe à nouveau</label>
+    <input type="password" id="mdp_repete" name="mdp_repete" required><br> -->
+    
+
+    <!-- <label for="date_creation_compte">Date création compte</label>
+    <input type="date" name="date_creation_compte" required>
+-->
+
+    <input type="submit" value="S'inscrire"></form>
+    <script>
+        function deleteUser(email) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+                fetch('/users/' + email, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Erreur lors de la suppression de l\'utilisateur');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        alert(data.message);
+                        window.location.reload(); // Recharger la page pour refléter la suppression
+                    })
+                    .catch((error) => {
+                        console.error('Erreur:', error);
+                        alert(error.message);
+                    });
+            }
+        }
+    </script>
 </body>
 </html>
