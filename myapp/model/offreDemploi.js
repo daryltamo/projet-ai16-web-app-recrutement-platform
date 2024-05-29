@@ -3,9 +3,9 @@
 var db = require('./db.js');
 
 module.exports = {
-    create: async function (num_offre, date_validite, indication, num_docs_req, etat, recruteur, callback) {
+    create: async function (num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
         let sql_query = "INSERT INTO offreDemploi (num, date_validite, indication, num_docs_req, etat, id_recruteur) VALUES (?, ?, ?, ?, ?, ?)";
-        db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, recruteur], function (err, result) {
+        db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
             if (err) {
                 console.log('Error when creating offreDemploi: ' + err);
                 callback(false);
