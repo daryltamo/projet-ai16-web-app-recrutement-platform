@@ -64,10 +64,12 @@ router.post('/addOrganisation', function (req, res, next){
                 res.json({
                     message: "Organisation ajoutée avec succès.",
                 });
+                console.log("Organisation ajoutée avec succès.");
             } else {
                 res.status(500).json({
                     error: "Echec d'ajout de l'organisation.",
                 });
+                console.log("Echec d'ajout de l'organisation.");
             }
         });
     } catch (error) {

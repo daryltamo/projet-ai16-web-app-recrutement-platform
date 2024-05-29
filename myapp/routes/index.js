@@ -4,22 +4,24 @@ var userModel =require("../model/utilisateur");
 
 router.get('/', function(req, res, next) {
   try {
-    const result = userModel.readall();
-    if (result) {
-        console.log('Utilisateurs found.');
+    userModel.readall(function(result){
+      if (result) {
         res.render('utilisateur', {
           title: 'Liste des utilisateurs',
-          users: result
+          users: result,
         });
-    }
-    else {
-        throw new Error('No utilisateurs found.');
-    }
-  }
-  catch(error) {
-      console.log('Error when reading all utilisateurs: ' + error);
-      res.status(500).json({ error: "Echec de la lecure des utilisateurs." });
-      next(error);
+      } else {
+        res.status(404).json({
+          error: 'Echec de la lecture des utilisateurs.',
+        });
+        console.log('Echec de la lecture des utilisateurs.');
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: 'Echec de la lecture des utilisateurs.',
+    });
+    console.log('Echec de la lecture des utilisateurs: ' + error);
   }
 });
 
