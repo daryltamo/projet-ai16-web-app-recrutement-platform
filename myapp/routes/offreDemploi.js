@@ -34,6 +34,8 @@ router.post('/addOffer',  function (req, res, next){
     const etat = req.body.etat;
     const recruteur = req.body.recruteur;
 
+    console.log(num_offre, date_validite, indication, num_docs_req, etat, recruteur);
+
     try {
         offreDemploiModel.create(num_offre, date_validite, indication, num_docs_req, etat, recruteur, function (success) {
             if (success) {
