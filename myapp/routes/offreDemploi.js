@@ -26,12 +26,16 @@ router.get('/', function(req, res, next) {
 });
 
 // POST route for /offreDemploi
-router.post('/addoffer',  function (req, res, next){
-    const { date_validite, indication, num_docs_req, etat, recruteur } = req.body;
-    // console.log(date_validite, indication, num_docs_req, etat, recruteur);
-    
+router.post('/addOffer',  function (req, res, next){
+    const num_offre = req.body.num_offre;
+    const date_validite = req.body.date_validite;
+    const indication = req.body.indication;
+    const num_docs_req = req.body.num_docs_req;
+    const etat = req.body.etat;
+    const recruteur = req.body.recruteur;
+
     try {
-        offreDemploiModel.create(date_validite, indication, num_docs_req, etat, recruteur, function (success) {
+        offreDemploiModel.create(num_offre, date_validite, indication, num_docs_req, etat, recruteur, function (success) {
             if (success) {
                 res.json({
                     message: "Offre d'emploi bien ajoutée",
