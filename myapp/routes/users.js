@@ -31,9 +31,9 @@ router.post('/', function (req, res, next) {
       if (isvalid) {
           userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut,id_organisation, type_utilisateur, function (success) {
               if (success) {
-                  console.log("Utilisateur ajout� correctement");
+                  console.log("Utilisateur ajoute correctement");
                 } else {
-                  console.log("Utilisateur non ajout�");
+                  console.log("Utilisateur non ajoute");
                   res.status(500).json({ error: "Echec d'ajout de l'utilisateur" });
               }
           });
@@ -51,9 +51,9 @@ router.delete('/:email', function(req, res, next){
   console.log('Test de suppression d\'un utilisateur');
   userModel.deleteUser(email, function(success){
     if (success) {
-      console.log("Utilisateur supprim� avec succ�s");
+      console.log("Utilisateur supprime avec succes");
     } else {
-      console.log("Utilisateur non supprim�");
+      console.log("Utilisateur non supprime");
       res.status(500).json({ error: "Echec de suppression de l'utilisateur"});
     }
   })
