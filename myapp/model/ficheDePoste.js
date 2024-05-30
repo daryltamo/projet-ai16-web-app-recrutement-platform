@@ -1,17 +1,17 @@
-var db = require('./db.js');
+var db = require("./db.js");
 module.exports = {
     create: function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
         let sql_query = "INSERT INTO ficheDePoste (intitule, organisation, statut, responsable_hierarchique, type_metier, lieu_mission, rythme, fourchette_salariale, description) VALUES (?,?,?,?,?,?,?,?,?)";
         try {
             db.query(sql_query, [intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description], function(err, result) {
-                if (err)
+                if (err) {
                     throw err;
-                else {
-                    if(result.affectedRows !== 1)
-                        throw new Error("Echec de la requête SQL.");
-                    else {
+                } else {
+                    if(result.affectedRows === 1) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") créée avec succès.");
                         return true;
+                    } else {
+                        throw new Error("Echec de la requête SQL.");
                     }
                 }
             });
@@ -25,9 +25,9 @@ module.exports = {
         let sql_query = "SELECT * FROM ficheDePoste WHERE intitule = ? and organisation = ?";
         try {
             db.query(sql_query, [intitule_poste, id_organisation], function(err, result) {
-                if (err)
+                if (err) {
                     throw err;
-                else {
+                } else {
                     if(result.length > 0) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") trouvée (read).");
                         return result[0];
@@ -67,9 +67,9 @@ module.exports = {
         let sql_query = "SELECT * FROM ficheDePoste";
         try {
             db.query(sql_query, function(err, result) {
-                if (err)
+                if (err) {
                     throw err;
-                else {
+                } else {
                     if(result.length > 0) {
                         console.log("Fiches de postes trouvées avec succès.");
                         callback(result);
@@ -84,13 +84,13 @@ module.exports = {
         }
     },
 
-    update: function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description) {
+    update: function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, callback) {
         let sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, fourchette_salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";
         try {
             db.query(sql_query, [statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, intitule_poste, id_organisation], function(err, result) {
-                if (err)
+                if (err) {
                     throw err;
-                else {
+                } else {
                     if(result.affectedRows === 1) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") mise à jour avec succès.");
                         return true;
@@ -106,13 +106,13 @@ module.exports = {
         }
     },
 
-    delete: function (intitule_poste, id_organisation) {
+    delete: function (intitule_poste, id_organisation, callback) {
         let sql_query = "DELETE FROM ficheDePoste WHERE intitule = ? and organisation = ?";
         try {
             db.query(sql_query, [intitule_poste, id_organisation], function(err, result) {
-                if (err)
+                if (err) {
                     throw err;
-                else {
+                } else {
                     if(result.affectedRows === 1) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") supprimée avec succès.");
                         return true; // delete succeeded
@@ -127,13 +127,13 @@ module.exports = {
         }
     },
 
-    doesFicheDePosteExist: function (intitule_poste, id_organisation) {
+    doesFicheDePosteExist: function (intitule_poste, id_organisation, callback) {
         let sql_query = "SELECT * FROM ficheDePoste WHERE intitule = ? and organisation = ?";
         try {
             db.query(sql_query, [intitule_poste, id_organisation], function(err, result) {
-                if (err)
+                if (err) {
                     throw err;
-                else {
+                } else {
                     if(result.length > 0) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") existe.");
                         return true;

@@ -5,11 +5,13 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
+var inscriptionRouter = require('./routes/inscription');
 var usersRouter = require('./routes/users');
 var organisationRouter = require('./routes/organisation');
 var offreDemploiRouter = require('./routes/offreDemploi');
-var inscriptionRouter = require('./routes/inscription');
 var ficheDePosteRouter = require('./routes/ficheDePoste');
+var candidatureRouter = require('./routes/candidature')
+var demandeRouter = require('./routes/demande')
 
 var app = express();
 
@@ -29,9 +31,13 @@ app.use(express.static('./views'));
 app.use('/', indexRouter);
 app.use('/index', indexRouter);
 app.use('/users', usersRouter);
+app.use('/inscription', inscriptionRouter);
 app.use('/organisation', organisationRouter);
 app.use('/offreDemploi', offreDemploiRouter);
 app.use('/ficheDePoste', ficheDePosteRouter);
+app.use('/candidature', candidatureRouter);
+app.use('/demande', demandeRouter);
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

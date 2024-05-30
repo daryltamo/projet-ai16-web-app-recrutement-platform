@@ -1,143 +1,165 @@
-
-
-var db = require('./db.js');
+var db = require("./db.js");
 
 module.exports = {
-    create: async function (num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
+    create: function (num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
+        // ajouter une nouvelle offreDemploi dans la BD
         let sql_query = "INSERT INTO offreDemploi (num, date_validite, indication, num_docs_req, etat, id_recruteur) VALUES (?, ?, ?, ?, ?, ?)";
-        db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
-            if (err) {
-                console.log('Error when creating offreDemploi: ' + err);
-                callback(false);
-                return;
-            } else {
-                if (result.affectedRows > 0) {
-                    console.log('offreDemploi created successfully.');
-                    callback(true);
+        try {
+            db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offreDemploi created.');
-                    callback(false);
+                    if (result.affectedRows === 1) {
+                        console.log("offreDemploi(num=", result.insertId, ") creee avec succes.");
+                        callback(true);
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune offreDemploi cree.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la creation de offreDemploi(num=", num_offre, "): " + error);
+            callback(false);
+        }
     },
 
     read: function (num_offre, callback) {
+        // recuperer une offreDemploi depuis la BD
         let sql_query = "SELECT * FROM offreDemploi WHERE num= ?";
-        db.query(sql_query, num_offre, function (err, result) {
-            if (err) {
-                console.log('Error when reading offreDemploi(num_offre=', num_offre, '): ' + err);
-                callback(null);
-            } else {
-                if (result.length > 0) {
-                    console.log('offreDemploi(num_offre=', num_offre, ') found.');
-                    callback(result);
+        try {
+            db.query(sql_query, [num_offre], function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offreDemploi(num_offre=', num_offre, ') found.');
-                    callback(null);
+                    if (result.length > 0) {
+                        console.log("offreDemploi(num=", num_offre, ") trouvee.");
+                        callback(result);
+                    } else {
+                        throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (read) de offreDemploi(num=", num_offre, "): " + error);
+            callback(null);
+        }
     },
 
     readall:function (callback) {
+        // recuperer toutes les offresDemploi depuis la BD
         let sql_query = "SELECT * FROM offreDemploi";
-        db.query(sql_query, function (err, result) {
-            if (err) {
-                console.log('Error when reading all offresDemploi: ' + err);
-                callback(null);
-            } else {
-                if (result.length > 0) {
-                    console.log('offresDemploi found.');
-                    callback(result);
+        try {
+            db.query(sql_query, function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offresDemploi found.');
-                    callback(null);
+                    if (result.length > 0) {
+                        console.log("offresDemploi trouvees (readall).");
+                        callback(result);
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune offreDemploi trouvee.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (readall) des offresDemploi: " + error);
+            callback(null);
+        }
     },
 
     update:function (num_offre, date_validite, indication, num_docs_req, etat, recruteur, callback) {
+        // mettre a jour une offreDemploi dans la BD
         let sql_query = "UPDATE offreDemploi SET date_validite= ?, indication= ?, num_docs_req= ?, etat= ?, id_recruteur= ? WHERE num= ?";
-        db.query(sql_query, [date_validite, indication, num_docs_req, etat, recruteur, num_offre], function (err, result) {
-            if (err) {
-                console.log('Error when updating offreDemploi(num_offre=', num_offre, '): ' + err);
-                callback(false);
-                return;
-            } else {
-                if (result.affectedRows > 0) {
-                    console.log('offreDemploi(num_offre=', num_offre, ') updated successfully.');
-                    callback(true);
+        try{
+            db.query(sql_query, [date_validite, indication, num_docs_req, etat, recruteur, num_offre], function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offreDemploi(num_offre=', num_offre, ') found.');
-                    callback(false);
+                    if (result.affectedRows === 1) {
+                        console.log("offreDemploi(num_offre=", num_offre, ") mise a jour avec succes.");
+                        callback(true); // update succeeded
+                    } else {
+                        throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la mise a jour de offreDemploi(num_offre=", num_offre, "): " + error);
+            callback(false);
+        }
     },
 
     delete: function (num_offre, callback) {
+        // supprimer une offreDemploi de la BD
         let sql_query = "DELETE FROM offreDemploi WHERE num= ?";
-        db.query(sql_query, num_offre
-        , function (err, result) {
-            if (err) {
-                console.log('Error when deleting offreDemploi(num_offre=', num_offre, '): ' + err);
-                callback(false);
-                return;
-            } else {
-                if (result.affectedRows > 0) {
-                    console.log('offreDemploi(num_offre=', num_offre, ') deleted successfully.');
-                    callback(true);
+        try {
+            db.query(sql_query, [num_offre], function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offreDemploi(num_offre=', num_offre, ') found.');
-                    callback(false);
+                    if (result.affectedRows === 1){
+                        console.log("offreDemploi(num_offre=", num_offre, ") deleted successfully.");
+                        callback(true);
+                    } else {
+                        throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la suppression de offreDemploi(num_offre=", num_offre, "): " + error);
+            callback(false);
+        }
     },
 
     isOfferValid: function (num_offre, callback) {
+        // verifier si une offreDemploi est valide
         let sql_query = "SELECT date_validite FROM offreDemploi WHERE num_offre = ?";
-        db.query(sql_query, [num_offre], function (err, result) {
-            if (err) {
-                console.log('Error when checking validity of offreDemploi(num_offre=', num_offre, '): ' + err);
-                return false;
-            } else {
-                if (result.length > 0) {
-                    const date_validite_offer = new Date(result[0].date_validite);
-                    const currentDate = new Date();
-                    // Check if date_validite is greater than the current date
-                    if (date_validite_offer > currentDate) {
-                        callback(true);
-                    } else {
-                        callback(false);
-                    }
+        try {
+            db.query(sql_query, [num_offre], function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offreDemploi(num_offre=', num_offre, ') found.');
-                    callback(false);
+                    if (result.length === 1) {
+                        const date_validite_offer = new Date(result[0].date_validite);
+                        const currentDate = new Date();
+                        // Check if date_validite is greater than the current date
+                        if (date_validite_offer > currentDate) {
+                            callback(true);
+                        } else {
+                            callback(false);
+                        }
+                    } else {
+                        throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la verification de validite de offreDemploi(num_offre=", num_offre, "): " + error);
+            callback(false);
+        }
     },
     
     publishOffer: function (num_offre, callback) {
-        const NEED_OFFER_STATE = 'publié'
+        // publier une offreDemploi
+        const NEED_OFFER_STATE = "publié"
         let sql_query = "UPDATE offreDemploi SET etat= ? WHERE num= ?";
-        db.query(sql_query, [NEED_OFFER_STATE, num_offre], function (err, result) {
-            if (err) {
-                console.log('Error when publishing offreDemploi(num_offre=', num_offre, '): ' + err);
-                callback(false);
-            } else {
-                if (result.affectedRows > 0) {
-                    console.log('offreDemploi(num_offre=', num_offre, ') published successfully.');
-                    callback(true);
+        try {
+            db.query(sql_query, [NEED_OFFER_STATE, num_offre], function (err, result) {
+                if (err) {
+                    throw err;
                 } else {
-                    console.log('No offreDemploi(num_offre=', num_offre, ') found.');
-                    callback(false);
+                    if (result.affectedRows === 1) {
+                        console.log("offreDemploi(num_offre=", num_offre, ") publiee avec succes.");
+                        callback(true);
+                    } else {
+                        throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
+                    }
                 }
-            }
-        });
+            });
+        } catch (error) {
+            console.log("Erreur lors de la publication de offreDemploi(num_offre=", num_offre, "): " + error);
+            callback(false);
+        }
     },
 
     // other functions are to be implemented here

@@ -1,92 +1,114 @@
-var db = require('./db.js');
+var db = require("./db.js");
+
 module.exports = {
-    create: async function (id_recruteur, num_offre){
+    // ajouter une nouvelle gestionOffreDemploi dans la BD
+    create: function (id_recruteur, num_offre, callback){
         sql_query = "INSERT INTO gestionOffreDemploi (recruteur, num_offre_demploi) VALUES (?, ?)";
         try {
-            const result = await db.query(sql_query, [id_recruteur, num_offre]);
-            if (result.affectedRows === 1) {
-                console.log('gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ') created successfully.');
-                return true; //create succeeded
-            } else {
-                console.log('Error when creating gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ').');
-                return false; //create failed
-            }
-        }
-        catch (error) {
-            console.log('Error when creating gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + '): ' + error);
-            return false; //create failed
+            db.query(sql_query, [id_recruteur, num_offre], function(err, result) {
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.affectedRows === 1) {
+                        console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") creee avec succes.");
+                        callback(true); //create succeeded
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi cree.");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la creation de gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + "): " + error);
+            callback(false); //create failed
         }
     },
 
-    read: async function (id_recruteur, num_offre) {
+    read: function (id_recruteur, num_offre, callback) {
+        // recuperer une gestionOffreDemploi depuis la BD
         let sql_query = "SELECT * FROM gestionOffreDemploi WHERE recruteur= ? AND  num_offre_demploi= ?";
         try {
-            const result = await db.query(sql_query, [id_recruteur, num_offre]);
-            if (result.length === 1) {
-                console.log('gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ') found.');
-                return result[0];
-            } else {
-                console.log('No gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ') found.');
-                return null;
-            }
-        }
-        catch (error) {
-            console.log('Error when reading(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + '): ' + error);
-            return null;
+            db.query(sql_query, [id_recruteur, num_offre], function(err, result) {
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.length > 0) {
+                        console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") trouvee(read).");
+                        callback(result[0]);
+                    } else {
+                        throw new Error("Echec de la requête SQL/Aucune gestiontrouvee.");
+                    }
+                }
+            
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (read) de gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + "): " + error);
+            callback(null);
         }
     },
 
-    readall: async function () {
+    readall: function (callback) {
+        // recuperer toutes les gestionOffreDemploi depuis la BD
         let sql_query = "SELECT * FROM gestionOffreDemploi";
         try {
-            const result = await db.query(sql_query);
-            if (result.length > 0) {
-                console.log('gestionOffreDemploi found(readall).');
-                return result;
-            } else {
-                console.log('No gestionOffreDemploi found(readall).');
-                return null;
-            }
-        }
-        catch (error) {
-            console.log('Error when reading(readall) gestionOffreDemploi.' + error);
-            return null;
+            db.query(sql_query, function(err, result) {
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.length > 0) {
+                        console.log("gestionOffreDemploi trouvees (readall).");
+                        callback(result);
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi trouvee.");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (readall) gestionOffreDemploi: " + error);
+            callback(null);
         }
     },
 
-    update: async function (id_recruteur, num_offre) {
+    update: function (id_recruteur, num_offre, callback) {
+        // mettre à jour une gestionOffreDemploi dans la BD
         let sql_query = "UPDATE gestionOffreDemploi SET recruteur= ? WHERE num_offre_demploi= ?";
         try {
-            const result = await db.query(sql_query, [id_recruteur, num_offre]);
-            if (result.affectedRows === 1) {
-                console.log('gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ') updated successfully.');
-                return true; //update succeeded
-            } else {
-                console.log('Error when updating gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ').');
-                return false; //update failed
-            }
-        }
-        catch (error) {
-            console.log('Error when updating gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + '): ' + error);
-            return false; //update failed
+            db.query(sql_query, [id_recruteur, num_offre], function(err, result) {
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.affectedRows === 1) {
+                        console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") mise a jour avec succes.");
+                        callback(true); //update succeeded
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi trouvee.");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la mise a jour de gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + "): " + error);
+            callback(false); //update failed
         }
     },
 
-    delete: async function (id_recruteur, num_offre) {
+    delete: function (id_recruteur, num_offre, callback) {
+        // supprimer une gestionOffreDemploi de la BD
         let sql_query = "DELETE FROM gestionOffreDemploi WHERE recruteur= ? AND  num_offre_demploi= ?";
         try {
-            const result = await db.query(sql_query, [id_recruteur, num_offre]);
-            if (result.affectedRows === 1) {
-                console.log('gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ') deleted successfully.');
-                return true; //delete succeeded
-            } else {
-                console.log('Error when deleting gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + ').');
-                return false; //delete failed
-            }
-        }
-        catch (error) {
-            console.log('Error when deleting gestionOffreDemploi(recruteur=' + id_recruteur + ', num_offre_demploi=' + num_offre + '): ' + error);
-            return false; //delete failed
+            db.query(sql_query, [id_recruteur, num_offre], function(err, result) {
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.affectedRows === 1) {
+                        console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") supprimee avec succes.");
+                        callback(true); //delete succeeded
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi trouvee.");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la suppression de gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + "): " + error);
+            callback(false); //delete failed
         }
     },    
     // other functions are to be implemented here
