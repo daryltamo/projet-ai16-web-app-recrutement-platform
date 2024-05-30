@@ -29,11 +29,11 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static('./views'));
 
-app.use('/', connexionRouter);
+app.use('/', indexRouter);
 app.use('/index', indexRouter);
-app.use('/users', usersRouter);
 app.use('/inscription', inscriptionRouter);
 app.use('/connexion', connexionRouter);
+app.use('/users', usersRouter);
 app.use('/organisation', organisationRouter);
 app.use('/offreDemploi', offreDemploiRouter);
 app.use('/ficheDePoste', ficheDePosteRouter);

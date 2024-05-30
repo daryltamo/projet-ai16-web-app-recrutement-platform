@@ -3,89 +3,101 @@
 <head>
     <meta charset="utf-8">
     <title>MT Rec - Organisation</title>
+    <link rel="stylesheet" href="stylesheets/accueil.css">
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
 </head>
 <body>
-    <h1>
-        <%= title %>
-    </h1>
-    <table border>
-        <thead>
-            <tr>
-                <th>siren</th>
-                <th>Nom</th>
-                <th>Siege Social</th>
-                <th>Type Assos</th> 
-            </tr>
-        </thead>
-        <tbody>
-            <% organisations.forEach((org)=> { %>
-                <tr>
-                    <td>
-                        <%= org.siren %>
-                    </td>
-                    <td>
-                        <%= org.nom %>
-                    </td>
-                    <td>
-                        <%= org.siege_social %>
-                    </td>
-                    <td>
-                        <%= org.type_assos %>
-                    </td>
-                </tr>
-            <% } ) %>
-        </tbody>
-    </table>
-    <form action="/organisation/addOrganisation" method="post" id="organisationCreationRequestForm">
-        <label for="Siren de l'organisation">Siren de l'organisation:</label>
-        <input type="text" id="siren_org" name="siren_org" required><br>
-        
-        <label for="Nom del'organisation">Nom del'organisation:</label>
-        <input type="text" id="nom_org" name="nom_org" required><br>
-        
-        <label for="Siège social">Siège social:</label>
-        <input type="text" id="siege_social" name="siege_social" required><br>
-        
-        <label for="Type d'association">Type d'association:</label>
-        <input type="text" id="type_assos" name="type_assos" required><br>
-        
-        <button type="submit">Send</button>
-    </form>
-    <script>
-        document.getElementById('organisationCreationRequestForm').addEventListener('submit', function (event) {
-            event.preventDefault();  // Empêcher la soumission normale du formulaire
+    <main>
+        <div class="disposition_verticale">
+            <h1>
+                <%= title %>
+            </h1>
+            
+            <table border>
+                <thead>
+                    <tr>
+                        <th>siren</th>
+                        <th>Nom</th>
+                        <th>Siege Social</th>
+                        <th>Type Assos</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    <% organisations.forEach((org)=> { %>
+                        <tr>
+                            <td>
+                                <%= org.siren %>
+                            </td>
+                            <td>
+                                <%= org.nom %>
+                            </td>
+                            <td>
+                                <%= org.siege_social %>
+                            </td>
+                            <td>
+                                <%= org.type_assos %>
+                            </td>
+                        </tr>
+                    <% } ) %>
+                </tbody>
+            </table>
 
-            // Récupérer les valeurs du formulaire
-            var formData = {
-                siren_org: document.getElementById('siren_org').value,
-                nom_org: document.getElementById('nom_org').value,
-                prenom: document.getElementById('siege_social').value,
-                type_assos: document.getElementById('type_assos').value,
-            };
+            <div class="formulaire">
+                <h3>Demande de création d'une organisation</h3>
+                <form action="/organisation/addOrganisation" method="post" id="organisationCreationRequestForm">
+                    <label for="Siren de l'organisation">Siren de l'organisation:</label>
+                    <input type="text" id="siren_org" name="siren_org" required><br>
+                    
+                    <label for="Nom del'organisation">Nom del'organisation:</label>
+                    <input type="text" id="nom_org" name="nom_org" required><br>
+                    
+                    <label for="Siège social">Siège social:</label>
+                    <input type="text" id="siege_social" name="siege_social" required><br>
+                    
+                    <label for="Type d'association">Type d'association:</label>
+                    <input type="text" id="type_assos" name="type_assos" required><br>
+                    
+                    <input type="submit" value="Send">
+                    <input type="reset" value="Effacer">
+                </form>
 
-            // Envoi des données du formulaire en utilisant fetch API
-            fetch('/organisation/addorg', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData)
-            })
-                .then(response => response.json())
-                .then(data => {
-                    console.log('Success:', data);
-                    alert('organisation enregistree avec succès!');
-                    window.location.href = '/organisation';
+                <script>
+                    document.getElementById('organisationCreationRequestForm').addEventListener('submit', function (event) {
+                        event.preventDefault();  // Empêcher la soumission normale du formulaire
 
-                })
-                .catch((error) => {
-                    console.error('Error:', error);
-                    alert('Erreur lors de l\'enregistrement de l\'organisation.');
-                });
-        });
-    </script>
+                        // Récupérer les valeurs du formulaire
+                        var formData = {
+                            siren_org: document.getElementById('siren_org').value,
+                            nom_org: document.getElementById('nom_org').value,
+                            prenom: document.getElementById('siege_social').value,
+                            type_assos: document.getElementById('type_assos').value,
+                        };
+
+                        // Envoi des données du formulaire en utilisant fetch API
+                        fetch('/organisation/addorg', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log('Success:', data);
+                                alert('organisation enregistree avec succès!');
+                                window.location.href = '/organisation';
+
+                            })
+                            .catch((error) => {
+                                console.error('Error:', error);
+                                alert('Erreur lors de l\'enregistrement de l\'organisation.');
+                            });
+                    });
+                </script>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
 

@@ -11,6 +11,7 @@ router.post('/', function(req, res) {
                 res.status(200).json({
                     message: "Connexion réussie",
                 });
+                res.render('userList');
             } else {
                 res.status(401).json({
                     error: "Email ou mot de passe incorrect",

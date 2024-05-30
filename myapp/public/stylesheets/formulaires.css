@@ -33,6 +33,8 @@ a {
     border-radius: 5px; 
 }
 
+
+
 .formulaire input[type="submit"] {
     background-color: #0074D9; 
     color: white; 
@@ -44,5 +46,28 @@ a {
 }
 
 .formulaire input[type="submit"]:hover {
-    background-color: #0056b3; 
+    background-color: #0000ff;
 }
+
+.formulaire input[type="submit"]:active {
+    background-color: #00008B; 
+}
+
+.formulaire input[type="reset"] {
+    background-color: #ff0000; 
+    color: white; 
+    padding: 10px 20px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+}
+
+.formulaire input[type="reset"]:hover {
+    background-color: #cc0000; 
+}
+
+.formulaire input[type="reset"]:active {
+    background-color: #990000;
+}
+

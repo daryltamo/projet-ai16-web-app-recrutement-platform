@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>MT Rec - Inscription</title>
+    <title>MT Rec - Connexion</title>
+    <link rel="stylesheet" href="stylesheets/acceuil.css">
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
 </head>
@@ -19,7 +20,39 @@
                     <input type="password"  id="mdp" name="mdp" required>
             
                     <input type="submit" value="Se connecter">
-                    <input type="reset" value="Effacer"></form> 
+                    <input type="reset" value="Effacer">
+                </form>
+                <script>
+                    document.getElementById('connexionForm').addEventListener('submit', function (event) {
+                        event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+                        // Récupérer les valeurs du formulaire
+                        var formData = {
+                            email: document.getElementById('email').value,
+                            mdp: document.getElementById('mdp').value
+                        };
+
+                        // Envoi des données du formulaire en utilisant fetch API
+                        fetch('/connexion', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log('Success:', data);
+                                alert('Connexion réussie!');
+                                window.location.href = '/usersList';
+
+                            })
+                            .catch((error) => {
+                                console.error('Error:', error);
+                                alert('Erreur lors de la connexion.');
+                            });
+                    });
+                </script>
             </div>
             <img src="images/mt-logo.png" alt="ConnexionImage" class="image_presentation">
         </div>

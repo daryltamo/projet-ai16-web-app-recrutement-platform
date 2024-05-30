@@ -120,10 +120,11 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length === 1) {
-                        console.log("demande(id_demande=" + id_demande + ") is valid.");
+                        console.log("demande(id_demande=" + id_demande + ") est valide.");
                         callback(true);
                     } else {
-                        throw new Error("Echec de la requete SQL/Aucune demande trouvee.");
+                        console.log("demande(id_demande=" + id_demande + ") est invalide.");
+                        callback(false);
                     }
                 }
             }); 
