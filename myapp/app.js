@@ -34,6 +34,7 @@ app.use('/index', indexRouter);
 app.use('/inscription', inscriptionRouter);
 app.use('/connexion', connexionRouter);
 app.use('/users', usersRouter);
+// app.use('/usersList', usersRouter);
 app.use('/organisation', organisationRouter);
 app.use('/offreDemploi', offreDemploiRouter);
 app.use('/ficheDePoste', ficheDePosteRouter);

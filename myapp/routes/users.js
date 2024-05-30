@@ -5,37 +5,18 @@ var router = express.Router();
 
 /* GET users listing. */
 router.get('/', function(req, res, next) {
-    res.send('respond with a resource');
+    res.redirect('/users/usersList');
 });
 
 router.get('/users', function(req, res, next) {
-    try {
-        userModel.readall(function(result) {
-            if (result) {
-                res.render('utilisateur', {
-                    title: 'Liste des utilisateurs',
-                    users: result,
-                });
-            } else {
-                res.status(404).json({
-                    error: 'Echec de la lecture des utilisateurs.',
-                });
-                console.log('Echec de la lecture des utilisateurs.');
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: 'Echec de la lecture des utilisateurs.',
-        });
-        console.log('Echec de la lecture des utilisateurs: ' + error);
-    }
+    res.redirect('/users/usersList');
 });
 
 router.get('/usersList', function(req, res, next) {
     try {
         userModel.readall(function(result) {
             if (result) {
-                res.render('usersList', {
+                res.render('utilisateur', {
                     title: 'Liste des utilisateurs',
                     users: result,
                 });
@@ -126,7 +107,12 @@ router.delete('/:email', function(req, res, next) {
 });
 
 router.put('/', function(req, res, next) {
+
 });
 
+router.delete('/', function(req, res, next) {
+
+});
 
 module.exports = router;
+
