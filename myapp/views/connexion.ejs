@@ -2,30 +2,29 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>MT Rec - Connexion</title>
+    <title>MT Rec - Inscription</title>
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
-    <script src="script.js"></script>
 </head>
-
 <body>
     <main>
         <div class="disposition_horizontale">
-            <div class="disposition_verticale_formulaire">
-                <div class="formulaire">
-                    <h2>Connexion</h2>
-                    <label for="email">E-mail:</label>
+            <div class="formulaire">
+                <h2>Connexion</h2>
+                <form action="/connexion" method="post" id="connexionForm">
+                    <label for="email">E-mail</label>
                     <input type="text" id="email" name="email" required>
 
-                    <label for="mot_de_passe">Mot de passe:</label>
-                    <input type="password" id="mot_de_passe" name="mot_de_passe" required>
-
+                    <label for="mdp">Mot de passe</label>
+                    <input type="password"  id="mdp" name="mdp" required>
+            
                     <input type="submit" value="Se connecter">
-                </div>
-            <a href="inscription.html"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
+                    <input type="reset" value="Effacer"></form> 
             </div>
-            <img src="images/bureau_connexion.png" alt="Bureau" class="image_presentation">
+            <img src="images/mt-logo.png" alt="ConnexionImage" class="image_presentation">
         </div>
+        <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
     </main>
 </body>
 </html>
+

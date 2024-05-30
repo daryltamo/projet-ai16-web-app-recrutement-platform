@@ -48,7 +48,7 @@ router.post('/', function (req, res, next) {
       console.log('Test d\'ajout utilisateur **********************')
         if (isvalid) {
             userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut,id_organisation, type_utilisateur, function (success) {
-                if (success) {r
+                if (success) {
                   console.log("Utilisateur ajoute correctement");
                 } else {
                   res.status(500).json({

@@ -6,6 +6,7 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var inscriptionRouter = require('./routes/inscription');
+var connexionRouter = require('./routes/connexion');
 var usersRouter = require('./routes/users');
 var organisationRouter = require('./routes/organisation');
 var offreDemploiRouter = require('./routes/offreDemploi');
@@ -28,10 +29,11 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static('./views'));
 
-app.use('/', indexRouter);
+app.use('/', connexionRouter);
 app.use('/index', indexRouter);
 app.use('/users', usersRouter);
 app.use('/inscription', inscriptionRouter);
+app.use('/connexion', connexionRouter);
 app.use('/organisation', organisationRouter);
 app.use('/offreDemploi', offreDemploiRouter);
 app.use('/ficheDePoste', ficheDePosteRouter);
