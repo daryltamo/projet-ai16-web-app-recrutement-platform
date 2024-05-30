@@ -25,6 +25,29 @@ router.get('/', function(req, res, next) {
     }
 });
 
+// GET route for /organisation/:id
+router.get('/:siren_org', function(req, res, next) {
+    const siren_org = req.params.siren_org;
+    try {
+        organisationModel.read(siren_org, function(result) {
+            if (result) {
+                res.render('organisation-details', {
+                    title: 'Détails de l\'organisation',
+                    organisation: result });
+            } else {
+                res.status(404).json({
+                    error: "Organisation non trouvée.",
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de la lecture de l'organisation.",
+        });
+        console.log("Echec de la lecture (read) de l'organisation (id_organisation= " + id + "): " + error);
+    }
+});
+
 ////////////// TEST ///////////////////////
 // router.get('/', async function(req, res, next) {
 //     try {
@@ -53,8 +76,6 @@ router.get('/', function(req, res, next) {
 // });
 ////////////// END TEST ///////////////////////
 
-
-
 // POST route for /organisation
 router.post('/addOrganisation', function (req, res, next){
     const {siren_org, nom_org, siege_social, type_assos} = req.body;
@@ -74,37 +95,16 @@ router.post('/addOrganisation', function (req, res, next){
         });
     } catch (error) {
         res.status(500).json({
-            error: "Echec d'ajout de l'organisation",
+            error: "Echec d'ajout de l'organisation.",
         });
         console.log("Echec d'ajout de l'organisation: " + error);
     }
 });
 
-// GET route for /organisation/:id
-router.get('/organisation/:id', function(req, res, next) {
-    const siren_org = req.params.id;
-    try {
-        organisationModel.read(id, function(result) {
-            if (result) {
-                res.render('organisation-details', {
-                    title: 'Détails de l\'organisation',
-                    organisation: result });
-            } else {
-                res.status(404).json({
-                    error: "Organisation non trouvée.",
-                });
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: "Echec de la lecture de l'organisation.",
-        });
-        console.log("Echec de la lecture (read) de l'organisation (id_organisation= " + id + "): " + error);
-    }
-});
 
 // PUT route for /organisation/:id
-router.put('/organisation/:id', function(req, res, next) {
+router.put('/:siren_org', function(req, res, next) {
+    // const siren_org = req.params.siren_org;
     const {siren_org, nom_org, siege_social, type_assos} = req.body;
     try {
         organisationModel.update(siren_org, nom_org, siege_social, type_assos, function(success) {
@@ -127,8 +127,8 @@ router.put('/organisation/:id', function(req, res, next) {
 });
 
 // DELETE route for /organisation/:id
-router.delete('/organisation/:id', function(req, res, next) {
-    const siren_org = req.params.id;
+router.delete('/:siren_org', function(req, res, next) {
+    const siren_org = req.params.siren_org;
     try {
         organisationModel.delete(siren_org, function(success) {
             if (success) {
@@ -150,4 +150,3 @@ router.delete('/organisation/:id', function(req, res, next) {
 });
 
 module.exports = router;
-

@@ -111,5 +111,27 @@ module.exports = {
             callback(false); // delete failed
         }
     },
+    
+    download: function (id_piece_jointe, callback) {
+        // récupérer le chemin de la pièce jointe depuis la BD
+        let sql_query = "SELECT chemin FROM piecesJointes WHERE id-piece_jointe= ?";
+        try {
+            db.query(sql_query, [id_piece_jointe], function (err, result) {
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.length > 0) {
+                        console.log("pieceJointe(id_piece_jointe=" + id_piece_jointe + ") trouvee.");
+                        callback(result[0]);
+                    } else {
+                        throw new Error("Echec de la requete SQL/Aucune piece jointe trouvee.");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (read) de pieceJointe(id_piece_jointe=" + id_piece_jointe + "): " + error);
+            callback(null);
+        }
+    },
 }
 

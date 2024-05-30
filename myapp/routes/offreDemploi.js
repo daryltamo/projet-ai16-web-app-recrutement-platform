@@ -25,6 +25,31 @@ router.get('/', function(req, res, next) {
     }
 });
 
+// GET route for /offreDemploi/:id
+router.get('/:id', function(req, res, next) {
+    const num_offre = req.params.id;
+    try {
+        offreDemploiModel.read(num_offre, function(result) {
+            if (result) {
+                res.render('offreDemploi-details', {
+                    title: 'Détails de l\'offre d\'emploi',
+                    offreDemploi: result,
+                });
+            } else {
+                res.status(500).json({
+                    error: "Offre d'emploi non trouvée.",
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de la lecture de l'offre d'emploi.",
+        });
+        console.log("Echec de la lecture de l'offre d'emploi(num=" + num_offre+ "): " + error);
+        next(error);
+    }
+});
+
 // POST route for /offreDemploi
 router.post('/addOffer',  function (req, res, next){
     const num_offre = req.body.num_offre;
@@ -57,33 +82,8 @@ router.post('/addOffer',  function (req, res, next){
     }
 });
 
-// GET route for /offreDemploi/:id
-router.get('/offreDemploi/:id', function(req, res, next) {
-    const num_offre = req.params.id;
-    try {
-        offreDemploiModel.read(num_offre, function(result) {
-            if (result) {
-                res.render('offreDemploi-details', {
-                    title: 'Détails de l\'offre d\'emploi',
-                    offreDemploi: result,
-                });
-            } else {
-                res.status(500).json({
-                    error: "Offre d'emploi non trouvée.",
-                });
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: "Echec de la lecture de l'offre d'emploi.",
-        });
-        console.log("Echec de la lecture de l'offre d'emploi(num=" + num_offre+ "): " + error);
-        next(error);
-    }
-});
-
 // PUT route for /offreDemploi/:id
-router.put('/offreDemploi/:id', function (req, res, next) {
+router.put('/:id', function (req, res, next) {
     // const { date_validite, indication, num_docs_req, etat, recruteur } = req.body;
     const date_validite = req.body.date_validite;
     const indication = req.body.indication;
@@ -110,7 +110,7 @@ router.put('/offreDemploi/:id', function (req, res, next) {
 });
 
 // DELETE route for /offreDemploi/:id
-router.delete('/offreDemploi/:id', function (req, res, next) {
+router.delete('/:id', function (req, res, next) {
     const num_offre = req.params.id;
     try {
         offreDemploiModel.delete(num_offre, function(success) {
