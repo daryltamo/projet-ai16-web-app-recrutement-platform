@@ -1,84 +1,89 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
     <meta charset="utf-8">
     <title>MT Rec - Liste des utilisateurs</title>
     <link rel="stylesheet" href="stylesheets/accueil.css">
+    <link rel="stylesheet" href="stylesheets/connexion.css">
+    <link rel="stylesheet" href="stylesheets/formulaires.css">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
 </head>
-<header>
-  <img src="../images/mt-logo.png" class="logo">
-  <nav>
-    <a href="#">Devenez un recruteur</a>
-    <a href="#">Mes candidatures</a>
-    <a href="#">Profil</a>
-    <a href="#" class="deconnexion">Deconnexion</a>
-  </nav>
-</header>
-<body>
-  <h2>Plongeons dans<br>le monde du travail</h2>
 
-  <h1>
-    <%= title %>
-  </h1>
-  <table border>
-      <thead>
-          <tr>
-              <th>Firstname</th>
-              <th>Lastname</th>
-              <th>Email</th>
-          </tr>
+<header>
+    <img src="../images/mt-logo.png" class="logo">
+    <nav>
+        <a href="#">Devenez un recruteur</a>
+        <a href="#">Mes candidatures</a>
+        <a href="#">Profil</a>
+        <a href="#" class="deconnexion">Deconnexion</a>
+    </nav>
+</header>
+
+<body>
+    <h2>Plongeons dans<br>le monde du travail</h2>
+
+    <h1>
+        <%= title %>
+    </h1>
+    
+    <table border>
+        <thead>
+            <tr>
+                <th>Firstname</th>
+                <th>Lastname</th>
+                <th>Email</th>
+            </tr>
       </thead>
       <tbody>
-          <% users.forEach((user)=> { %>
-              <tr>
-                  <td>
-                      <%= user.prenom %>
-                  </td>
-                  <td>
-                      <%= user.nom %>
-                  </td>
-                  <td>
-                      <%= user.email %>
-                  </td>
-                  <td>
+            <% users.forEach((user)=> { %>
+            <tr>
+                <td>
+                    <%= user.prenom %>
+                </td>
+                <td>
+                    <%= user.nom %>
+                </td>
+                <td>
+                    <%= user.email %>
+                </td>
+                <td>
                     <button class="btn btn-outline btn-warning"> Modifier </button>
                 </td>
                 <td>
                     <button class="btn btn-outline btn-success" onclick="deleteUser('<%= user.email %>')"> Supprimer </button>
-                    </button>
                 </td>
-              </tr>
-          <% }) %>
+            </tr>
+            <% }) %>
       </tbody>
 
-  </table>
+    </table>
   
-  <form action="/users" method="post" id="utilisateurForm">
-    <label for="email">E-mail</label>
-    <input type="text" id="email" name="email" required><br>
+    <form action="/users" method="post" id="utilisateurForm">
+        <label for="email">E-mail</label>
+        <input type="text" id="email" name="email" required><br>
 
-    <label for="nom">Nom</label>
-    <input type="text" id="nom" name="nom" required><br>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" required><br>
 
-    <label for="prenom">Prénom</label>
-    <input type="text" id="prenom" name="prenom" required><br>
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" required><br>
 
-    <label for="telephone">Téléphone</label>
-    <input type="tel" id="telephone" name="telephone" required><br>
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" name="telephone" required><br>
 
-    <label for="mdp">Mot de passe</label>
-    <input type="password"  id="mdp"name="mdp" required><br>
+        <label for="mdp">Mot de passe</label>
+        <input type="password"  id="mdp"name="mdp" required><br>
 
-    <!-- <label for="mdp_repete">Mot de passe à nouveau</label>
-    <input type="password" id="mdp_repete" name="mdp_repete" required><br> -->
-    
+        <!-- <label for="mdp_repete">Mot de passe à nouveau</label>
+        <input type="password" id="mdp_repete" name="mdp_repete" required><br> -->
+        
+        <!-- <label for="date_creation_compte">Date création compte</label>
+        <input type="date" name="date_creation_compte" required>-->
 
-    <!-- <label for="date_creation_compte">Date création compte</label>
-    <input type="date" name="date_creation_compte" required>
--->
-
-    <input type="submit" value="S'inscrire"></form>
+        <input type="submit" value="S'inscrire">
+        <input type="reset" value="Effacer">
+    </form>
     <script>
         function deleteUser(email) {
             if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
@@ -106,5 +111,6 @@
         }
     </script>
 </body>
+
 </html>
 
