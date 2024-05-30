@@ -18,7 +18,7 @@ module.exports = {
             });
         }
         catch (error) {
-            console.log("Error when creating candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + "): " + error);
+            console.log("Erreur lors de la creation de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + "): " + error);
             callback(false);
         }
     },
@@ -31,7 +31,7 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length > 0) {
-                        console.log("candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") found.");
+                        console.log("candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") trouvee.");
                         callback(result[0]);
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune candidature trouvee.");
@@ -54,7 +54,7 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length > 0) {
-                        console.log("Candidatures found for jobOffer(idjobOffer=" + id_jobOffer + ").");
+                        console.log("Candidatures trouvees pour jobOffer(idjobOffer=" + id_jobOffer + ").");
                         callback(result);
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune candidature trouvee.");
@@ -76,8 +76,8 @@ module.exports = {
                 if (err) {
                     throw err;
                 } else {
-                    if (result.affectedRows > 0) {
-                        console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") updated successfully.");
+                    if (result.affectedRows === 1) {
+                        console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") mise a jour avec succes.");
                         callback(true); // update succeeded
                     } else
                         throw new Error("Echec de la requete SQL/Aucune candidature trouvee.");
@@ -97,7 +97,7 @@ module.exports = {
                 if (err) {
                     throw err;
                 } else {
-                    if (result.affectedRows > 0) {
+                    if (result.affectedRows === 1) {
                         console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") supprimee avec succes.");
                         callback(true); // delete succeeded
                     } else

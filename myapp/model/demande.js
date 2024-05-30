@@ -98,7 +98,7 @@ module.exports = {
                     throw err;
                 } else {
                     if(result.affectedRows === 1) {
-                        console.log("demande(id_demande=" + id_demande + ") deleted successfully.");
+                        console.log("demande(id_demande=" + id_demande + ") supprimee avec succes.");
                         callback(true); // delete succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune demande trouvee.");

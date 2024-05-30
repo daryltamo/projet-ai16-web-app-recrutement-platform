@@ -98,7 +98,7 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.affectedRows === 1){
-                        console.log("offreDemploi(num_offre=", num_offre, ") deleted successfully.");
+                        console.log("offreDemploi(num_offre=", num_offre, ") supprimee avec succes.");
                         callback(true);
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");

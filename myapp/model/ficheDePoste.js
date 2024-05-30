@@ -117,7 +117,7 @@ module.exports = {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") supprimée avec succès.");
                         return true; // delete succeeded
                     } else {
-                        throw new Error("Echec de la requête SQL.")
+                        throw new Error("Echec de la requête SQL/Aucune ficheDePoste trouvee .")
                     }
                 }
             });
