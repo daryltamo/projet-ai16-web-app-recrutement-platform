@@ -4,7 +4,7 @@ var express = require('express');
 var router = express.Router();
 var userModel = require('../model/utilisateur');
 
-router.post('/', function(req, res) {
+router.post('/connectUser', function(req, res) {
     const email = req.body.email;
     const mot_de_passe = req.body.mdp;
     try {
@@ -17,10 +17,64 @@ router.post('/', function(req, res) {
                     //     message: "Connexion réussie",
                     // });
                     // res.redirect('/users');
+                    console.log("Les paramètres fournis par l'utilisateur(email: " + email + ") lors de la connexion sont corrects.");
+                    userModel.isUserActive(email, function(err, isActive) {
+                        if (err) {
+                            throw err;
+                        } else if (isActive) {
+                            userModel.isUserACandidate(email, function(err, isCandidate) {
+                                if (err) {
+                                    throw err;
+                                } else if (isCandidate) {
+                                    res.json({
+                                        redirect: '/candidat/accueilCandidat',
+                                    });
+                                    console.log("Utilisateur(email: " + email + ") est connecté en tant que Candidat");
+                                    // res.redirect('/candidat/accueilCandidat');
+                                } else {
+                                    userModel.isUserARecruiter(email, function(err, isRecruiter) {
+                                        if (err) {
+                                            throw err;
+                                        } else if (isRecruiter) {
+                                            res.json({
+                                                redirect: '/recruteur/accueilRecruteur',
+                                            });
+                                            console.log("Utilisateur(email: " + email + ") est connecté en tant que Recruteur");
+                                            // res.redirect('/recruteur');
+                                        } else {
+                                            userModel.isUserAnAdmin(email, function(err, isAdmin) {
+                                                if (err) {
+                                                    throw err;
+                                                } else if (isAdmin) {
+                                                    res.json({
+                                                        redirect: '/admin/accueilAdmin',
+                                                    });
+                                                    console.log("Utilisateur(email: " + email + ") est connecté en tant qu'Admin");
+                                                    // res.redirect('/admin');
+                                                } else {
+                                                    res.status(401).json({
+                                                        error: "Role inconnu",
+                                                    });
+                                                    console.log("Role inconnu");
+                                                }
+                                            });
+                                        }
+                                    });
+                                }
+                            } );
+                            
+                        } else {
+                            res.status(401).json({
+                                error: "Compte inactif",
+                            });
+                            console.log("Compte inactif");
+                        }
+                    });
                 } else {
                     res.status(401).json({
                         error: "Email ou mot de passe incorrect",
                     });
+                    console.log("Email ou mot de passe incorrect");
                 }
             }
         });

@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="stylesheets/accueil.css">
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
+    <!-- <link rel="stylesheet" href="stylesheets/general.css"> -->
 </head>
 
 <body>
@@ -18,7 +19,7 @@
 
                 <h2>Connexion</h2>
 
-                <form action="/connexion" method="post" id="connexionForm">
+                <form action="/connexion/connectUser" method="post" id="connexionForm">
                     <label for="email">E-mail</label>
                     <input type="text" id="email" name="email" required>
 
@@ -28,7 +29,7 @@
                     <input type="submit" value="Se connecter">
                     <input type="reset" value="Effacer">
                 </form>
-
+                <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
                 <script>
                     document.getElementById('connexionForm').addEventListener('submit', function (event) {
                         event.preventDefault();  // Empêcher la soumission normale du formulaire
@@ -40,34 +41,35 @@
                         };
 
                         // Envoi des données du formulaire en utilisant fetch API
-                        fetch('/connexion', {
+                        fetch('/connexion/connectUser', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
                             },
                             body: JSON.stringify(formData)
                         })
-                            .then(response => response.json())
-                            .then(data => {
-                                console.log('Success:', data);
-                                alert('Connexion réussie!');
-                                window.location.href = '/users/';
-                                // TODO: faire la redirection depuis le controleur (routes/connexion.js)
-                            })
-                            .catch((error) => {
-                                console.log('Error:', error);
-                                alert('Erreur lors de la connexion.');
-                            });
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log('Success:', data);
+                            if (data.redirect) {
+                                // If the server responded with a redirect URL, redirect the user to this URL
+                                window.location.href = data.redirect;
+                            }
+                        })
+                        .catch((error) => {
+                            console.log('Error:', error);
+                            alert('Erreur lors de la connexion.');
+                        });
                     });
                 </script>
 
             </div>
-            
-            <img src="images/mt-logo.png" alt="ConnexionImage" class="image_presentation">
-
+            <div class="image_presentation">
+                <img src="images/clock-concept-illustration-freepik.jpg" alt="ConnexionImage" class="image_presentation">
+            </div>
         </div>
 
-        <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
+        
 
     </main>
 

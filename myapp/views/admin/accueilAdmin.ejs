@@ -3,11 +3,12 @@
 
 <head>
     <meta charset="utf-8">
-    <!-- <meta http-equiv="refresh" content="5;url=/"> -->
-    <title>MT Rec - Erreur</title>
+    
+    <title>MT Rec - Accueil Admin</title>
     <link rel="stylesheet" href="stylesheets/accueil.css">
-    <link rel="stylesheet" href="stylesheets/connexion.css">
+    <!-- <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
+    <link rel="stylesheet" href="stylesheets/general.css"> -->
 </head>
 
 <body>
@@ -17,10 +18,10 @@
         <img src="images/mt-logo.png" alt="Logo" class="logo">
     
         <nav>
-            <a href="#">Link 1</a>
-            <a href="#">link 2</a>
-            <a href="#">link 3</a>
-            <a href="#">link 4</a>
+            <a href="#">Gérer les organisations</a>
+            <a href="#">Gérer les recruteurs</a>
+            <a href="#">Gérer les utilisateurs</a>
+            <a href="#">Mon compte</a>
             <a href="#" class="deconnexion">Deconnexion</a>
         </nav>
     
@@ -28,8 +29,36 @@
     </header>
 
     <main>
-        <div>
+        <div class="disposition_horizontale">
 
+            <div class="disposition_verticale">
+
+                <div class="message_accueil">
+                    <h2>Bienvenue sur MT Rec</h2>
+                </div>
+
+                <div class="image_accueil">
+                    <img src="images/undraw_administrator_35pk.svg" alt="Admin">
+                </div>
+
+                <div class="message_accueil">
+                    <h3>Vous êtes connecté en tant qu'administrateur</h3>
+                </div>
+
+            </div>
+
+            <div class="disposition_verticale">
+
+                <div class="message_accueil">
+                    <h3>Que souhaitez-vous faire ?</h3>
+                    <a href="#" class="bouton_accueil">Gérer les organisations</a>
+                    <a href="#" class="bouton_accueil">Gérer les recruteurs</a>
+                    <a href="#" class="bouton_accueil">Gérer les utilisateurs</a>
+                    <a href="#" class="bouton_accueil">Mon compte</a>
+                </div>
+                
+            </div>
+            
         </div>
     </main>
 
@@ -42,8 +71,11 @@
             <a href="#">A propos de nous</a>
             <a href="#">Nous contacter</a>
         </div>
-    
-        <p>© MT Rec 2024</p>
+
+        <div class="copyright">
+            <p>Copyright - MT Rec 2024©</p>
+        </div>
+        
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>

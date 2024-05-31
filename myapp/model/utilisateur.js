@@ -158,13 +158,14 @@ module.exports = {
 
     isUserActive: function (email, callback) {
         // verifier si un utilisateur est actif (statut = 1)
+        const ACTIVE_USER_STATUS = 1;
         let sql_query = "SELECT statut FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function (err, result) {
                 if (err) {
                     throw err;
                 } else {
-                    if (result.length == 1 && result[0].statut === 1) {
+                    if (result.length == 1 && result[0].statut === ACTIVE_USER_STATUS) {
                         callback(true)
                     } else {
                         callback(false);
