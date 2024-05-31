@@ -22,6 +22,8 @@
 
 - Utiliser les console.log pour gérer les erreurs (affichage dans le terminal) -> fonctions dans les routes et vues qui gèrent les erreurs
 
+- Tout d'abord finir la partie fonctionnelle du site web (lister des offre d'emplois avec possibilité de filtrage, etc)
+
 #### Questions sur le cahier des charges (A poser au prof) émergées lors de la séance de TD du 1er Mars 2024
 ---
  - Est-ce qu'un recruteur doit obligatoirement être associer ou faire partie d'une organisation ?
