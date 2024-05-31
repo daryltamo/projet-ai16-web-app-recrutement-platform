@@ -5,7 +5,6 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
-var inscriptionRouter = require('./routes/inscription');
 var connexionRouter = require('./routes/connexion');
 var usersRouter = require('./routes/users');
 var organisationRouter = require('./routes/organisation');
@@ -31,7 +30,7 @@ app.use(express.static('./views'));
 
 app.use('/', indexRouter);
 app.use('/index', indexRouter);
-app.use('/inscription', inscriptionRouter);
+app.use('/inscription', usersRouter);
 app.use('/connexion', connexionRouter);
 app.use('/users', usersRouter);
 // app.use('/usersList', usersRouter);
