@@ -11,7 +11,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("offreDemploi(num=", result.insertId, ") creee avec succes.");
-                        callback(true);
+                        callback(true); // create offreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune offreDemploi cree.");
                     }
@@ -77,7 +77,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("offreDemploi(num_offre=", num_offre, ") mise a jour avec succes.");
-                        callback(true); // update succeeded
+                        callback(true); // update offreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
                     }
@@ -99,7 +99,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1){
                         console.log("offreDemploi(num_offre=", num_offre, ") supprimee avec succes.");
-                        callback(true);
+                        callback(true); // delete offreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
                     }
@@ -124,9 +124,9 @@ module.exports = {
                         const currentDate = new Date();
                         // Check if date_validite is greater than the current date
                         if (date_validite_offer > currentDate) {
-                            callback(true);
+                            callback(true); // offreDemploi is valid
                         } else {
-                            callback(false);
+                            callback(false); // offreDemploi is invalid
                         }
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
@@ -135,7 +135,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la verification de validite de offreDemploi(num_offre=", num_offre, "): " + error);
-            callback(false);
+            callback(false); // offreDemploi is invalid
         }
     },
     
@@ -150,7 +150,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("offreDemploi(num_offre=", num_offre, ") publiee avec succes.");
-                        callback(true);
+                        callback(true); // publish offreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune offreDemploi trouvee.");
                     }
@@ -158,7 +158,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la publication de offreDemploi(num_offre=", num_offre, "): " + error);
-            callback(false);
+            callback(false); // publish offreDemploi failed
         }
     },
 

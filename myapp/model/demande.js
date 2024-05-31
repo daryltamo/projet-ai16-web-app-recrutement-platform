@@ -11,7 +11,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("demande(id=", result.insertId, ") creee avec succes.");
-                        callback(true);
+                        callback(true); // create demande succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune demande cree.");
                     }
@@ -77,7 +77,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("demande(id_demande=" + id_demande + ") mise a jour avec succes.");
-                        callback(true); // update succeeded
+                        callback(true); // update demande succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune demande trouvee.");
                     }
@@ -99,7 +99,7 @@ module.exports = {
                 } else {
                     if(result.affectedRows === 1) {
                         console.log("demande(id_demande=" + id_demande + ") supprimee avec succes.");
-                        callback(true); // delete succeeded
+                        callback(true); // delete demande succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune demande trouvee.");
                     }

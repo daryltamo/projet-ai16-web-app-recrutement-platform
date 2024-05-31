@@ -9,7 +9,7 @@ module.exports = {
                 } else {
                     if(result.affectedRows === 1) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") créée avec succès.");
-                        return true;
+                        callback(true);
                     } else {
                         throw new Error("Echec de la requête SQL.");
                     }
@@ -17,7 +17,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la création de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
-            return false;
+            callback(false);
         }  
     },
 
@@ -30,7 +30,7 @@ module.exports = {
                 } else {
                     if(result.length > 0) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") trouvée (read).");
-                        return result[0];
+                        callback(result[0]);
                     } else {
                         throw new Error("Aucune fiche de poste trouvée.");
                     }
@@ -39,7 +39,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la lecture (read) de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
-            return null;
+            callback(null);;
         }
     },
 
@@ -93,7 +93,7 @@ module.exports = {
                 } else {
                     if(result.affectedRows === 1) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") mise à jour avec succès.");
-                        return true;
+                        callback(true);
                     } else {
                         throw new Error("Echec de la requête SQL.")
                     }
@@ -102,7 +102,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la mise à jour de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
-            return false; // update failed
+            callback(false); // update failed
         }
     },
 
@@ -115,7 +115,7 @@ module.exports = {
                 } else {
                     if(result.affectedRows === 1) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") supprimée avec succès.");
-                        return true; // delete succeeded
+                        callback(true); // delete succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune ficheDePoste trouvee .")
                     }
@@ -123,7 +123,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la suppression de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
-            return false; // delete failed
+            callback(false); // delete failed
         }
     },
 
@@ -136,7 +136,7 @@ module.exports = {
                 } else {
                     if(result.length > 0) {
                         console.log("ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + ") existe.");
-                        return true;
+                        callback(true);
                     } else {
                         throw new Error("ficheDePoste non trouvée.");
                     }
@@ -144,7 +144,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la vérification de l'existence de ficheDePoste(intitule=" + intitule_poste + ", organisation=" + id_organisation + "): " + error);
-            return false;
+            callback(false);
         }
     },
 }

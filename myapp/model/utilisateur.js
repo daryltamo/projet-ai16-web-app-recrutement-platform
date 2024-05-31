@@ -11,7 +11,7 @@ module.exports = {
                 } else {
                     if(result.affectedRows === 1) {
                         console.log("Utilisateur(email= " + result.insertId + ") cree avec succes.");
-                        callback(true);
+                        callback(true); // create utilisateur succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
                     }
@@ -77,7 +77,7 @@ module.exports = {
                 } else {
                     if(result.affectedRows === 1) {
                         console.log("Utilisateur(email= " + email + ") mis a jour avec succes.");
-                        callback(true);
+                        callback(true); // update utilisateur succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
                     }
@@ -99,7 +99,7 @@ module.exports = {
                 } else  {
                     if(results.affectedRows === 1) {
                         console.log("Utilisateur(email= " + email + ") supprime avec succes.");
-                        callback(true);
+                        callback(true); // delete utilisateur succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
                     }
@@ -120,14 +120,15 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length == 1 && result[0].mot_de_passe === password) { 
-                        callback(true) 
+                        console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont corrects.");
+                        callback(true); // utilisateur valide
                     } else { 
-                        callback(false); 
+                        console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont incorrects.");
+                        callback(false); // utilisateur invalide
                     }
                 }
             });
-        }
-        catch (error) {
+        } catch (error) {
             console.log("Erreur lors de la lecture de l'utilisateur (email= " + email + "): " + error);
             callback(false);
         }
@@ -144,7 +145,7 @@ module.exports = {
                 } else {
                     if(results.affectedRows === 1) {
                         console.log("Utilisateur(email= " + email + ") desactive avec succes.");
-                        callback(true);
+                        callback(true); // desactivation utilisateur reussie
                     } else {
                         throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
                     }
@@ -152,7 +153,7 @@ module.exports = {
             });
         } catch (error) {
             console.log("Erreur lors de la desactivation de l'utilisateur(email= " + email + "): " + error);
-            callback(false);
+            callback(false); // desactivation utilisateur echouee
         }
     },
 
@@ -166,8 +167,10 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length == 1 && result[0].statut === ACTIVE_USER_STATUS) {
-                        callback(true)
+                        console.log("Utilisateur(email= " + email + ") est actif.");
+                        callback(true); // utilisateur actif
                     } else {
+                        console.log("Utilisateur(email= " + email + ") est inactif.");
                         callback(false);
                     }
                 }
@@ -188,8 +191,10 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length == 1 && result[0].type_utilisateur === USER_TYPE_ADMIN) {
-                        callback(true)
+                        console.log("Utilisateur(email= " + email + ") est un admin.");
+                        callback(true); // utilisateur est admin
                     } else {
+                        console.log("Utilisateur(email= " + email + ") n'est pas un admin.");
                         callback(false);
                     }
                 }
@@ -210,8 +215,10 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length == 1 && result[0].type_utilisateur === USER_TYPE_RECRUTEUR) {
-                        callback(true)
+                        console.log("Utilisateur(email= " + email + ") est un recruteur.");
+                        callback(true); // utilisateur est recruteur
                     } else {
+                        console.log("Utilisateur(email= " + email + ") n'est pas un recruteur.");
                         callback(false);
                     }
                 }
@@ -224,7 +231,7 @@ module.exports = {
     
     isUserACandidate: function (email, callback) {
         // verifier si un utilisateur est candidat (type_utilisateur = 'Candidat')
-        const USER_TYPE_CANDIDATE = "Candidata";
+        const USER_TYPE_CANDIDATE = "Candidat";
         let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function (err, result) {
@@ -232,8 +239,10 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length == 1 && result[0].type_utilisateur === USER_TYPE_CANDIDATE) {
-                        callback(true)
+                        console.log("Utilisateur(email= " + email + ") est un candidat.");
+                        callback(true); // utilisateur est candidat
                     } else {
+                        console.log("Utilisateur(email= " + email + ") n'est pas un candidat.");
                         callback(false);
                     }
                 }

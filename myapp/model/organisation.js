@@ -10,7 +10,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("Organisation(siren= " + siren_org + ") creee avec succes.");
-                        callback(true);
+                        callback(true); // create organisation succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune organisation creee.");
                     }
@@ -91,7 +91,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("Organisation(siren= " + siren_org + ") mise a jour avec succes.");
-                        callback(true);
+                        callback(true); // update organisation succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune organisation trouvee.");
                     }
@@ -112,7 +112,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("Organisation(siren= " + siren_org + ") supprimee avec succes.");
-                        callback(true);
+                        callback(true); // delete organisation succeeded
                     } else {
                         throw new Error("Echec de la requête SQL/Aucune organisation trouvee.");
                     }

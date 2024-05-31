@@ -10,7 +10,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("Candidature(id=" + result.insertId + ") creee avec succes.");
-                        callback(true);
+                        callback(true); // create candidature succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune candidature trouvee.");
                     }

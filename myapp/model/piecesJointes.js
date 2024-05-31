@@ -12,7 +12,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("pieceJointe(id=" + result.insertId + ") creee avec succes.");
-                        callback(true);
+                        callback(true); // create pieceJointe succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune piece jointe trouvee.");
                     }
@@ -78,7 +78,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("pieceJointe(id_picejointe=" + id_piece_jointe + ") mise a jour avec succes.");
-                        callback(true); // update succeeded
+                        callback(true); // update pieceJointe succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune piece jointe trouvee.");
                     }
@@ -100,7 +100,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("pieceJointe(id_picejointe=" + id_piece_jointe + ") supprimee avec succes.");
-                        callback(true); // delete succeeded
+                        callback(true); // delete pieceJointe succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune piece jointe trouvee.");
                     }

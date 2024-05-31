@@ -11,7 +11,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") creee avec succes.");
-                        callback(true); //create succeeded
+                        callback(true); //create gestionOffreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi cree.");
                     }
@@ -78,7 +78,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") mise a jour avec succes.");
-                        callback(true); //update succeeded
+                        callback(true); //update gestionOffreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi trouvee.");
                     }
@@ -100,7 +100,7 @@ module.exports = {
                 } else {
                     if (result.affectedRows === 1) {
                         console.log("gestionOffreDemploi(recruteur=" + id_recruteur + ", num_offre_demploi=" + num_offre + ") supprimee avec succes.");
-                        callback(true); //delete succeeded
+                        callback(true); //delete gestionOffreDemploi succeeded
                     } else {
                         throw new Error("Echec de la requete SQL/Aucune gestionOffreDemploi trouvee.");
                     }
