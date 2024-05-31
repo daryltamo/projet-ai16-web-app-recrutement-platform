@@ -26,7 +26,8 @@ router.post('/connectUser', function(req, res) {
                                 if (err) {
                                     throw err;
                                 } else if (isCandidate) {
-                                    res.json({
+                                    res.status(200).json({
+                                        message: 'Success',
                                         redirect: '/candidat/accueilCandidat',
                                     });
                                     console.log("Utilisateur(email: " + email + ") est connecté en tant que Candidat");
@@ -36,7 +37,8 @@ router.post('/connectUser', function(req, res) {
                                         if (err) {
                                             throw err;
                                         } else if (isRecruiter) {
-                                            res.json({
+                                            res.status(200).json({
+                                                message: 'Success',
                                                 redirect: '/recruteur/accueilRecruteur',
                                             });
                                             console.log("Utilisateur(email: " + email + ") est connecté en tant que Recruteur");
@@ -46,8 +48,10 @@ router.post('/connectUser', function(req, res) {
                                                 if (err) {
                                                     throw err;
                                                 } else if (isAdmin) {
-                                                    res.json({
+                                                    res.status(200).json({
+                                                        message: 'Success',
                                                         redirect: '/admin/accueilAdmin',
+                                                        data: areParametersValid,
                                                     });
                                                     console.log("Utilisateur(email: " + email + ") est connecté en tant qu'Admin");
                                                     // res.redirect('/admin');
