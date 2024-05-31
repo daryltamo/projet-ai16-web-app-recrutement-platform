@@ -20,6 +20,8 @@
 
 - Pouvoir tester la compatibilité de mot de passe en frontend
 
+- Utiliser les console.log pour gérer les erreurs (affichage dans le terminal) -> fonctions dans les routes et vues qui gèrent les erreurs
+
 #### Questions sur le cahier des charges (A poser au prof) émergées lors de la séance de TD du 1er Mars 2024
 ---
  - Est-ce qu'un recruteur doit obligatoirement être associer ou faire partie d'une organisation ?
