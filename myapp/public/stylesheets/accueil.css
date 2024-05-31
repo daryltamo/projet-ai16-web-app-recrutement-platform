@@ -17,12 +17,21 @@ body, html {
 }
 
 header {
+    margin-top: 0;
     background-color: #0074D9;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
+}
+
+footer {
+    margin-bottom: 0;
+    background-color: #0074D9;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+}
 
 nav {
     padding: 10px 0;
@@ -45,11 +54,27 @@ ul {
     font-size: 36px;
 }
 
-h2 {
+h1 {
     text-align: center;
     font-family: Kanit-Bold;
     color: black;
     font-size: 80px;
+    margin-left: 5%;
+}
+
+h2 {
+    text-align: center;
+    font-family: Kanit-Bold;
+    color: black;
+    font-size: 50px;
+    margin-left: 5%;
+}
+
+h3 {
+    text-align: center;
+    font-family: Kanit-Bold;
+    color: black;
+    font-size: 30px;
     margin-left: 5%;
 }
 

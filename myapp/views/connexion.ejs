@@ -9,10 +9,15 @@
 </head>
 
 <body>
+
     <main>
+        
         <div class="disposition_horizontale">
+
             <div class="formulaire">
+
                 <h2>Connexion</h2>
+
                 <form action="/connexion" method="post" id="connexionForm">
                     <label for="email">E-mail</label>
                     <input type="text" id="email" name="email" required>
@@ -23,6 +28,7 @@
                     <input type="submit" value="Se connecter">
                     <input type="reset" value="Effacer">
                 </form>
+
                 <script>
                     document.getElementById('connexionForm').addEventListener('submit', function (event) {
                         event.preventDefault();  // Empêcher la soumission normale du formulaire
@@ -54,11 +60,17 @@
                             });
                     });
                 </script>
+
             </div>
+            
             <img src="images/mt-logo.png" alt="ConnexionImage" class="image_presentation">
+
         </div>
+
         <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
+
     </main>
+
 </body>
 
 </html>

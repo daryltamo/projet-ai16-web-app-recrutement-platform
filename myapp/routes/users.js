@@ -35,7 +35,7 @@ router.get('/usersList', function(req, res, next) {
     }
 });
 
-router.post('/', function(req, res, next) {
+router.post('/addUser', function(req, res, next) {
     const email = req.body.email; // body pour les posts et params pour le get
     const mot_de_passe = req.body.mdp;
     const nom = req.body.nom;
@@ -44,7 +44,8 @@ router.post('/', function(req, res, next) {
     const statut = 1; // 1 renseigne sur le fait que l'utilisateur soit actif par defaut
     const type_utilisateur = "Candidat";
     const id_organisation = 0; //par defaut
-    const date_creation_compte = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    const date_creation_compte = new Date();
+
 
     console.log('Test d\'ajout utilisateur')
 

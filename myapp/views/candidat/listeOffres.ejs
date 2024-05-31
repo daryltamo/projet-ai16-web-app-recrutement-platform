@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>MT Rec - Offres d'emploi</title>
+    <!-- <link rel="stylesheet" href="stylesheets/general.css"> -->
+    <link rel="stylesheet" href="stylesheets/accueil.css">
+    <!-- <link rel="stylesheet" href="stylesheets/connexion.css">
+    <link rel="stylesheet" href="stylesheets/formulaires.css"> -->
+</head>
+
+<body>
+    <header>
+    
+        <img src="images/mt-logo.png" alt="Logo" class="logo">
+    
+        <nav>
+            <a href="#">Link 1</a>
+            <a href="#">link 2</a>
+            <a href="#">link 3</a>
+            <a href="#">link 4</a>
+            <a href="#" class="deconnexion">Deconnexion</a>
+        </nav>
+    
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    </header>
+
+    <main>
+        <div class="disposition_verticale">
+            <h2>
+                <%= title %>
+            </h2>
+            <table border>
+                <thead>
+                    <tr>
+                        <th>Numero de l'offre</th>
+                        <th>Date de fin de validité</th>
+                        <th>Indication</th>
+                        <th>Documents requis</th>
+                        <th>Etat</th> 
+                        <th>Recruteur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% offresDemploi.forEach((offer)=> { %>
+                        <tr>
+                            <td>
+                                <%= offer.num %>
+                            </td>
+                            <td>
+                                <%= offer.date_validite %>
+                            </td>
+                            <td>
+                                <%= offer.indication %>
+                            </td>
+                            <td>
+                                <%= offer.num_docs_req %>
+                            </td>
+                            <td>
+                                <%= offer.etat %>
+                            </td>
+                            <td>
+                                <%= offer.id_recruteur %>
+                            </td>
+                        </tr>
+                    <% } ) %>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer>
+
+        <img src="images/mt-logo.png" alt="Logo" class="logo">
+    
+        <div>
+            <a href="#">A propos de nous</a>
+            <a href="#">Nous contacter</a>
+        </div>
+        <p>© MT Rec 2024</p>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    
+    </footer>
+
+</body>
+
+</html>
+

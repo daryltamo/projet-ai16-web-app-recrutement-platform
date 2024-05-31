@@ -3,13 +3,13 @@ var db = require('./db.js');
 module.exports = {
     create: function (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
         // ajout d'un nouvel utilisateur dans la BD
-        let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?);";
+        let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
         try {
             db.query(sql_query, [email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result){
                 if (err) {
                     throw err;
                 } else {
-                    if(results.affectedRows === 1) {
+                    if(result.affectedRows === 1) {
                         console.log("Utilisateur(email= " + result.insertId + ") cree avec succes.");
                         callback(true);
                     } else {
@@ -25,7 +25,7 @@ module.exports = {
 
     read: function (email, callback) {
         // recuperer un utilisateur depuis la BD
-        let sql_query = "SELECT * FROM utilisateur WHERE email = ?;";
+        let sql_query = "SELECT * FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function(err, result) { 
                 if (err) {
@@ -47,7 +47,7 @@ module.exports = {
 
     readall: function (callback) { 
         // recuperer tous les utilisateurs depuis la BD
-        let sql_query = "SELECT * FROM utilisateur;";
+        let sql_query = "SELECT * FROM utilisateur";
         try {
             db.query(sql_query, function (err, results) { 
                 if (err) {
@@ -69,7 +69,7 @@ module.exports = {
 
     update: function (email, nom, prenom, mot_de_passe, type_utilisateur, num_telephone, date_creation, statut, organisation, callback) {
         // mettre a jour un utilisateur dans la BD
-        sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, mot_de_passe = ?, num_telephone = ?, date_creation = ?, statut = ?, organisation = ?, type_utilisateur = ? WHERE email = ?;";
+        sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, mot_de_passe = ?, num_telephone = ?, date_creation = ?, statut = ?, organisation = ?, type_utilisateur = ? WHERE email = ?";
         try {
             db.query(sql_query, [nom, prenom, mot_de_passe, num_telephone, date_creation, statut, organisation, type_utilisateur, email], function(err, result){
                 if (err) {
@@ -91,7 +91,7 @@ module.exports = {
 
     deleteUser: function (email, callback) {
         // supprimer un utilisateur de la BD
-        let sql_query = "DELETE FROM utilisateur WHERE email = ?;";
+        let sql_query = "DELETE FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function(err, results){
                 if (err) {
@@ -113,7 +113,7 @@ module.exports = {
 
     areValid: function (email, password, callback) {
         // verifier les parametres (email, mdp) d'un utilisateur
-        let sql = "SELECT mot_de_passe FROM utilisateur WHERE email = ?;"; 
+        let sql = "SELECT mot_de_passe FROM utilisateur WHERE email = ?"; 
         try {
             db.query(sql, [email], function (err, result) { 
                 if (err) {
@@ -136,7 +136,7 @@ module.exports = {
     deactivateUser: function(email, callback) {
         // desactiver un utilisateur
         const INACTIVE_USER_STATUS = 0;
-        let sql_query = "UPDATE utilisateur SET staut= ? WHERE email= ?;";
+        let sql_query = "UPDATE utilisateur SET staut= ? WHERE email= ?";
         try {
             db.query(sql_query, [INACTIVE_USER_STATUS, email], function(err, results){
                 if (err) {
@@ -158,7 +158,7 @@ module.exports = {
 
     isUserActive: function (email, callback) {
         // verifier si un utilisateur est actif (statut = 1)
-        let sql_query = "SELECT statut FROM utilisateur WHERE email = ?;";
+        let sql_query = "SELECT statut FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function (err, result) {
                 if (err) {
@@ -180,7 +180,7 @@ module.exports = {
     isUserAnAdmin: function (email, callback) {
         // verifier si un utilisateur est admin (type_utilisateur = 'Administrateur')
         const USER_TYPE_ADMIN = "Administrateur";
-        let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?;";
+        let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function (err, result) {
                 if (err) {
@@ -202,7 +202,7 @@ module.exports = {
     isUserARecruiter: function (email, callback) {
         // verifier si un utilisateur est recruteur (type_utilisateur = 'Recuteur')
         const USER_TYPE_RECRUTEUR = "Recruteur";
-        let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?;";
+        let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function (err, result) {
                 if (err) {
@@ -224,7 +224,7 @@ module.exports = {
     isUserACandidate: function (email, callback) {
         // verifier si un utilisateur est candidat (type_utilisateur = 'Candidat')
         const USER_TYPE_CANDIDATE = "Candidata";
-        let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?;";
+        let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
             db.query(sql_query, [email], function (err, result) {
                 if (err) {

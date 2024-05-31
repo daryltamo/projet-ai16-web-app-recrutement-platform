@@ -14,7 +14,7 @@
         <div class="disposition_horizontale">
             <div class="formulaire">
                 <h2>Inscription</h2>
-                <form action="/users" method="post" id="utilisateurForm">
+                <form action="/users/addUser" method="post" id="inscriptionForm">
                     <label for="email">E-mail</label>
                     <input type="text" id="email" name="email" required>
 
@@ -40,6 +40,44 @@
                     <input type="submit" value="S'inscrire">
                     <input type="reset" value="Effacer">
                 </form>
+
+                <script>
+                    document.getElementById('inscriptionForm').addEventListener('submit', function (event) {
+                        event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+                        // Récupérer les valeurs du formulaire
+                        var formData = {
+                            email: document.getElementById('email').value,
+                            nom: document.getElementById('nom').value,
+                            prenom: document.getElementById('prenom').value,
+                            telephone: document.getElementById('telephone').value,
+                            mdp: document.getElementById('mdp').value,
+                            mdp_repete: document.getElementById('mdp_repete').value
+                            
+                        };
+
+                        // Envoi des données du formulaire en utilisant fetch API
+                        fetch('/users/addUser', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log('Success:', data);
+                                alert('Inscription réussie!');
+                                window.location.href = '/connexion';
+                                // TODO: faire la redirection depuis le controleur (routes/connexion.js)
+                            })
+                            .catch((error) => {
+                                console.log('Error:', error);
+                                alert('Erreur lors de la connexion.');
+                            });
+                    });
+                </script>
+
             </div>
             <img src="images/bureau_connexion.png" alt="Bureau" class="image_presentation">
         </div>

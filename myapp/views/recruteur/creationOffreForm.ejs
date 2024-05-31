@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>MT Rec - Offres d'emploi</title>
+    <link rel="stylesheet" href="stylesheets/accueil.css">
+    <!-- <link rel="stylesheet" href="stylesheets/accueil.css">
+    <link rel="stylesheet" href="stylesheets/connexion.css">
+    <link rel="stylesheet" href="stylesheets/formulaires.css"> -->
+</head>
+
+<body>
+    <header>
+    
+        <img src="images/mt-logo.png" alt="Logo" class="logo">
+    
+        <nav>
+            <a href="#">Link 1</a>
+            <a href="#">link 2</a>
+            <a href="#">link 3</a>
+            <a href="#">link 4</a>
+            <a href="#" class="deconnexion">Deconnexion</a>
+        </nav>
+    
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    </header>
+
+    <main>
+        <div class="disposition_verticale">
+
+            <h2>Formulaire de création d'une offre d'emploi</h2>
+
+            <div class="disposition_horizontale">
+                <div class="formulaire">
+                    <form action="/offreDemploi/addOffer" method="post" id="offreDemploiForm">
+                        <label for="Numéro de l'offre">Numéro de l'offre:</label>
+                        <input type="text" id="num_offre" name="num_offre" required><br>
+                
+                        <label for="Date de fin de validité">Date de fin de validité:</label>
+                        <input type="date" id="date_validite" name="date_validite" required><br>
+                        
+                        <label for="Indication">Indication:</label>
+                        <input type="text" id="indication" name="indication" required><br>
+                        
+                        <label for="Documents requis">Documents requis:</label>
+                        <input type="text" id="num_docs_req" name="num_docs_req" required><br>
+                        
+                        <label for="Etat">Etat:</label>
+                        <input type="text" id="etat" name="etat" required><br>
+                
+                        <label for="Recruteur">Recruteur:</label>
+                        <input type="text" id="recruteur" name="recruteur" required><br>
+                        
+                        <button type="submit">Send</button>
+                    </form>
+                    <script>
+                        document.getElementById('offreDemploiForm').addEventListener('submit', function (event) {
+                            event.preventDefault();  // Empêcher la soumission normale du formulaire
+                
+                            // Récupérer les valeurs du formulaire
+                            var formData = {
+                                num_offre: document.getElementById('num_offre').value,
+                                date_validite: document.getElementById('date_validite').value,
+                                indication: document.getElementById('indication').value,
+                                num_docs_req: document.getElementById('num_docs_req').value,
+                                etat: document.getElementById('etat').value,
+                                recruteur: document.getElementById('recruteur').value,
+                            };
+                
+                            // Envoi des données du formulaire en utilisant fetch API
+                            fetch('/offreDemploi/addoffer', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify(formData)
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    console.log('Success:', data);
+                                    alert('offre d\'emploi enregistree avec succès!');
+                                    window.location.href = '/offreDemploi';
+                
+                                })
+                                .catch((error) => {
+                                    console.error('Error:', error);
+                                    alert('Erreur lors de l\'enregistrement de l\'offre d\'emploi.');
+                                });
+                        });
+                    </script>
+                </div>
+
+                <img src="images/bureau_connexion.png" alt="Bureau" class="image_presentation">
+                
+            </div>
+            
+        </div>
+
+    </main>
+
+    <footer>
+
+        <img src="images/mt-logo.png" alt="Logo" class="logo">
+    
+        <div>
+            <a href="#">A propos de nous</a>
+            <a href="#">Nous contacter</a>
+        </div>
+        <p>© MT Rec 2024</p>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    
+    </footer>
+
+</body>
+
+</html>
+
