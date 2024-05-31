@@ -120,9 +120,9 @@ module.exports = {
                     throw err;
                 } else {
                     if (result.length == 1 && result[0].mot_de_passe === password) { 
-                        callback(false) 
+                        callback(true) 
                     } else { 
-                        callback(true); 
+                        callback(false); 
                     }
                 }
             });

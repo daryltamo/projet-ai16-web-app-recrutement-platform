@@ -8,11 +8,11 @@ router.post('/connectUser', function(req, res) {
     const email = req.body.email;
     const mot_de_passe = req.body.mdp;
     try {
-        userModel.areValid(email, mot_de_passe, function(err, isvalid) {
+        userModel.areValid(email, mot_de_passe, function(err, areParametersValid) {
             if (err) {
                 throw err;
             } else {
-                if (isvalid) {
+                if (areParametersValid === true) {
                     // res.status(200).json({
                     //     message: "Connexion réussie",
                     // });

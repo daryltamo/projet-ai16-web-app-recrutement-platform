@@ -11,9 +11,17 @@
     margin-top: 0; 
 }
 
-.formulaire,
-a {
+.formulaire {
     margin-bottom: 10px;
+}
+
+.formulaire a {
+    text-decoration: none;
+    font-family: Kanit-Regular;
+    color: black;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
 }
 
 .formulaire label {
