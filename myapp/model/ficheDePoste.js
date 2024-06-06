@@ -43,26 +43,6 @@ module.exports = {
         }
     },
 
-    //////////////// Await (non fonctionnel) ////////////////
-    // readall: async function () {
-    //     let sql_query = "SELECT * FROM ficheDePoste";
-    //     try {
-    //         const result = await db.query(sql_query);
-    //         console.log("result:\n\n" + result.length + "\n\n");
-            
-    //         if (result.length > 0) {
-    //             console.log("Fiches de postes trouvées (readall).");
-    //             return result;
-    //         } else {
-    //             throw new Error("Aucune fiche de poste trouvée.");
-    //         }
-    //     } catch (error) {
-    //         console.log("Erreur lors de la lecture (readall) de  ficheDePoste: " + error);
-    //         return null;
-    //     }
-    // },
-    //////////////// Await (non fonctionnel) ////////////////
-
     readall: function (callback) {
         let sql_query = "SELECT * FROM ficheDePoste";
         try {
@@ -82,6 +62,26 @@ module.exports = {
             console.log("Erreur lors de la lecture des fiches de poste: " + error);
             callback(null);
         }
+    },
+
+    readallInOrganisation: function (siren_org, callback) {
+
+        let sql_query = "SELECT * FROM ficheDePoste WHERE id_organisation = ?";
+        
+        db.query(sql_query, [siren_org], function(err, results) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallInOrganisation) des fiches de poste de l'organisation " + siren_org + ": " + err);
+                callback(null);
+            } else {
+                if(results.length > 0) {
+                    console.log("Fiches de postes de l'organisation " + siren_org + " trouvées avec succès. (readallInOrganisation)");
+                    callback(results);
+                } else {
+                    console.log("Erreur lors de la lecture (readallInOrganisation) des fiches de poste de l'organisation " + siren_org + ": " + error);
+                    callback(null);
+                }
+            }
+        });
     },
 
     update: function (intitule_poste, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, callback) {
