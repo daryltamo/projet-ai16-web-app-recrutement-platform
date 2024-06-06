@@ -3,40 +3,6 @@ var bcrypt = require('bcrypt');
 const saltRounds = 10; // Le nombre de rounds de salage pour le hachage
 
 module.exports = {
-    // create: function(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
-    //     // Hacher le mot de passe avant de le stocker
-    //     bcrypt.hash(mot_de_passe, saltRounds, function(err, hash) {
-    //         if (err) {
-    //             console.log("Erreur lors du hachage du mot de passe:", err);
-    //             callback(false);
-    //             return;
-    //         }
-
-    //         // ajout d'un nouvel utilisateur dans la BD
-    //         let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
-    //         try {
-    //             db.query(sql_query, [email, hash, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result) {
-    //                 if (err) {
-    //                     throw err;
-    //                 } else {
-    //                     if (result.affectedRows === 1) {
-    //                         console.log("Utilisateur(email= " + result.insertId + ") cree avec succes.");
-    //                         callback(true);
-    //                     } else {
-    //                         throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
-    //                     }
-    //                 }
-    //             });
-    //         } catch (error) {
-    //             console.log("Erreur lors de la creation de l'utilisateur (email= " + email + "): " + error);
-    //             callback(false);
-    //         }
-
-
-
-    //     })
-    // },
-
     create: function(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
         // Hacher le mot de passe avant de le stocker
         bcrypt.hash(mot_de_passe, saltRounds, function(err, hash) {
@@ -50,7 +16,7 @@ module.exports = {
             let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
             db.query(sql_query, [email, hash, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result) {
                 if (err) {
-                    console.error('Erreur ajout d utilisateur', err);
+                    console.log("Erreur ajout de l'utilisateur", err);
                     callback(false);
                     return;
                 } else {
