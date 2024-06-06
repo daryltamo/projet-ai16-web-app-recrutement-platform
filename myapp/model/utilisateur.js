@@ -1,37 +1,74 @@
 var db = require('./db.js');
+var bcrypt = require('bcrypt');
+const saltRounds = 10; // Le nombre de rounds de salage pour le hachage
 
 module.exports = {
-    create: function (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
-        // ajout d'un nouvel utilisateur dans la BD
-        let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
-        try {
-            db.query(sql_query, [email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result){
+    // create: function(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
+    //     // Hacher le mot de passe avant de le stocker
+    //     bcrypt.hash(mot_de_passe, saltRounds, function(err, hash) {
+    //         if (err) {
+    //             console.log("Erreur lors du hachage du mot de passe:", err);
+    //             callback(false);
+    //             return;
+    //         }
+
+    //         // ajout d'un nouvel utilisateur dans la BD
+    //         let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
+    //         try {
+    //             db.query(sql_query, [email, hash, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result) {
+    //                 if (err) {
+    //                     throw err;
+    //                 } else {
+    //                     if (result.affectedRows === 1) {
+    //                         console.log("Utilisateur(email= " + result.insertId + ") cree avec succes.");
+    //                         callback(true);
+    //                     } else {
+    //                         throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
+    //                     }
+    //                 }
+    //             });
+    //         } catch (error) {
+    //             console.log("Erreur lors de la creation de l'utilisateur (email= " + email + "): " + error);
+    //             callback(false);
+    //         }
+
+
+
+    //     })
+    // },
+
+    create: function(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
+        // Hacher le mot de passe avant de le stocker
+        bcrypt.hash(mot_de_passe, saltRounds, function(err, hash) {
+            if (err) {
+                console.log("Erreur lors du hachage du mot de passe:", err);
+                callback(false);
+                return;
+            }
+
+            // ajout d'un nouvel utilisateur dans la BD
+            let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
+            db.query(sql_query, [email, hash, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result) {
                 if (err) {
-                    throw err;
+                    console.error('Erreur ajout d utilisateur', err);
+                    callback(false);
+                    return;
                 } else {
-                    if(result.affectedRows === 1) {
-                        console.log("Utilisateur(email= " + result.insertId + ") cree avec succes.");
-                        callback(true);
-                    } else {
-                        throw new Error("Echec de la requete SQL/Aucun utilisateur trouve.");
-                    }
+                    callback(true);
                 }
             });
-        } catch (error) {
-            console.log("Erreur lors de la creation de l'utilisateur (email= " + email + "): " + error);
-            callback(false);
-        }
+        });
     },
 
-    read: function (email, callback) {
+    read: function(email, callback) {
         // recuperer un utilisateur depuis la BD
         let sql_query = "SELECT * FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql_query, [email], function(err, result) { 
+            db.query(sql_query, [email], function(err, result) {
                 if (err) {
-                    throw err; 
+                    throw err;
                 } else {
-                    if(result.length > 0) {
+                    if (result.length > 0) {
                         console.log("Utilisateur(email= " + email + ") lu avec succes.");
                         callback(result[0]);
                     } else {
@@ -45,15 +82,15 @@ module.exports = {
         }
     },
 
-    readall: function (callback) { 
+    readall: function(callback) {
         // recuperer tous les utilisateurs depuis la BD
         let sql_query = "SELECT * FROM utilisateur";
         try {
-            db.query(sql_query, function (err, results) { 
+            db.query(sql_query, function(err, results) {
                 if (err) {
-                    throw err; 
+                    throw err;
                 } else {
-                    if(results.length > 0) {
+                    if (results.length > 0) {
                         console.log("Utilisateurs trouves avec succes.");
                         callback(results);
                     } else {
@@ -67,15 +104,15 @@ module.exports = {
         }
     },
 
-    update: function (email, nom, prenom, mot_de_passe, type_utilisateur, num_telephone, date_creation, statut, organisation, callback) {
+    update: function(email, nom, prenom, mot_de_passe, type_utilisateur, num_telephone, date_creation, statut, organisation, callback) {
         // mettre a jour un utilisateur dans la BD
         sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, mot_de_passe = ?, num_telephone = ?, date_creation = ?, statut = ?, organisation = ?, type_utilisateur = ? WHERE email = ?";
         try {
-            db.query(sql_query, [nom, prenom, mot_de_passe, num_telephone, date_creation, statut, organisation, type_utilisateur, email], function(err, result){
+            db.query(sql_query, [nom, prenom, mot_de_passe, num_telephone, date_creation, statut, organisation, type_utilisateur, email], function(err, result) {
                 if (err) {
                     throw err;
                 } else {
-                    if(result.affectedRows === 1) {
+                    if (result.affectedRows === 1) {
                         console.log("Utilisateur(email= " + email + ") mis a jour avec succes.");
                         callback(true);
                     } else {
@@ -89,15 +126,15 @@ module.exports = {
         }
     },
 
-    deleteUser: function (email, callback) {
+    deleteUser: function(email, callback) {
         // supprimer un utilisateur de la BD
         let sql_query = "DELETE FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql_query, [email], function(err, results){
+            db.query(sql_query, [email], function(err, results) {
                 if (err) {
                     throw err;
-                } else  {
-                    if(results.affectedRows === 1) {
+                } else {
+                    if (results.affectedRows === 1) {
                         console.log("Utilisateur(email= " + email + ") supprime avec succes.");
                         callback(true);
                     } else {
@@ -111,38 +148,37 @@ module.exports = {
         }
     },
 
-    areValid: function (email, password, callback) {
+    areValid: function(email, password, callback) {
         // verifier les parametres (email, mdp) d'un utilisateur
-        let sql = "SELECT mot_de_passe FROM utilisateur WHERE email = ?"; 
+        let sql = "SELECT mot_de_passe FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql, [email], function (err, result) { 
+            db.query(sql, [email], function(err, result) {
                 if (err) {
                     throw err;
                 } else {
-                    if (result.length == 1 && result[0].mot_de_passe === password) { 
-                        callback(false) 
-                    } else { 
-                        callback(true); 
+                    if (result.length == 1 && result[0].mot_de_passe === password) {
+                        callback(false)
+                    } else {
+                        callback(true);
                     }
                 }
             });
-        }
-        catch (error) {
+        } catch (error) {
             console.log("Erreur lors de la lecture de l'utilisateur (email= " + email + "): " + error);
             callback(false);
         }
-    }, 
-    
+    },
+
     deactivateUser: function(email, callback) {
         // desactiver un utilisateur
         const INACTIVE_USER_STATUS = 0;
         let sql_query = "UPDATE utilisateur SET staut= ? WHERE email= ?";
         try {
-            db.query(sql_query, [INACTIVE_USER_STATUS, email], function(err, results){
+            db.query(sql_query, [INACTIVE_USER_STATUS, email], function(err, results) {
                 if (err) {
                     throw err;
                 } else {
-                    if(results.affectedRows === 1) {
+                    if (results.affectedRows === 1) {
                         console.log("Utilisateur(email= " + email + ") desactive avec succes.");
                         callback(true);
                     } else {
@@ -156,11 +192,11 @@ module.exports = {
         }
     },
 
-    isUserActive: function (email, callback) {
+    isUserActive: function(email, callback) {
         // verifier si un utilisateur est actif (statut = 1)
         let sql_query = "SELECT statut FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql_query, [email], function (err, result) {
+            db.query(sql_query, [email], function(err, result) {
                 if (err) {
                     throw err;
                 } else {
@@ -177,12 +213,12 @@ module.exports = {
         }
     },
 
-    isUserAnAdmin: function (email, callback) {
+    isUserAnAdmin: function(email, callback) {
         // verifier si un utilisateur est admin (type_utilisateur = 'Administrateur')
         const USER_TYPE_ADMIN = "Administrateur";
         let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql_query, [email], function (err, result) {
+            db.query(sql_query, [email], function(err, result) {
                 if (err) {
                     throw err;
                 } else {
@@ -199,12 +235,12 @@ module.exports = {
         }
     },
 
-    isUserARecruiter: function (email, callback) {
+    isUserARecruiter: function(email, callback) {
         // verifier si un utilisateur est recruteur (type_utilisateur = 'Recuteur')
         const USER_TYPE_RECRUTEUR = "Recruteur";
         let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql_query, [email], function (err, result) {
+            db.query(sql_query, [email], function(err, result) {
                 if (err) {
                     throw err;
                 } else {
@@ -220,13 +256,13 @@ module.exports = {
             callback(false);
         }
     },
-    
-    isUserACandidate: function (email, callback) {
+
+    isUserACandidate: function(email, callback) {
         // verifier si un utilisateur est candidat (type_utilisateur = 'Candidat')
         const USER_TYPE_CANDIDATE = "Candidata";
         let sql_query = "SELECT type_utilisateur FROM utilisateur WHERE email = ?";
         try {
-            db.query(sql_query, [email], function (err, result) {
+            db.query(sql_query, [email], function(err, result) {
                 if (err) {
                     throw err;
                 } else {
@@ -243,4 +279,3 @@ module.exports = {
         }
     },
 }
-
