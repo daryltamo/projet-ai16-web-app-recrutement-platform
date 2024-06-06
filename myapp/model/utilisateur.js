@@ -26,6 +26,33 @@ module.exports = {
         });
     },
 
+    connexion: function(email, password, callback) {
+        let sql = "SELECT email, mot_de_passe FROM Utilisateur WHERE email = ?"; //ajouter l'atrribut role une fois que toutes les pages seront créees 
+        db.query(sql, [email], function(err, rows) {
+            if (err) {
+                console.error("Erreur lors de la récupération des données de l'utilisateur :", err);
+                return callback(false); // Indique une erreur de connexion
+            }
+            if (rows.length === 1) {
+                const storedHash = rows[0].mot_de_passe;
+                //const role = rows[0].role;
+                bcrypt.compare(password, storedHash, function(err, result) {
+                    if (err) {
+                        console.error("Erreur lors de la comparaison des mots de passe :", err);
+                        return callback(false, null); // Indique une erreur de connexion
+                    }
+                    if (result) {
+                        return callback(true); // Mots de passe correspondants ainsi que le role de l'utilisateur -> ajouter l'attribut role comme paramètre une fois que toutes les pages seront créees
+                    } else {
+                        return callback(false); // Mots de passe non correspondants -> ajouter l'attribut role(qui aura null pour valeur) comme paramètre une fois que toutes les pages seront créees
+                    }
+                });
+            } else {
+                return callback(false); // Aucun utilisateur trouvé avec cet email -> ajouter l'attribut role(qui aura null pour valeur) comme paramètre une fois que toutes les pages seront créees
+            }
+        });
+    },
+
     read: function(email, callback) {
         // recuperer un utilisateur depuis la BD
         let sql_query = "SELECT * FROM utilisateur WHERE email = ?";
