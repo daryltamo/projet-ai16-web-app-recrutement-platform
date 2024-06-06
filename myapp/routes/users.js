@@ -57,10 +57,11 @@ router.post('/addUser', function(req, res, next) {
                     if (success) {
                         console.log("Utilisateur ajoute correctement");
                     } else {
+                        console.log("Utilisateur non ajoute");
                         res.status(500).json({
                             error: "Echec d'ajout de l'utilisateur",
                         });
-                        console.log("Utilisateur non ajoute");
+
                     }
                 });
             } else {
@@ -116,4 +117,3 @@ router.delete('/', function(req, res, next) {
 });
 
 module.exports = router;
-

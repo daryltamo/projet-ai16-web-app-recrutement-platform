@@ -79,11 +79,3 @@ a {
 .password-requirements li.valid {
     color: green;
 }
-
-
-/* Style pour les messages de validation */
-
-.password-requirements li.invalid {
-    font-size: 12px;
-    /* Taille de police pour les messages invalides */
-}

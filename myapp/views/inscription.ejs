@@ -7,16 +7,18 @@
     <link rel="stylesheet" href="stylesheets/accueil.css">
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
+    <!-- <link rel="stylesheet" href="stylesheets/general.css"> -->
 </head>
 
 <body>
     <main>
         <div class="disposition_horizontale">
+
             <div class="formulaire">
                 <h2>Inscription</h2>
                 <form action="/users/addUser" method="post" id="inscriptionForm">
                     <label for="email">E-mail</label>
-                    <input type="text" id="email" name="email" required>
+                    <input type="email" id="email" name="email" required>
 
                     <label for="nom">Nom</label>
                     <input type="text" id="nom" name="nom" required>
@@ -30,10 +32,8 @@
                     <label for="mdp">Mot de passe</label>
                     <input type="password" id="mdp" name="mdp" required>
 
-                    <!-- <label for="mdp_repete">Mot de passe à nouveau</label>
-                    <input type="password" id="mdp_repete" name="mdp_repete" required> -->
-                    <br>
                     <center>
+                        <br>
                         <ul class="password-requirements" id="password-requirements">
                             <li id="length" class="invalid">Le mot de passe doit contenir au moins 12 caractères</li>
                             <li id="uppercase" class="invalid">Au moins une majuscule</li>
@@ -41,96 +41,56 @@
                             <li id="number" class="invalid">Au moins un chiffre</li>
                             <li id="special" class="invalid">Au moins un caractère spécial</li>
                         </ul>
+                        <br>
                     </center>
-                    <br>
-
-                    <!-- <label for="date_creation_compte">Date création compte</label>
-                    <input type="date" name="date_creation_compte" required>
-             -->
 
                     <input type="submit" value="S'inscrire">
                     <input type="reset" value="Effacer">
                 </form>
 
-                <!-- Script pour l verification CNIL du mot de passe -->
                 <script>
-                    // const passwordInput = document.getElementById('mdp');
-                    // const repeatedPasswordInput = document.getElementById('mdp_repete');
-                    // const requirements = {
-                    //     length: {
-                    //         regex: /.{12,}/,
-                    //         element: document.getElementById('length')
-                    //     },
-                    //     uppercase: {
-                    //         regex: /[A-Z]/,
-                    //         element: document.getElementById('uppercase')
-                    //     },
-                    //     lowercase: {
-                    //         regex: /[a-z]/,
-                    //         element: document.getElementById('lowercase')
-                    //     },
-                    //     number: {
-                    //         regex: /[0-9]/,
-                    //         element: document.getElementById('number')
-                    //     },
-                    //     special: {
-                    //         regex: /[!@#$%^&*(),.?":{}|<>]/,
-                    //         element: document.getElementById('special')
-                    //     }
-                    // };
+                    const passwordInput = document.getElementById('mdp');
+                    const requirements = {
+                        length: {
+                            regex: /.{12,}/,
+                            element: document.getElementById('length')
+                        },
+                        uppercase: {
+                            regex: /[A-Z]/,
+                            element: document.getElementById('uppercase')
+                        },
+                        lowercase: {
+                            regex: /[a-z]/,
+                            element: document.getElementById('lowercase')
+                        },
+                        number: {
+                            regex: /[0-9]/,
+                            element: document.getElementById('number')
+                        },
+                        special: {
+                            regex: /[!@#$%^&*(),.?":{}|<>]/,
+                            element: document.getElementById('special')
+                        }
+                    };
 
-                    // passwordInput.addEventListener('input', function() {
-                    //     const password = passwordInput.value;
-                    //     let allValid = true;
+                    passwordInput.addEventListener('input', function() {
+                        const password = passwordInput.value;
+                        let allValid = true;
 
-                    //     for (const key in requirements) {
-                    //         if (requirements[key].regex.test(password)) {
-                    //             requirements[key].element.classList.remove('invalid');
-                    //             requirements[key].element.classList.add('valid');
-                    //         } else {
-                    //             requirements[key].element.classList.remove('valid');
-                    //             requirements[key].element.classList.add('invalid');
-                    //             allValid = false;
-                    //         }
-                    //     }
+                        for (const key in requirements) {
+                            if (requirements[key].regex.test(password)) {
+                                requirements[key].element.classList.remove('invalid');
+                                requirements[key].element.classList.add('valid');
+                            } else {
+                                requirements[key].element.classList.remove('valid');
+                                requirements[key].element.classList.add('invalid');
+                                allValid = false;
+                            }
+                        }
 
-                    //     // Optional: You can enable the submit button only if all requirements are met
-                    //     document.querySelector('button[type="submit"]').disabled = !allValid;
-                    // });
-
-                    // passwordInput.addEventListener('input', function() {
-                    //     const password = passwordInput.value;
-                    //     const repeatedPassword = repeatedPasswordInput.value;
-                    //     let allValid = true;
-
-                    //     // Vérifier la validité du mot de passe initial
-                    //     for (const key in requirements) {
-                    //         if (requirements[key].regex.test(password)) {
-                    //             requirements[key].element.classList.remove('invalid');
-                    //             requirements[key].element.classList.add('valid');
-                    //         } else {
-                    //             requirements[key].element.classList.remove('valid');
-                    //             requirements[key].element.classList.add('invalid');
-                    //             allValid = false;
-                    //         }
-                    //     }
-
-                    //     // Vérifier si le mot de passe répété correspond au mot de passe initial
-                    //     if (password === repeatedPassword) {
-                    //         repeatedPasswordInput.classList.remove('invalid');
-                    //         repeatedPasswordInput.classList.add('valid');
-                    //         allValid = true;
-                    //     } else {
-                    //         repeatedPasswordInput.classList.remove('valid');
-                    //         repeatedPasswordInput.classList.add('invalid');
-                    //         allValid = false;
-                    //     }
-
-                    //     // Activer ou désactiver le bouton de soumission en fonction de la validité des champs
-                    //     document.querySelector('input[type="submit"]').disabled = !allValid;
-                    // });
-
-
+                        // Optional: You can enable the submit button only if all requirements are met
+                        document.querySelector('button[type="submit"]').disabled = !allValid;
+                    });
 
                     document.getElementById('inscriptionForm').addEventListener('submit', function(event) {
                         event.preventDefault(); // Empêcher la soumission normale du formulaire
@@ -142,8 +102,6 @@
                             prenom: document.getElementById('prenom').value,
                             telephone: document.getElementById('telephone').value,
                             mdp: document.getElementById('mdp').value,
-                            mdp_repete: document.getElementById('mdp_repete').value
-
                         };
 
                         // Envoi des données du formulaire en utilisant fetch API
@@ -169,7 +127,9 @@
                 </script>
 
             </div>
-            <img src="images/bureau_connexion.png" alt="Bureau" class="image_presentation">
+            <div class="image_presentation">
+                <img src="images/bureau_connexion.png" alt="Bureau" class="image_presentation">
+            </div>
         </div>
     </main>
 </body>
