@@ -1,3 +1,4 @@
+const { readall } = require("./candidature.js");
 var db = require("./db.js");
 
 module.exports = {
@@ -65,6 +66,46 @@ module.exports = {
             console.log("Erreur lors de la lecture (readall) de demande." + error);
             callback(null);
         }
+    },
+
+    readallDemandesRejoindreOrg: function (callback) {
+        // recuperer toutes les demandes d'attribution d'organisations depuis la BD
+        const TYPE_DEMANDE_ATTRIBUTION_ORGANISATION = "demande_rejoindre_organisation";
+        let sql_query = "SELECT * FROM demande WHERE type_demande= ?";
+        db.query(sql_query, [TYPE_DEMANDE_ATTRIBUTION_ORGANISATION], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandesAttrOrg) de demande." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("Demandes d'attribution d'organisations trouvees (readallDemandesAttrOrg).");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readallDemandesAttrOrg) de demande: aucune organisation trouvee.");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandesAjoutOrg: function (callback) {
+        // recuperer toutes les demandes de rejoindre une organisation depuis la BD
+        const TYPE_DEMANDE_AJOUT_ORGANISATION = "demande_ajout_organisation";
+        let sql_query = "SELECT * FROM demande WHERE type_demande= ?";
+        db.query(sql_query, [TYPE_DEMANDE_AJOUT_ORGANISATION], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandesRejoindreOrg) de demande." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("Demandes de rejoindre une organisation trouvees (readallDemandesRejoindreOrg).");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readallDemandesRejoindreOrg) de demande: aucune organisation trouvee");
+                    callback(null);
+                }
+            }
+        });
     },
     
     update: function (id_demande, id_organisation, id_utilisateur, type_demande, callback) {

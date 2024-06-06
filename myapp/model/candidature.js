@@ -68,6 +68,26 @@ module.exports = {
         }
     },
 
+    readallCandidat: function (id_applicant, callback) {
+        // recuper toutes les candidatures d'un candidat
+        let sql_query = "SELECT id_jobOffer, date_application FROM candidature WHERE id_applicant = ?";
+        
+        db.query(sql_query, [id_applicant], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallCandidat) des candidatures pour candidat(id_applicant=" + id_applicant + "): " +  err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("Candidatures trouvees pour candidat(id_applicant=" + id_applicant + "). (readallCandidat)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readall) des candidatures pour candidat(id_applicant=" + id_applicant + "): aucune candidature trouvee.");
+                    callback(null);
+                }
+            }
+        });  
+    },
+
     update: function (id_applicant, id_jobOffer, date_application, callback) {
         // mettre à jour une candidature
         let sql_query = "UPDATE candidature SET id_applicant = ?, id_jobOffer = ?, date_application = ? WHERE id_applicant = ? AND id_jobOffer = ? AND date_application = ?";

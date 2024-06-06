@@ -1,3 +1,4 @@
+const { readall } = require('./candidature.js');
 var db = require('./db.js');
 
 module.exports = {
@@ -54,15 +55,84 @@ module.exports = {
                     throw err; 
                 } else {
                     if(results.length > 0) {
-                        console.log("Utilisateurs trouves avec succes.");
+                        console.log("Utilisateurs trouves avec succes (readall).");
                         callback(results);
                     } else {
-                        throw new Error("Aucun utilisateur trouve.");
+                        throw new Error("Aucun utilisateur trouve (readall).");
                     }
                 }
             });
         } catch (error) {
-            console.log("Erreur lors de la lecture de tous les utilisateurs: " + error);
+            console.log("Erreur lors de la lecture (readall) de tous les utilisateurs: " + error);
+            callback(null);
+        }
+    },
+
+
+    readallRecruteur: function (callback) {
+        const USER_TYPE_RECRUTEUR = "Recruteur";
+        let sql_query = "SELECT * FROM utilisateur WHERE type_utilisateur = ?";
+        try {
+            db.query(sql_query, [USER_TYPE_RECRUTEUR], function (err, results) { 
+                if (err) {
+                    throw err; 
+                } else {
+                    if(results.length > 0) {
+                        console.log("Utilisateurs trouves avec succes (readallRecruteur).");
+                        callback(results);
+                    } else {
+                        throw new Error("Aucun utilisateur trouve(readallRecruteur).");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (readallRecruteur) de tous les utilisateurs: " + error);
+            callback(null);
+        }
+    },
+
+
+    readallCandidat: function (callback) {
+        const USER_TYPE_CANDIDAT = "Candidat";
+        let sql_query = "SELECT * FROM utilisateur WHERE type_utilisateur = ?";
+        try {
+            db.query(sql_query, [USER_TYPE_CANDIDAT], function (err, results) { 
+                if (err) {
+                    throw err; 
+                } else {
+                    if(results.length > 0) {
+                        console.log("Utilisateurs trouves avec succes (readallCandidat).");
+                        callback(results);
+                    } else {
+                        throw new Error("Aucun utilisateur trouve (readallCandidat).");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (readallCandidat) de tous les utilisateurs: " + error);
+            callback(null);
+        }
+
+    },
+
+    readallAdmin: function (callback) {
+        const USER_TYPE_ADMIN = "Administrateur";
+        let sql_query = "SELECT * FROM utilisateur WHERE type_utilisateur = ?";
+        try {
+            db.query(sql_query, [USER_TYPE_ADMIN], function (err, results) { 
+                if (err) {
+                    throw err; 
+                } else {
+                    if(results.length > 0) {
+                        console.log("Utilisateurs trouves avec succes (readallAdmin).");
+                        callback(results);
+                    } else {
+                        throw new Error("Aucun utilisateur trouve (readallAdmin).");
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("Erreur lors de la lecture (readallAdmin) de tous les utilisateurs: " + error);
             callback(null);
         }
     },
