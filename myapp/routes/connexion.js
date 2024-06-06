@@ -6,7 +6,7 @@ router.post('/', function(req, res) {
     const email = req.body.email;
     const mot_de_passe = req.body.mdp;
     try {
-        userModel.areValid(email, mot_de_passe, function(err, isvalid) {
+        userModel.connexion(email, mot_de_passe, function(err, isvalid) {
             if (err) {
                 throw err;
             } else {
@@ -29,5 +29,41 @@ router.post('/', function(req, res) {
         console.log("Echec de la verification de l'utilisateur: " + error);
     }
 });
+
+// router.post('/connexion', (req, res, next) => {
+//     const { email, mot_de_passe } = req.body;
+//     utilisateurModel.connexion(email, mot_de_passe, (isvalid, role) => {
+//       if (isvalid) {
+//         req.session.user = req.body.email;         // Création d'une session utilisateur
+//         req.session.role = role;                // Ajouter le rôle aussi dans la session
+//         if (!req.session.loginTime) {
+//           req.session.loginTime = Date.now();
+//         }
+//         // const redirectUrl = `/candidat?email=${encodeURIComponent(email)}`;
+//         // Rediriger en fonction du rôle de l'utilisateur
+//         let redirectUrl;
+//         switch (role) {
+//           case 'admin':
+//             redirectUrl = '/admin';
+//             break;
+//           case 'recruteur':
+//             redirectUrl = '/recruteur';
+//             break;
+//           case 'RC':
+//             redirectUrl = '/recruteur';
+//             break;
+//           default:
+//             redirectUrl = '/candidat';
+//             break;
+//         }
+
+//         res.redirect(redirectUrl);
+//       }
+//       else {
+//         const redirectUrl = `connexion?message=${encodeURIComponent('Erreur lors de la connexion, recommencez')}`;
+//         res.redirect(redirectUrl);
+//       }
+//     })
+//   });
 
 module.exports = router;
