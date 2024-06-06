@@ -1,14 +1,14 @@
 .formulaire {
-    background-color: #f9f9f9; 
-    border-radius: 10px; 
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); 
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
     margin-left: 5%;
-    padding: 20px; 
-    width: 300px; 
+    padding: 20px;
+    width: 300px;
 }
 
 .formulaire h2 {
-    margin-top: 0; 
+    margin-top: 0;
 }
 
 .formulaire,
@@ -17,32 +17,30 @@ a {
 }
 
 .formulaire label {
-    display: block; 
-    margin-bottom: 10px; 
+    display: block;
+    margin-bottom: 10px;
 }
 
-.formulaire input[type="text"], 
+.formulaire input[type="text"],
 .formulaire input[type="tel"],
 .formulaire input[type="email"],
 .formulaire input[type="password"],
 .formulaire textarea {
-    width: 95%; 
-    padding: 8px; 
-    margin-bottom: 15px; 
-    border: 1px solid #ccc; 
-    border-radius: 5px; 
+    width: 95%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
-
-
 .formulaire input[type="submit"] {
-    background-color: #0074D9; 
-    color: white; 
-    padding: 10px 20px; 
-    border: none; 
-    border-radius: 5px; 
-    cursor: pointer; 
-    font-size: 16px; 
+    background-color: #0074D9;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
 }
 
 .formulaire input[type="submit"]:hover {
@@ -50,24 +48,42 @@ a {
 }
 
 .formulaire input[type="submit"]:active {
-    background-color: #00008B; 
+    background-color: #00008B;
 }
 
 .formulaire input[type="reset"] {
-    background-color: #ff0000; 
-    color: white; 
-    padding: 10px 20px; 
-    border: none; 
-    border-radius: 5px; 
-    cursor: pointer; 
-    font-size: 16px; 
+    background-color: #ff0000;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
 }
 
 .formulaire input[type="reset"]:hover {
-    background-color: #cc0000; 
+    background-color: #cc0000;
 }
 
 .formulaire input[type="reset"]:active {
     background-color: #990000;
 }
 
+.password-requirements {
+    list-style-type: none;
+    padding: 0;
+    color: red;
+    font-size: 12px;
+}
+
+.password-requirements li.valid {
+    color: green;
+}
+
+
+/* Style pour les messages de validation */
+
+.password-requirements li.invalid {
+    font-size: 12px;
+    /* Taille de police pour les messages invalides */
+}
