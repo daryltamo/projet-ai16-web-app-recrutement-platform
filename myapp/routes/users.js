@@ -46,33 +46,23 @@ router.post('/addUser', function(req, res, next) {
     const id_organisation = 0; //par defaut
     const date_creation_compte = new Date();
 
-
-    console.log('Test d\'ajout utilisateur')
-
+    console.log('*** Test d\'ajout utilisateur **********************');
     try {
-        userModel.areValid(email, mot_de_passe, function(isvalid) {
-            console.log('Test d\'ajout utilisateur **********************');
-            if (isvalid) {
-                userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
-                    if (success) {
-                        res.json({
-                            message: "Utilisateur ajoute correctement",
-                            status: success,
-                            redirect: '/connexion',
-                        });
-                        console.log("Utilisateur ajoute correctement");
-                    } else {
-                        res.status(500).json({
-                            error: "Echec d'ajout de l'utilisateur",
-                        });
-                        console.log("Utilisateur non ajoute");
-                    }
+        userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
+            if (success) {
+                res.json({
+                    message: "Utilisateur ajoute correctement",
+                    status: 'success',
+                    redirect: '/connexion',
                 });
+                console.log("Utilisateur ajoute correctement");
             } else {
-                console.log("Email incorrecte");
-                res.status(400).json({
-                    error: "Email invalide",
+                res.status(500).json({
+                    error: "Echec d'ajout de l'utilisateur",
+                    message: "Echec d'ajout de l'utilisateur",
+                    status: 'error',
                 });
+                console.log("Utilisateur non ajoute");
             }
         });
     } catch (error) {
