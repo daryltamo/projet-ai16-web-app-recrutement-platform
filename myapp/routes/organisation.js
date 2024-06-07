@@ -48,34 +48,6 @@ router.get('/:siren_org', function(req, res, next) {
     }
 });
 
-////////////// TEST ///////////////////////
-// router.get('/', async function(req, res, next) {
-//     try {
-//         const result = await organisationModel.readall();
-
-//         console.log("\n\n");
-//         console.log(result);
-//         console.log("\n\n");
-
-//         if (Array.isArray(result)) {
-//             res.render('organisation', {
-//                 title: 'Liste des organisations',
-//                 organisations: result
-//             });
-//         } else {
-//             res.status(404).json({
-//                 error: 'Aucune organisation trouvée.',
-//             });
-//         }
-//     } catch (error) {
-//         res.status(500).json({
-//             error: 'Echec de la lecture des organisations.',
-//         });
-//         console.log('Echec de la lecture des organisations: ' + error);
-//     }
-// });
-////////////// END TEST ///////////////////////
-
 // POST route for /organisation
 router.post('/addOrganisation', function (req, res, next){
     const {siren_org, nom_org, siege_social, type_assos} = req.body;
