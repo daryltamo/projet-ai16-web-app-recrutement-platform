@@ -36,7 +36,7 @@ router.put('/', function (req, res) {
         if (success) {
             res.json({
                 message: "ficheDePoste modifiee avec succes",
-                redirect: "../../routes/recruteur/listeFichesDePoste",
+                redirect: "/recruteur/listeFichesDePoste",
             });
         } else {
             res.status(500).json({
@@ -54,7 +54,7 @@ router.delete('/', function(req, res) {
         if (success) {
             res.json({
                 message: "ficheDePoste supprimee avec succes",
-                redirect: "../../routes/recruteur/listeFichesDePoste/",
+                redirect: "/recruteur/listeFichesDePoste/",
             });
         } else {
             res.status(500).json({

@@ -17,7 +17,7 @@ router.post('/', function(req, res) {
         if (success) {
             res.json({
                 message: "ficheDePoste ajoutée avec succès",
-                redirect: "../../routes/recruteur/listeFichesDePoste/" + id_organisation,
+                redirect: "/recruteur/listeFichesDePoste/" + id_organisation,
             })
         } else {
             res.status(500).json({

@@ -23,10 +23,10 @@ module.exports = {
         }
     },
 
-    read: function (id_applicant, id_jobOffer, date_application, callback) {
-        let sql_query = "SELECT * FROM candidature WHERE id_applicant = ? AND id_jobOffer = ? AND date_application = ?";
+    read: function (id_applicant, id_jobOffer, callback) {
+        let sql_query = "SELECT * FROM candidature WHERE id_applicant = ? AND id_jobOffer = ?";
         try {
-            db.query(sql_query, [id_applicant, id_jobOffer, date_application], function(err, result) {
+            db.query(sql_query, [id_applicant, id_jobOffer], function(err, result) {
                 if (err) {
                     throw err;
                 } else {

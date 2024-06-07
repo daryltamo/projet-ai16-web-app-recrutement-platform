@@ -16,7 +16,7 @@ router.post('/:num_offre', function(req, res) {
         if (success) {
             res.json({
                 message: "offreDemploi modifiee avec succes",
-                redirect: "../../routes/recruteur/listeOffresDemploi",
+                redirect: "/recruteur/listeOffresDemploi",
             })
         } else {
             res.status(500).json({
@@ -25,6 +25,7 @@ router.post('/:num_offre', function(req, res) {
         }
     });
 });
+
 
 module.exports = router;
 

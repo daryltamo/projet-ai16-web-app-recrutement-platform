@@ -16,10 +16,6 @@ router.post('/connectUser', function(req, res) {
                     if (isActive) {
                         userModel.isUserACandidate(email, function(isCandidate) {
                             if (isCandidate) {
-                                // res.status(200).json({
-                                //     message: 'Success',
-                                //     redirect: '../views/candidat/accueilCandidat',
-                                // });
                                 res.status(200).render('candidat/accueilCandidat', {
                                     message: 'Success'
                                 });
@@ -28,10 +24,6 @@ router.post('/connectUser', function(req, res) {
                             } else {
                                 userModel.isUserARecruiter(email, function(isRecruiter) {
                                     if (isRecruiter) {
-                                        // res.status(200).json({
-                                        //     message: 'Success',
-                                        //     redirect: '../views/recruteur/accueilRecruteur',
-                                        // });
                                         res.status(200).render('candidat/accueilRecruteur', {
                                             message: 'Success'
                                         });

@@ -67,6 +67,27 @@ module.exports = {
         }
     },
 
+    readallInOrganisation: function (id_organisation, callback) {
+        // recuperer toutes les offresDemploi d'un recruteur depuis la BD
+        let sql_query = "SELECT * FROM offreDemploi WHERE id_recruteur IN (SELECT id_utilisateur FROM utilisateur WHERE id_organisation= ?)";
+        
+        db.query(sql_query, [id_organisation], function (err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallInOrganisation) des offresDemploi: " + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("offresDemploi trouvees (readallInOrganisation).");
+                    callback(result);
+                } else {
+
+                    console.log("Erreur lors de la lecture (readallInOrganisation) des offresDemploi: aucune offreDemploi trouvee.");
+                    callback(null);
+                }
+            }
+        });
+    },
+
     update:function (num_offre, date_validite, indication, num_docs_req, etat, recruteur, callback) {
         // mettre a jour une offreDemploi dans la BD
         let sql_query = "UPDATE offreDemploi SET date_validite= ?, indication= ?, num_docs_req= ?, etat= ?, id_recruteur= ? WHERE num= ?";
