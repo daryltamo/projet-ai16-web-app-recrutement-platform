@@ -172,3 +172,22 @@ footer .copyright p {
     margin-bottom: 0;
 }
 
+.password-requirements {
+    text-align: center;
+    list-style-type: none; /* Remove default list styling */
+    padding: 0; /* Remove default padding */
+}
+.password-requirements li {
+    font-family: Kanit-Regular;
+    font-size: 15px;
+}
+
+.password-requirements .invalid {
+    color: red; /* Change the text color for invalid criteria */
+    margin: 5px 0; /* Add some space between each list item */
+}
+
+.password-requirements .valid {
+    color: green; /* Change the text color for valid criteria */
+    margin: 5px 0; /* Add some space between each list item */
+}

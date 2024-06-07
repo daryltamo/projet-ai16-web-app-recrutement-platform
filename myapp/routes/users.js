@@ -57,7 +57,8 @@ router.post('/addUser', function(req, res, next) {
                     if (success) {
                         res.json({
                             message: "Utilisateur ajoute correctement",
-                            data: success,
+                            status: success,
+                            redirect: '/connexion',
                         });
                         console.log("Utilisateur ajoute correctement");
                     } else {

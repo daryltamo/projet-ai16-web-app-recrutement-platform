@@ -35,17 +35,94 @@
                     <label for="mdp_repete">Mot de passe à nouveau</label>
                     <input type="password" id="mdp_repete" name="mdp_repete" required>
 
-                    <!-- <label for="date_creation_compte">Date création compte</label>
-                    <input type="date" name="date_creation_compte" required>
-             -->
+
+                    <center>
+                        <br>
+                        <ul class="password-requirements" id="password-requirements">
+                            <li id="length" class="invalid">Le mot de passe doit contenir au moins 12 caractères</li>
+                            <li id="uppercase" class="invalid">Au moins une majuscule</li>
+                            <li id="lowercase" class="invalid">Au moins une minuscule</li>
+                            <li id="number" class="invalid">Au moins un chiffre</li>
+                            <li id="special" class="invalid">Au moins un caractère spécial</li>
+                        </ul>
+                        <br>
+                    </center>
+
             
+
                     <input type="submit" value="S'inscrire">
                     <input type="reset" value="Effacer">
                 </form>
 
                 <script>
+                    const emailInput = document.getElementById('email');
+                    const passwordInput = document.getElementById('mdp');
+                    const passwordRepeatInput = document.getElementById('mdp_repete');
+
+                    const requirements = {
+                        length: {
+                            regex: /.{12,}/,
+                            element: document.getElementById('length')
+                        },
+                        uppercase: {
+                            regex: /[A-Z]/,
+                            element: document.getElementById('uppercase')
+                        },
+                        lowercase: {
+                            regex: /[a-z]/,
+                            element: document.getElementById('lowercase')
+                        },
+                        number: {
+                            regex: /[0-9]/,
+                            element: document.getElementById('number')
+                        },
+                        special: {
+                            regex: /[!@#$%^&*(),.?":{}|<>]/,
+                            element: document.getElementById('special')
+                        }
+                    };
+
+                    passwordInput.addEventListener('input', function() {
+                        const password = passwordInput.value;
+                        const passwordRepeat = passwordRepeatInput.value;
+                        let passwordValid = true;
+
+                        for (const key in requirements) {
+                            if (requirements[key].regex.test(password)) {
+                                requirements[key].element.classList.remove('invalid');
+                                requirements[key].element.classList.add('valid');
+                            } else {
+                                requirements[key].element.classList.remove('valid');
+                                requirements[key].element.classList.add('invalid');
+                                passwordValid = false;
+                            }
+                        }
+
+                        if (password === passwordRepeat && passwordRepeat !== '') {
+                            passwordRepeatInput.style.borderColor = ''; // Highlight in green if matching
+                        } else {
+                            passwordRepeatInput.style.borderColor = 'red'; // Highlight in red if not matching
+                            passwordValid = false;
+                        }
+
+                        if(passwordValid) {
+                            passwordInput.style.borderColor = 'green';
+                        } else {
+                            passwordInput.style.borderColor = 'red';
+                        }
+
+                        // Optional: You can enable the submit input only if all requirements are met
+                        document.querySelector('input[type="submit"]').disabled = !passwordValid;
+                    });
+
                     document.getElementById('inscriptionForm').addEventListener('submit', function (event) {
+                        let allValid = true;
                         event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+                        function checkEmail(email) {
+                            const regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+                            return regex.test(email);
+                        }
 
                         // Récupérer les valeurs du formulaire
                         var formData = {
@@ -58,6 +135,17 @@
                             
                         };
 
+                        if(checkEmail(formData.email)) {
+                            emailInput.style.borderColor = 'green';
+                        } else {
+                            alert('Veuillez entrer une adresse e-mail valide.');
+                            emailInput.style.borderColor = 'red';
+                            allValid = false;
+                        };
+
+                        // Optional: You can enable the submit input only if all requirements are met
+                        document.querySelector('input[type="submit"]').disabled = !allValid;
+
                         // Envoi des données du formulaire en utilisant fetch API
                         fetch('/users/addUser', {
                             method: 'POST',
@@ -66,17 +154,19 @@
                             },
                             body: JSON.stringify(formData)
                         })
-                            .then(response => response.json())
-                            .then(data => {
-                                console.log('Success:', data);
-                                // alert('Inscription réussie!');
-                                window.location.href = '/connexion';
-                                // TODO: faire la redirection depuis le controleur (routes/connexion.js)
-                            })
-                            .catch((error) => {
-                                console.log('Error:', error);
-                                alert('Erreur lors de la connexion.');
-                            });
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log('Success:', data);
+                            // alert('Inscription réussie!');
+                            window.location.href = '/connexion';
+                            // TODO: faire la redirection depuis le controleur (routes/connexion.js)
+                        })
+                        .catch((error) => {
+                            console.log('Error:', error);
+                            alert('Erreur lors de la connexion.');
+                        });
+
+                        
                     });
                 </script>
 

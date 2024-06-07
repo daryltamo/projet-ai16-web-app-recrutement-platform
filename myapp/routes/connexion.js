@@ -1,5 +1,3 @@
-
-
 var express = require('express');
 var router = express.Router();
 var userModel = require('../model/utilisateur');
@@ -17,7 +15,8 @@ router.post('/connectUser', function(req, res) {
                         userModel.isUserACandidate(email, function(isCandidate) {
                             if (isCandidate) {
                                 res.status(200).render('candidat/accueilCandidat', {
-                                    message: 'Success'
+                                    message: 'Success',
+                                    redirect: '/candidat/accueilCandidat',
                                 });
 
                                 console.log("Utilisateur(email: " + email + ") est connecté en tant que Candidat");
@@ -25,14 +24,16 @@ router.post('/connectUser', function(req, res) {
                                 userModel.isUserARecruiter(email, function(isRecruiter) {
                                     if (isRecruiter) {
                                         res.status(200).render('candidat/accueilRecruteur', {
-                                            message: 'Success'
+                                            message: 'Success',
+                                            redirect: '/recruteur/accueilRecruteur',
                                         });
                                         console.log("Utilisateur(email: " + email + ") est connecté en tant que Recruteur");
                                     } else {
                                         userModel.isUserAnAdmin(email, function(isAdmin) {
                                             if (isAdmin) {
                                                 res.status(200).render('candidat/accueilAdmin', {
-                                                    message: 'Success'
+                                                    message: 'Success',
+                                                    redirect: '/admin/accueilAdmin',
                                                 });
                                                 console.log("Utilisateur(email: " + email + ") est connecté en tant qu'Admin");
                                             } else {
