@@ -1,7 +1,23 @@
 var express = require('express');
 var router = express.Router();
-var organisationModel =require("../model/piecesJointes");
+var multer = require('multer');
 const piecesJointes = require('../model/piecesJointes');
+
+
+// Set up multer
+// Set up storage engine
+const storage = multer.diskStorage({
+    destination: function(req, file, cb) {
+        cb(null, 'uploads/'); // Make sure this uploads directory exists
+    },
+    filename: function(req, file, cb) {
+        cb(null, file.fieldname + '-' + Date.now() + path.extname(file.originalname));
+    }
+});
+
+// Initialize multer with the storage configuration
+const upload = multer({ storage: storage });
+
 
 // GET route for /piecesJointes
 router.get('/', function(req, res, next) {
@@ -51,23 +67,56 @@ router.get('/:id', function(req, res, next) {
 });
 
 // POST route for /piecesJointes
-router.post('/addPieceJointe',  function (req, res, next){
-    const { id_piece_jointe, id_candidature_candidat, id_candidature_offre_demploi, chemin_fichier} = req.body;
+router.post('/addPiecesJointes',  function (req, res, next){
+    const id_candidat = req.body.id_candidat;
+    const id_offre_demploi = req.body.id_offre_demploi;
+
+    // Access uploaded files
+    const resume = req.files['resume'][0];
+    const coverLetter = req.files['coverLetter'][0];
+
+    // Access filenames
+    const resumeFilename = resume.filename;
+    const coverLetterFilename = coverLetter.filename;
+
+    // Access file paths
+    const resumePath = "uploads/" + resumeFilename;
+    const coverLetterPath = "uploads/" + coverLetterFilename;
+
+    // const { id_piece_jointe, id_candidature_candidat, id_candidature_offre_demploi, chemin_fichier} = req.body;
+
     try {
-        piecesJointes.create(id_piece_jointe, id_candidature_candidat, id_candidature_offre_demploi, chemin_fichier, function(success) {
+        piecesJointes.create(id_candidat, id_offre_demploi, resumePath, function(success) {
             if (success) {
                 res.status(201).json({
-                    message: "Piece jointe ajoutee avec succes.",
+                    message: "CV ajoutee avec succes.",
+                    status: 'success',
                 });
             } else {
                 res.status(500).json({
                     error: "Echec de l'ajout de la piece jointe.",
+                    status: 'error',
                 });
             }
         });
+
+        piecesJointes.create(id_candidat, id_offre_demploi, coverLetterPath, function(success) {
+            if (success) {
+                res.status(201).json({
+                    message: "LM ajoutee avec succes.",
+                    status: 'success',
+                });
+            } else {
+                res.status(500).json({
+                    error: "Echec de l'ajout de la piece jointe.",
+                    status: 'error',
+                });
+            }
+        })
     } catch (error) {
         res.status(500).json({
             error: "Echec de l'ajout de la piece jointe.",
+            status: 'error',
         });
         console.log("Echec de l'ajout de la piece jointe: " + error);
     }
@@ -164,7 +213,30 @@ router.get('/:id/preview', function(req, res, next) {
     }
 });
 
-// 
+// Upload file (add a row in piecesJointes table and put file in uploads folder)
+router.post('/upload', function(req, res, next) {
+    try {
+        piecesJointes.upload(req, function(result) {
+            if (result) {
+                res.status(201).json({
+                    message: "Piece jointe ajoutee avec succes.",
+                    status: 'success',
+                });
+            } else {
+                res.status(500).json({
+                    error: "Echec de l'ajout de la piece jointe.",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de l'ajout de la piece jointe.",
+            status: 'error',
+        });
+        console.log("Echec de l'ajout de la piece jointe: " + error);
+    }
+});
 
 
 module.exports = router;

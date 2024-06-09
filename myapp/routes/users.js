@@ -11,7 +11,26 @@ router.get('/', function(req, res, next) {
 });
 
 router.get('/users', function(req, res, next) {
-    res.redirect('/users/usersList');
+    try {
+        userModel.readall(function(result) {
+            if (result) {
+                res.render('usersList', {
+                    title: 'Liste des utilisateurs (userList)',
+                    users: result,
+                });
+            } else {
+                res.status(404).json({
+                    error: 'Echec de la lecture des utilisateurs.',
+                });
+                console.log('Echec de la lecture des utilisateurs.');
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: 'Echec de la lecture des utilisateurs.',
+        });
+        console.log('Echec de la lecture des utilisateurs: ' + error);
+    }
 });
 
 router.get('/usersList', function(req, res, next) {
@@ -37,7 +56,7 @@ router.get('/usersList', function(req, res, next) {
     }
 });
 
-router.get('/:email', function(req, res, next) {
+router.post('/:email', function(req, res, next) {
     const email = req.params.email;
 
     console.log('Test de lecture d\'un utilisateur');

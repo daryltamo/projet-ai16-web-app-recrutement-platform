@@ -3,15 +3,16 @@
 
 <head>
     <meta charset="utf-8">
-    <title>MT Rec - Liste des utilisateurs</title>
+    <title>MT Rec - Gestion des utilisateurs</title>
     <link rel="stylesheet" href="stylesheets/accueil.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
     
     <!-- 
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheetsetsets/general.css">
-    -->
+    
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    -->
 </head>
 
 
@@ -125,7 +126,7 @@
                         Nom: <input type="text" id="update_nom" name="nom" required><br>
                         Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
                         Téléphone: <input type="tel" id="update_telephone" name="telephone" required><br>
-                        Ancin Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
+                        Ancien Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
                         Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
                         Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
                         <input type="submit" value="Soumettre">
@@ -209,7 +210,7 @@
                         old_email = data.user.email;
                         old_name = data.user.nom;
                         old_firstname = data.user.prenom;
-                        old_phone = data.user.telephone;
+                        old_phone = data.user.num_telephone;
                         old_password = data.user.mdp;
                         
 

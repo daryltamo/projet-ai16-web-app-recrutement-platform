@@ -121,7 +121,7 @@ module.exports = {
             }
         });
     },
-
+    // Upload file (add a row in piecesJointes table and put file in uploads folder)
     upload: function (id_piece_jointe, chemin_fichier, callback) {
         // mettre à jour le chemin de la pièce jointe dans la BD
         let sql_query = "UPDATE piecesJointes SET chemin= ? WHERE id-piece_jointe= ?";
@@ -140,6 +140,6 @@ module.exports = {
                 }
             }
         });
-    }
+    },
 }
 

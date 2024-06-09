@@ -37,8 +37,17 @@
     <main class="content">
         <div>
 
-            <div>
+            <div class="formulaire">
 
+                <form action="/piecesJointes/addPieceJointe" method="POST" enctype="multipart/form-data">
+                    <label for="resume">CV:</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                    
+                    <label for="coverLetter">LM:</label>
+                    <input type="file" id="coverLetter" name="coverLetter" accept=".pdf,.doc,.docx">
+                    
+                    <button type="submit" id="submit" name="submit">Submit</button>
+                </form>
 
             </div>
 
@@ -69,6 +78,14 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>
+
+
+    <script>
+
+        
+
+
+    </script>
 
 </body>
 

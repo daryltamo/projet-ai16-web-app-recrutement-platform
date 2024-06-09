@@ -3,15 +3,16 @@
 
 <head>
     <meta charset="utf-8">
-    <title>MT Rec - Liste des utilisateurs</title>
+    <title><%= title %></title>
     <link rel="stylesheet" href="stylesheets/accueil.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
     
     <!-- 
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheetsetsets/general.css">
-    -->
+    
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    -->
 </head>
 
 
@@ -119,13 +120,16 @@
                 </div>
 
                 <div class="formulaire" id="updateForm" style="display: none;">
-                    <h3>Update User Information</h3>
-                    <form id="updateUserForm">
+                    <div class="titre-formulaire">
+                        <h3>Formulaire de mise à jour d'un utilisateur</h3>
+                    </div>
+                    
+                    <form id="updateUserForm" action="/users/", method="put">
                         Email: <input type="text" id="update_email" name="email" required><br>
                         Nom: <input type="text" id="update_nom" name="nom" required><br>
                         Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
                         Téléphone: <input type="tel" id="update_telephone" name="telephone" required><br>
-                        Ancin Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
+                        Ancien Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
                         Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
                         Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
                         <input type="submit" value="Soumettre">
@@ -196,11 +200,16 @@
 
         function updateUser(email) {
             // window.location.href = "/users/" + email;
+            userEmail = {
+                email : email
+            };
+
             fetch('/users/' + email, {
-                method: 'GET',
+                method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
-                }
+                },
+                body: JSON.stringify(userEmail)
             })
                 .then(response => response.json())
                 .then(data => {
@@ -209,7 +218,7 @@
                         old_email = data.user.email;
                         old_name = data.user.nom;
                         old_firstname = data.user.prenom;
-                        old_phone = data.user.telephone;
+                        old_phone = data.user.num_telephone;
                         old_password = data.user.mdp;
                         
 
@@ -238,7 +247,7 @@
             document.getElementById('updateForm').style.display = 'none';
         }
 
-        document.getElementById('utilisateurForm').addEventListener('submit', (event) => {
+        document.getElementById('updateUserForm').addEventListener('submit', (event) => {
             event.preventDefault(); // prevent default form submission
 
             // Collect form data
@@ -250,7 +259,7 @@
                 mdp: document.getElementById('update_mdp').value
             };
 
-            fetch('/users', {
+            fetch('/users/', {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
