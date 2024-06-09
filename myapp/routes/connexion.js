@@ -2,6 +2,12 @@ var express = require('express');
 var router = express.Router();
 var userModel = require('../model/utilisateur');
 
+
+router.get('/', function(req, res, next) {
+    res.render('/connexion');
+});
+
+
 router.post('/connectUser', function(req, res) {
     const email = req.body.email;
     const mot_de_passe = req.body.mdp;
@@ -14,31 +20,36 @@ router.post('/connectUser', function(req, res) {
                     if (isActive) {
                         userModel.isUserACandidate(email, function(isCandidate) {
                             if (isCandidate) {
-                                res.status(200).render('candidat/accueilCandidat', {
-                                    message: 'Success',
+                                res.status(200).json({
                                     redirect: '/candidat/accueilCandidat',
+                                    message: 'Connecte en tant que candidat',
+                                    status: 'success',
                                 });
-
                                 console.log("Utilisateur(email: " + email + ") est connecté en tant que Candidat");
                             } else {
                                 userModel.isUserARecruiter(email, function(isRecruiter) {
                                     if (isRecruiter) {
-                                        res.status(200).render('candidat/accueilRecruteur', {
-                                            message: 'Success',
+                                        res.status(200).json({
                                             redirect: '/recruteur/accueilRecruteur',
+                                            message: 'Connecte en tant que recruteur',
+                                            status: 'success',
+                                            
                                         });
                                         console.log("Utilisateur(email: " + email + ") est connecté en tant que Recruteur");
                                     } else {
                                         userModel.isUserAnAdmin(email, function(isAdmin) {
                                             if (isAdmin) {
-                                                res.status(200).render('candidat/accueilAdmin', {
-                                                    message: 'Success',
+                                                res.status(200).json({
                                                     redirect: '/admin/accueilAdmin',
+                                                    message: 'Connecte en tant qu\'admin',
+                                                    status: 'success',
                                                 });
                                                 console.log("Utilisateur(email: " + email + ") est connecté en tant qu'Admin");
                                             } else {
                                                 res.status(401).json({
                                                     error: "Role inconnu",
+                                                    message: 'Role inconnu',
+                                                    status: 'error',
                                                 });
                                                 console.log("Role inconnu");
                                             }
@@ -51,6 +62,8 @@ router.post('/connectUser', function(req, res) {
                     } else {
                         res.status(401).json({
                             error: "Compte inactif",
+                            message: 'Compte inactif',
+                            status: 'error',
                         });
                         console.log("Compte inactif");
                     }
@@ -58,6 +71,8 @@ router.post('/connectUser', function(req, res) {
             } else {
                 res.status(401).json({
                     error: "Email ou mot de passe incorrect",
+                    message: 'Email ou mot de passe incorrect',
+                    status: 'error',
                 });
                 console.log("Email ou mot de passe incorrect");
             }
@@ -66,9 +81,17 @@ router.post('/connectUser', function(req, res) {
     } catch (error) {
         res.status(500).json({
             error: "Echec de la verification de l'utilisateur",
+            message: "Echec de la verification de l'utilisateur",
+            status: 'error',
         });
         console.log("Echec de la verification de l'utilisateur: " + error);
     }
+});
+
+router.post('/disconnectUser', function(req, res) {
+    session = req.session;
+    session.destroy();
+    res.status(200).render('/connexion');
 });
 
 module.exports = router;

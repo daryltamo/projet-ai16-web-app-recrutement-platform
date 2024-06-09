@@ -12,8 +12,46 @@ body, html {
     height: 100%;
     margin: 0;
     font-family: Kanit-Regular;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    display: flex;
+    flex: 1;
     justify-content: center;
     align-items: center;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+nav, nav a {
+    text-decoration: none;
+    font-family: Kanit-Regular;
+    color: white;
+    font-size: 20px;
+    margin-left: 20px;
+}
+
+a {
+    text-decoration: none;
+    font-family: Kanit-Regular;
+    color: white;
+    font-size: 20px;
+    margin-left: 20px;
+}
+
+nav {
+    padding: 10px 0;
+    text-align: center;
 }
 
 header {
@@ -25,30 +63,65 @@ header {
     align-items: center;
 }
 
-nav {
-    padding: 10px 0;
+footer {
+    margin-bottom: 0;
+    background-color: #0074D9;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.container .logo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+footer .container nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    
+}
+
+footer .container {
+    font-family: Kanit-Regular;
+    color: white;
+}
+
+footer .container nav a {
+    text-decoration: none;
+    font-family: Kanit-Regular;
+    color: white;
+    font-size: 20px;
+    margin-left: 20px;
+    
+}
+
+.logo {
+    max-width: 100%;
+    margin-left: 10px;
+    height: auto;
+}
+
+.copyright {
+    font-family: Kanit-Regular;
+    color: white;
+    font-size: 20px;
+    align-items: center;
+    margin: 20px auto 0;
     text-align: center;
 }
 
-a {
-    text-decoration: none;
+
+footer .container .copyright {
+    display: flex;
     font-family: Kanit-Regular;
     color: white;
     font-size: 20px;
-    margin-left: 20px;
+    align-items: center;
+    margin-bottom: 0;
 }
-
-nav, nav a{
-    text-decoration: none;
-    font-family: Kanit-Regular;
-    color: white;
-    font-size: 20px;
-    margin-left: 20px;
-}
-
-
-
-
 
 
 ul {
@@ -83,12 +156,6 @@ h3 {
     margin-left: 5%;
 }
 
-.logo {
-    max-width: 5%;
-    margin-left: 10px;
-    height: auto;
-}
-
 
 .deconnexion {
     color: #f7483b;
@@ -104,13 +171,13 @@ h3 {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content:space-around;
+    justify-content: space-around;
 }
 .disposition_verticale {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content:space-around;
+    justify-content: space-around;
 }
 
 .disposition_categorie_bouton {
@@ -125,6 +192,12 @@ h3 {
 img {
     width: 200px;
     height: 200px;
+}
+
+.img_presentation {
+    max-width: 100%;
+    margin-left: 20px;
+    height: auto;
 }
 
 button {
@@ -147,31 +220,6 @@ button:active {
     background-color: #003d80;
 }
 
-
-footer {
-    margin-bottom: 0;
-    background-color: #0074D9;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-}
-
-.copyright {
-    font-family: Kanit-Regular;
-    color: black;
-    font-size: 15px;
-    align-items: center;
-    margin-bottom: 0;
-}
-
-footer .copyright p {
-    font-family: Kanit-Regular;
-    color: white;
-    font-size: 15px;
-    align-items: center;
-    margin-bottom: 0;
-}
-
 .password-requirements {
     text-align: center;
     list-style-type: none; /* Remove default list styling */
@@ -191,3 +239,4 @@ footer .copyright p {
     color: green; /* Change the text color for valid criteria */
     margin: 5px 0; /* Add some space between each list item */
 }
+

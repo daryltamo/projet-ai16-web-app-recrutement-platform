@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-var demnandeModel =require("../model/demande");
+var demandeModel =require("../model/demande");
 
 // GET route for /demande
 router.get('/', function(req, res) {
@@ -31,7 +31,7 @@ router.get('/:id', function(req, res, next) {
     try {
         demandeModel.read(id_demande, function(result) {
             if (result) {
-                res.render('demande-details', {
+                res.render('demande-detail', { // TODO: create demande-detail.ejs
                     title: 'Détails de la demande',
                     demande: result 
                 });

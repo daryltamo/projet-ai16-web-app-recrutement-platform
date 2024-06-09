@@ -7,7 +7,7 @@ router.get('/:id_offre_demploi', function(req, res) {
     const id_candidat = req.session.user.id;
     
     
-    candidatureModel.readallCandidat(id_candidat, function(results){
+    candidatureModel.readallforCandidat(id_candidat, function(results){
         if (results) {
             res.render('../views/candidat/gestionDesCandidaturesCandidat', {
                 title: 'MT Rec - Gestion des candidatures',

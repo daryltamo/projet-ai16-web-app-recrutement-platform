@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-var offreDemploiModel =require("../model/offreDemploi");
+var offreDemploiModel =require("../../model/offreDemploi");
 
 router.get('/', function(req, res) {
     offreDemploiModel.readall(function(result) {

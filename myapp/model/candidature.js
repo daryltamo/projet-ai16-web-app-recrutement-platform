@@ -1,137 +1,158 @@
 var db = require("./db.js");
 
 module.exports = {
-    create: function (id_applicant, id_jobOffer, date_application, callback) {
-        let sql_query = "INSERT INTO candidature (id_applicant, id_jobOffer, date_application) VALUES (?,?,?)";
+    create: function (id_candidat, id_offre_demploi, callback) {
+        let sql_query = "INSERT INTO candidature (id_candidat, id_offre_demploi, date_candidature) VALUES (?,?,?)";
+        const date_candidature = new Date();
         
-        db.query(sql_query, [id_applicant, id_jobOffer, date_application], function(err, result) {
+        db.query(sql_query, [id_candidat, id_offre_demploi, date_candidature], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la creation de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + "): " + err);
+                console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): " + err);
                 callback(false);
             } else {
                 if (result.affectedRows === 1) {
                     console.log("Candidature(id=" + result.insertId + ") creee avec succes. - (create)");
                     callback(true); // create candidature succeeded
                 } else {
-                    console.log("Erreur lors de la creation de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + "): Echec de la requete SQL - (create)");
+                    console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): Echec de la requete SQL - (create)");
                     callback(false);
                 }
             }
         }); 
     },
 
-    read: function (id_applicant, id_jobOffer, callback) {
-        let sql_query = "SELECT * FROM candidature WHERE id_applicant = ? AND id_jobOffer = ?";
+    read: function (id_candidat, id_offre_demploi, callback) {
+        let sql_query = "SELECT * FROM candidature WHERE id_candidat = ? AND id_offre_demploi = ?";
         
-        db.query(sql_query, [id_applicant, id_jobOffer], function(err, result) {
+        db.query(sql_query, [id_candidat, id_offre_demploi], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (read) de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + "): " + err);
+                console.log("Erreur lors de la lecture (read) de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + "): " + err);
                 callback(null);
             } else {
                 if (result.length > 0) {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") trouvee. - (read)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") trouvee. - (read)");
                     callback(result[0]);
                 } else {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") non trouvee / echec de la requete SQL. - (read)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") non trouvee / echec de la requete SQL. - (read)");
                     callback(null);
                 }
             }
         });
     },
 
-    readall: function (id_jobOffer, callback) {
+    readall: function (callback) {
         // recuper toutes les candidatures à une offre d"emploi
-        let sql_query = "SELECT id_applicant, date_application FROM candidature WHERE id_jobOffer = ?";
+        let sql_query = "SELECT * FROM candidature";
         
-        db.query(sql_query, [id_jobOffer], function(err, result) {
+        db.query(sql_query, function(err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (readall) des candidatures  pour jobOffer(idjobOffer=" + id_jobOffer + "): " +  err);
+                console.log("Erreur lors de la lecture (readall) des candidatures  pour jobOffer(idjobOffer=" + id_offre_demploi + "): " +  err);
                 callback(null);
             } else {
                 if (result.length > 0) {
-                    console.log("Candidatures trouvees pour jobOffer(idjobOffer=" + id_jobOffer + "). - (readall)");
+                    console.log("Candidatures trouvees pour jobOffer(idjobOffer=" + id_offre_demploi + "). - (readall)");
                     callback(result);
                 } else {
-                    console.log("Erreur lors de la lecture (readall) des candidatures  pour jobOffer(idjobOffer=" + id_jobOffer + "): aucune candidature trouvee / echec de la requete SQL. - (readall)");
+                    console.log("Erreur lors de la lecture (readall) des candidatures  pour jobOffer(idjobOffer=" + id_offre_demploi + "): aucune candidature trouvee / echec de la requete SQL. - (readall)");
                     callback(null);
                 }
             }
         });
     },
 
-    readallCandidat: function (id_applicant, callback) {
-        // recuper toutes les candidatures d'un candidat
-        let sql_query = "SELECT id_jobOffer, date_application FROM candidature WHERE id_applicant = ?";
+    readallforOffer: function (id_offre_demploi, callback) {
+        // recuper toutes les candidatures à une offre d"emploi
+        let sql_query = "SELECT id_candidat, date_candidature FROM candidature WHERE id_offre_demploi = ?";
         
-        db.query(sql_query, [id_applicant], function(err, result) {
+        db.query(sql_query, [id_offre_demploi], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (readallCandidat) des candidatures pour candidat(id_applicant=" + id_applicant + "): " +  err);
+                console.log("Erreur lors de la lecture (readall) des candidatures  pour jobOffer(idjobOffer=" + id_offre_demploi + "): " +  err);
                 callback(null);
             } else {
                 if (result.length > 0) {
-                    console.log("Candidatures trouvees pour candidat(id_applicant=" + id_applicant + "). - (readallCandidat)");
+                    console.log("Candidatures trouvees pour jobOffer(idjobOffer=" + id_offre_demploi + "). - (readall)");
                     callback(result);
                 } else {
-                    console.log("Erreur lors de la lecture (readall) des candidatures pour candidat(id_applicant=" + id_applicant + "): aucune candidature trouvee / echec de la requete SQL. - (readallCandidat)");
+                    console.log("Erreur lors de la lecture (readall) des candidatures  pour jobOffer(idjobOffer=" + id_offre_demploi + "): aucune candidature trouvee / echec de la requete SQL. - (readall)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallforCandidat: function (id_candidat, callback) {
+        // recuper toutes les candidatures d'un candidat
+        let sql_query = "SELECT id_offre_demploi, date_candidature FROM candidature WHERE id_candidat = ?";
+        
+        db.query(sql_query, [id_candidat], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallCandidat) des candidatures pour candidat(id_candidat=" + id_candidat + "): " +  err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("Candidatures trouvees pour candidat(id_candidat=" + id_candidat + "). - (readallCandidat)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readall) des candidatures pour candidat(id_candidat=" + id_candidat + "): aucune candidature trouvee / echec de la requete SQL. - (readallCandidat)");
                     callback(null);
                 }
             }
         });  
     },
 
-    update: function (id_applicant, id_jobOffer, date_application, callback) {
+    update: function (id_candidat, id_offre_demploi, date_candidature, callback) {
         // mettre à jour une candidature
-        let sql_query = "UPDATE candidature SET id_applicant = ?, id_jobOffer = ?, date_application = ? WHERE id_applicant = ? AND id_jobOffer = ? AND date_application = ?";
+        let sql_query = "UPDATE candidature SET date_candidature = ? WHERE id_candidat = ? AND id_offre_demploi = ?";
         
-        db.query(sql_query, [id_applicant, id_jobOffer, date_application, id_applicant, id_jobOffer, date_application], function(err, result) {
+        db.query(sql_query, [date_candidature, id_candidat, id_offre_demploi], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la mise a jour de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + "): " + err);
+                console.log("Erreur lors de la mise a jour de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + "): " + err);
                 callback(false); // update failed
             } else {
                 if (result.affectedRows === 1) {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") mise a jour avec succes. - (update)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") mise a jour avec succes. - (update)");
                     callback(true); // update succeeded
                 } else {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") non trouvee/ echec de la requete SQL. - (update)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") non trouvee/ echec de la requete SQL. - (update)");
                     callback(false); // update failed
                 }
             }
         });
     },
 
-    delete: function (id_applicant, id_jobOffer, date_application, callback) {
-        let sql_query = "DELETE FROM candidature WHERE id_applicant = ? AND id_jobOffer = ? AND date_application = ?";
+    delete: function (id_candidat, id_offre_demploi, callback) {
+        let sql_query = "DELETE FROM candidature WHERE id_candidat = ? AND id_offre_demploi = ?";
         
-        db.query(sql_query, [id_applicant, id_jobOffer, date_application], function(err, result) {
+        db.query(sql_query, [id_candidat, id_offre_demploi], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la suppression de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + "): " + err);
+                console.log("Erreur lors de la suppression de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + "): " + err);
                 callback(false); // delete failed
             } else {
                 if (result.affectedRows === 1) {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") supprimee avec succes. - (delete)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") supprimee avec succes. - (delete)");
                     callback(true); // delete succeeded
                 } else {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") non trouvee / echec de la requete SQL. - (delete)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") non trouvee / echec de la requete SQL. - (delete)");
                     callback(false); // delete failed
                 }
             }
         });
     },
 
-    isApplicationValid: function (id_applicant, id_jobOffer, date_application, callback) {
+    isApplicationValid: function (id_candidat, id_offre_demploi, callback) {
         // verifier si le candidat a postule à cette offre
-        let sql_query = "SELECT * FROM candidature WHERE id_applicant = ? AND id_jobOffer = ? AND date_application = ?";
+        let sql_query = "SELECT * FROM candidature WHERE id_candidat = ? AND id_offre_demploi = ?";
         
-        db.query(sql_query, [id_applicant, id_jobOffer, date_application], function(err, result) {
+        db.query(sql_query, [id_candidat, id_offre_demploi], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la verification de la validite (isApplicationValid) de candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + "): " + err);
+                console.log("Erreur lors de la verification de la validite (isApplicationValid) de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + "): " + err);
                 callback(false); // application is not valid
             } else {
                 if (result.length === 1) {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") trouvee est valide. - (isApplicationValid)");
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") trouvee est valide. - (isApplicationValid)");
                     callback(true); // application is valid
                 } else {
-                    console.log("Candidature(id_applicant=" + id_applicant + ", id_jobOffer=" + id_jobOffer + ", date_application=" + date_application + ") non trouvee / echec de la requete SQL. - (isApplicationValid)" );
+                    console.log("Candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + ", date_candidature=" + date_candidature + ") non trouvee / echec de la requete SQL. - (isApplicationValid)" );
                     callback(false); // application is not valid
                 }
             }

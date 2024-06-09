@@ -10,12 +10,12 @@ router.get('/:num_offre', function(req, res) {
 });
 
 router.post('/:num_offre', function(req, res) {
-    const num_offre = req.params.num_offre;
+    const id_offre_demploi = req.params.num_offre;
     id_applicant = req.session.user.id;
     date_application = new Date();
 
 
-    candidatureModel.create(id_applicant, num_offre, date_application, function(result) {
+    candidatureModel.create(id_applicant, id_offre_demploi, function(result) {
         if (result) {
             res.render('../views/candidat/candidatureAUneOffre', {
                 title: 'MT Rec - Candidature a une offre',

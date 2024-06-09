@@ -50,10 +50,10 @@ router.post('/addUser', function(req, res, next) {
     try {
         userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
             if (success) {
-                res.json({
+                res.status(200).json({
+                    redirect: '/connexion',
                     message: "Utilisateur ajoute correctement",
                     status: 'success',
-                    redirect: '/connexion',
                 });
                 console.log("Utilisateur ajoute correctement");
             } else {
@@ -67,7 +67,9 @@ router.post('/addUser', function(req, res, next) {
         });
     } catch (error) {
         res.status(500).json({
-            error: "Echec d'ajout de l'utilisateur"
+            error: "Echec d'ajout de l'utilisateur",
+            message: "Echec d'ajout de l'utilisateur",
+            status: 'error',
         });
         console.log("Echec d'ajout de l'utilisateur: " + error);
     }
@@ -83,7 +85,7 @@ router.delete('/:email', function(req, res, next) {
     try {
         userModel.deleteUser(email, function(success) {
             if (success) {
-                res.json({
+                res.status(200).json({
                     message: "Utilisateur supprime avec succes",
                 });
                 console.log("Utilisateur supprime avec succes");
