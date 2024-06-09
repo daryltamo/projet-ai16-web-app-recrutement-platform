@@ -2,8 +2,8 @@ var express = require('express');
 var router = express.Router();
 
 router.get('/', function(req, res) {
-    res.render('../views/candidat/devenirRecruteur', {
-        title: 'MT Rec - Devenir Recruteur',
+    res.render('candidat/devenirRecruteurForm', {
+        title: 'MT Rec - Formulaire Devenir Recruteur',
     });
 });
 

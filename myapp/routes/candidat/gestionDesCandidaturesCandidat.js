@@ -2,6 +2,27 @@ var express = require('express');
 var router = express.Router();
 var candidatureModel = require("../../model/candidature");
 
+router.get('/', function(req, res) {
+    // const id_candidat = req.params.id_candidat
+    const id_candidat = session.id_candidat;
+
+    candidatureModel.readallforCandidat(id_candidat, function(results){
+        if (results) {
+            res.render('candidat/gestionDesCandidaturesCandidat', {
+                title: 'MT Rec - Gestion des candidatures du candidat' + id_candidat,
+                candidatures: results,
+                message: 'Candidatures trouvees'
+            });
+        } else {
+            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
+                title: 'MT Rec - Gestion des candidatures du candidat' + id_candidat,
+                candidatures: [],
+                message: 'Aucune candidature trouvee'
+            });
+        }
+    });
+});
+
 router.get('/:id_offre_demploi', function(req, res) {
     const id_offre_demploi = req.params.id_offre_demploi;
     const id_candidat = req.session.user.id;
@@ -9,13 +30,13 @@ router.get('/:id_offre_demploi', function(req, res) {
     
     candidatureModel.readallforCandidat(id_candidat, function(results){
         if (results) {
-            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
+            res.render('candidat/gestionDesCandidaturesCandidat', {
                 title: 'MT Rec - Gestion des candidatures',
                 candidatures: results,
                 message: 'Candidatures trouvees'
             });
         } else {
-            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
+            res.render('candidat/gestionDesCandidaturesCandidat', {
                 title: 'MT Rec - Gestion des candidatures',
                 candidatures: [],
                 message: 'Aucune candidature'

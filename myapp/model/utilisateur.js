@@ -4,6 +4,7 @@ var db = require('./db.js');
 module.exports = {
     create: function (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
         // ajout d'un nouvel utilisateur dans la BD
+        const DEFAULT_ID_ORG = 0;
         let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
         
         db.query(sql_query, [email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result){
@@ -146,13 +147,13 @@ module.exports = {
         });
     },
 
-    update: function (email, nom, prenom, mot_de_passe, type_utilisateur, num_telephone, date_creation, statut, organisation, callback) {
+    update: function (email, nom, prenom, num_telephone, mot_de_passe, callback) {
         // mettre a jour un utilisateur dans la BD
-        sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, mot_de_passe = ?, num_telephone = ?, date_creation = ?, statut = ?, organisation = ?, type_utilisateur = ? WHERE email = ?";
+        let sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, num_telephone = ?, mot_de_passe = ? WHERE email = ?";
         
-        db.query(sql_query, [nom, prenom, mot_de_passe, num_telephone, date_creation, statut, organisation, type_utilisateur, email], function(err, result){
+        db.query(sql_query, [nom, prenom, num_telephone, mot_de_passe, email], function(err, result){
             if (err) {
-                console.log("Erreur lors de la mise a jour de l'utilisateur (email= " + email + "): " + err);
+                console.log("Erreur lors de la mise a jour (update) de l'utilisateur (email= " + email + "): " + err);
                 callback(false);
             } else {
                 if(result.affectedRows === 1) {
@@ -160,6 +161,44 @@ module.exports = {
                     callback(true); // update utilisateur succeeded
                 } else {
                     console.log("Erreur lors de la mise a jour de l'utilisateur (email= " + email + "): aucun utilisateur trouve / echec de la requete SQL. - (update)");
+                    callback(false);
+                }
+            }
+        });
+    },
+
+    updateUserType: function(email, type_utilisateur, callback) {
+        let sql_query = "UPDATE utilisateur SET type_utilisateur= ? WHERE email = ?";
+
+        db.query(sql_query, [type_utilisateur, email], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la mise a jour (updateUserType) de l'utilisateur (email= " + email + "): " + err);
+                callback(false);
+            } else {
+                if(result.affectedRows === 1) {
+                    console.log("Utilisateur(email= " + email + ") mis a jour avec succes. - (updateUserType)");
+                    callback(true); // update utilisateur succeeded
+                } else {
+                    console.log("Erreur lors de la mise a jour de l'utilisateur (email= " + email + "): aucun utilisateur trouve / echec de la requete SQL. - (updateUserType)");
+                    callback(false);
+                }
+            }
+        });
+    },
+
+    updateUserOrg: function(email, id_organisation, callback) {
+        let sql_query = "UPDATE utilisateur SET id_organisation= ? WHERE email = ?";
+
+        db.query(sql_query, [id_organisation, email], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la mise a jour (updateUserOrg) de l'utilisateur (email= " + email + "): " + err);
+                callback(false);
+            } else {
+                if(result.affectedRows === 1) {
+                    console.log("Utilisateur(email= " + email + ") mis a jour avec succes. - (updateUserOrg)");
+                    callback(true); // update utilisateur succeeded
+                } else {
+                    console.log("Erreur lors de la mise a jour de l'utilisateur (email= " + email + "): aucun utilisateur trouve / echec de la requete SQL. - (updateUserOrg)");
                     callback(false);
                 }
             }
@@ -209,7 +248,7 @@ module.exports = {
     deactivateUser: function(email, callback) {
         // desactiver un utilisateur
         const INACTIVE_USER_STATUS = 0;
-        let sql_query = "UPDATE utilisateur SET staut= ? WHERE email= ?";
+        let sql_query = "UPDATE utilisateur SET statut= ? WHERE email= ?";
         
         db.query(sql_query, [INACTIVE_USER_STATUS, email], function(err, results){
             if (err) {

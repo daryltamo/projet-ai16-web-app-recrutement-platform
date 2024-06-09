@@ -6,6 +6,7 @@
     
     <title>MT Rec - Accueil Admin</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
+
     <!--
     <link rel="stylesheet" href="../stylesheets/accueil.css">
     <link rel="stylesheet" href="../stylesheets/connexion.css">
@@ -18,51 +19,58 @@
 <body>
 
     <header>
-    
-        <img src="images/landscape-man-canoe-river-freepik.jpg" alt="Profile Picture" class="logo">
-    
-        <nav>
-            <a href="#">Gérer les organisations</a>
-            <a href="#">Gérer les recruteurs</a>
-            <a href="#">Gérer les utilisateurs</a>
-            <a href="#">Mon compte</a>
-            <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
-        </nav>
-    
+        <div class="container">
+            <div class="logo">
+                <a href="/admin/accueilAdmin"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
+            </div>
+        
+            <nav>
+                <a href="/admin/gestionOrganisations">Gérer les organisations</a>
+                <a href="/admin/gestionRecruteurs">Gérer les recruteurs</a>
+                <a href="/admin/gestionUtilisateurs">Gérer les utilisateurs</a>
+                <a href="/admin/monCompteAdmin">Mon compte</a>
+                <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
+            </nav>
+        </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
 
+
     <main class="content">
-        <div class="disposition_horizontale">
+        <div>
 
-            <div class="disposition_verticale">
+            <div class="disposition_horizontale">
 
-                <div class="message_accueil">
-                    <h2>Bienvenue sur MT Rec</h2>
+                <div class="disposition_verticale">
+
+                    <div class="message_accueil">
+                        <h2>Bienvenue sur MT Rec</h2>
+                    </div>
+
+                    <div class="image_accueil">
+                        <img src="images/landscape-man-canoe-river-freepik.jpg" alt="Admin" class="img_presentation">
+                    </div>
+
+                    <div class="message_accueil">
+                        <h3>Vous êtes connecté en tant qu'administrateur</h3>
+                    </div>
+
                 </div>
 
-                <div class="image_accueil">
-                    <img src="images/undraw_administrator_35pk.svg" alt="Admin">
-                </div>
+                <div class="disposition_verticale">
 
-                <div class="message_accueil">
-                    <h3>Vous êtes connecté en tant qu'administrateur</h3>
-                </div>
-
-            </div>
-
-            <div class="disposition_verticale">
-
-                <div class="message_accueil">
-                    <h3>Que souhaitez-vous faire ?</h3>
-                    <a href="#" class="bouton_accueil">Gérer les organisations</a>
-                    <a href="#" class="bouton_accueil">Gérer les recruteurs</a>
-                    <a href="#" class="bouton_accueil">Gérer les utilisateurs</a>
-                    <a href="#" class="bouton_accueil">Mon compte</a>
+                    <div class="message_accueil">
+                        <h3>Que souhaitez-vous faire ?</h3>
+                        <a href="#" class="bouton_accueil">Gérer les organisations</a>
+                        <a href="#" class="bouton_accueil">Gérer les recruteurs</a>
+                        <a href="#" class="bouton_accueil">Gérer les utilisateurs</a>
+                        <a href="#" class="bouton_accueil">Mon compte</a>
+                    </div>
+                    
                 </div>
                 
             </div>
-            
+
         </div>
     </main>
 

@@ -5,7 +5,9 @@ var router = express.Router();
 
 /* GET users listing. */
 router.get('/', function(req, res, next) {
-    res.redirect('/users/usersList');
+    res.render('utilisateur', {
+        title: 'Gestion des utilisateurs',
+    });
 });
 
 router.get('/users', function(req, res, next) {
@@ -33,6 +35,40 @@ router.get('/usersList', function(req, res, next) {
         });
         console.log('Echec de la lecture des utilisateurs: ' + error);
     }
+});
+
+router.get('/:email', function(req, res, next) {
+    const email = req.params.email;
+
+    console.log('Test de lecture d\'un utilisateur');
+
+    try {
+        userModel.read(email, function(result) {
+            if (result) {
+                res.status(200).json({
+                    user: result,
+                    status: 'success',
+                    message: "Utilisateur trouve",
+                });
+                console.log("Utilisateur trouve");
+            } else {
+                res.status(404).json({
+                    error: "Utilisateur non trouve",
+                    status: 'error',
+                    message: "Utilisateur non trouve",
+                });
+                console.log("Utilisateur non trouve");
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de lecture de l'utilisateur",
+            status: 'error',
+            message: "Echec de lecture de l'utilisateur",
+        });
+        console.log("Echec de lecture de l'utilisateur: " + error);
+    }
+
 });
 
 router.post('/addUser', function(req, res, next) {
@@ -87,11 +123,13 @@ router.delete('/:email', function(req, res, next) {
             if (success) {
                 res.status(200).json({
                     message: "Utilisateur supprime avec succes",
+                    status: 'success',
                 });
                 console.log("Utilisateur supprime avec succes");
             } else {
                 res.status(500).json({
                     error: "Echec de suppression de l'utilisateur",
+                    status: 'error',
                 });
                 console.log("Utilisateur non supprime");
             }
@@ -99,16 +137,74 @@ router.delete('/:email', function(req, res, next) {
     } catch (error) {
         res.status(500).json({
             error: "Echec de suppression de l'utilisateur",
+            status: 'error',
         });
         console.log("Echec de suppression de l'utilisateur: " + error);
     }
 });
 
 router.put('/', function(req, res, next) {
+    const email = req.body.email;
+    const nom = req.body.nom;
+    const prenom = req.body.prenom;
+    const num_telephone = req.body.telephone;
+    const mot_de_passe = req.body.mdp;
 
+    console.log('Test de modification d\'un utilisateur');
+
+    try {
+        userModel.update(email, nom, prenom, num_telephone, mot_de_passe, function(success) {
+            if (success) {
+                res.status(200).json({
+                    message: "Utilisateur modifie avec succes",
+                    status: 'success',
+                });
+                console.log("Utilisateur modifie avec succes");
+            } else {
+                res.status(500).json({
+                    error: "Echec de modification de l'utilisateur",
+                    status: 'error',
+                });
+                console.log("Utilisateur non modifie");
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de modification de l'utilisateur",
+            status: 'error',
+        });
+        console.log("Echec de modification de l'utilisateur: " + error);
+    }
 });
 
 router.delete('/', function(req, res, next) {
+    const email = req.body.email;
+
+    console.log('Test de suppression d\'un utilisateur');
+
+    try {
+        userModel.deleteUser(email, function(success) {
+            if (success) {
+                res.status(200).json({
+                    message: "Utilisateur supprime avec succes",
+                    status: 'success',
+                });
+                console.log("Utilisateur supprime avec succes");
+            } else {
+                res.status(500).json({
+                    error: "Echec de suppression de l'utilisateur",
+                    status: 'error',
+                });
+                console.log("Utilisateur non supprime");
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de suppression de l'utilisateur",
+            status: 'error',
+        });
+        console.log("Echec de suppression de l'utilisateur: " + error);
+    }
 
 });
 

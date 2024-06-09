@@ -3,17 +3,17 @@ var router = express.Router();
 var offreDemploiModel = require("../../model/offreDemploi");
 
 router.get('/', function(req, res) {
-    offreDemploiModel.readall(function(results) {
+    offreDemploiModel.readallPublished(function(results) {
         if (results) {
             res.render('../views/candidat/listeOffres', {
                 title: 'MT Rec - Liste des offres',
-                offres: results,
+                offers: results,
                 message: 'Offres trouvées',
             });
         } else {
             res.render('../views/candidat/listeOffres', {
                 title: 'MT Rec - Liste des offres',
-                offres: [],
+                offers: [],
                 message: 'Aucune offre',
             });
         }

@@ -14,7 +14,7 @@ var candidatureRouter = require('./routes/candidature')
 var demandeRouter = require('./routes/demande')
 
 
-
+var adminmonCompteAdminRouter = require('./routes/admin/monCompteAdmin');
 var adminaccueilAdminRouter = require('./routes/admin/accueilAdmin');
 var admingestionOrganisationsRouter = require('./routes/admin/gestionOrganisations');
 var admingestionUtilisateursRouter = require('./routes/admin/gestionUtilisateurs');
@@ -23,7 +23,7 @@ var adminlisteDemandesRejoindreOrgRouter = require('./routes/admin/listeDemandes
 var adminlisteOrganisationsRouter = require('./routes/admin/listeOrganisations');
 
 
-
+var candidatmonCompteCandidatRouter = require('./routes/candidat/monCompteCandidat');
 var candidataccueilCandidatRouter = require('./routes/candidat/accueilCandidat');
 var candidatcandidatureAUneOffreRouter = require('./routes/candidat/candidatureAUneOffre');
 var candidatdemandeRejoindreOrgRouter = require('./routes/candidat/demandeRejoindreOrg');
@@ -33,7 +33,7 @@ var candidatgestionDesCandidaturesCandidatRouter = require('./routes/candidat/ge
 var candidatlisteOffresRouter = require('./routes/candidat/listeOffres');
 
 
-
+var recruteurmonCompteRecruteurRouter = require('./routes/recruteur/monCompteRecruteur');
 var recruteuraccueilRecruteurRouter = require('./routes/recruteur/accueilRecruteur');
 var recruteurcreationFicheDePosteRouter = require('./routes/recruteur/creationFicheDePoste');
 var recruteurCreationOffreRouter = require('./routes/recruteur/creationOffre');
@@ -78,6 +78,7 @@ app.use('/candidature', candidatureRouter);
 app.use('/demande', demandeRouter);
 
 
+app.use('/admin/monCompteAdmin', adminmonCompteAdminRouter);
 app.use('/admin/accueilAdmin', adminaccueilAdminRouter);
 app.use('/admin/gestionOrganisations', admingestionOrganisationsRouter);
 app.use('/admin/gestionUtilisateurs', admingestionUtilisateursRouter);
@@ -86,6 +87,7 @@ app.use('/admin/listeDemandesRejoindreOrg', adminlisteDemandesRejoindreOrgRouter
 app.use('/admin/listeOrganisations', adminlisteOrganisationsRouter);
 
 
+app.use('/candidat/monCompteCandidat', candidatmonCompteCandidatRouter);
 app.use('/candidat/accueilCandidat', candidataccueilCandidatRouter);
 app.use('/candidat/candidatureAUneOffre', candidatcandidatureAUneOffreRouter);
 app.use('/candidat/demandeRejoindreOrg', candidatdemandeRejoindreOrgRouter);
@@ -95,6 +97,7 @@ app.use('/candidat/gestionDesCandidaturesCandidat', candidatgestionDesCandidatur
 app.use('/candidat/listeOffres', candidatlisteOffresRouter);
 
 
+app.use('/recruteur/monCompteRecruteur', recruteurmonCompteRecruteurRouter);
 app.use('/recruteur/accueilRecruteur', recruteuraccueilRecruteurRouter);
 app.use('/recruteur/creationFicheDePoste', recruteurcreationFicheDePosteRouter);
 app.use('/recruteur/creationOffre', recruteurCreationOffreRouter);

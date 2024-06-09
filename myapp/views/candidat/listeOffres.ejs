@@ -5,70 +5,88 @@
     <meta charset="utf-8">
     <title>MT Rec - Offres d'emploi</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
-    <!-- <link rel="stylesheet" href="../stylesheets/connexion.css">
+    <!--
+    <link rel="stylesheet" href="../stylesheets/connexion.css">
     <link rel="stylesheet" href="../stylesheets/formulaires.css">
-    <link rel="stylesheet" href="../stylesheets/general.css"> -->
+    <link rel="stylesheet" href="../stylesheets/general.css">
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
     <header>
-    
-        <img src="images/mt-logo.png" alt="Logo" class="logo">
-    
-        <nav>
-            <a href="#">Devenir recruteur</a>
-            <a href="#">Gérer mes offres d'empoi</a>
-            <a href="#">Liste des offres</a>
-            <a href="#">Mon compte</a>
-            <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
-        </nav>
-    
+        <div class="container">
+            <div class="logo">
+                <a href="/candidat/accueilCandidat"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
+            </div>
+            
+            <nav>
+                <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
+                <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
+                <a href="/candidat/listeOffres">Liste des offres</a>
+                <a href="/candidat/monCompteCandidat">Mon compte</a>
+                <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
+            </nav>
+        </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
+    
 
     <main class="content">
-        <div class="disposition_verticale">
-            <h2>
-                <%= title %>
-            </h2>
-            <table border>
-                <thead>
-                    <tr>
-                        <th>Numero de l'offre</th>
-                        <th>Date de fin de validité</th>
-                        <th>Indication</th>
-                        <th>Documents requis</th>
-                        <th>Etat</th> 
-                        <th>Recruteur</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <% offresDemploi.forEach((offer)=> { %>
-                        <tr>
-                            <td>
-                                <%= offer.num %>
-                            </td>
-                            <td>
-                                <%= offer.date_validite %>
-                            </td>
-                            <td>
-                                <%= offer.indication %>
-                            </td>
-                            <td>
-                                <%= offer.num_docs_req %>
-                            </td>
-                            <td>
-                                <%= offer.etat %>
-                            </td>
-                            <td>
-                                <%= offer.id_recruteur %>
-                            </td>
-                        </tr>
-                    <% } ) %>
-                </tbody>
-            </table>
-        </div>
+        <div>
 
+            <div class="disposition_verticale">
+                <h2>
+                    <%= title %>
+                </h2>
+                <table border>
+                    <thead>
+                        <tr>
+                            <th>Numero de l'offre</th>
+                            <th>Recruteur</th>
+                            <th>Indication</th>
+                            <th>Documents requis</th>
+                            <th>Date de fin de validité</th>
+                            <th>Etat</th> 
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% offers.forEach((offer)=> { %>
+                            <tr>
+                                <td>
+                                    <%= offer.num %>
+                                </td>
+                                <td>
+                                    <%= offer.id_recruteur %>
+                                </td>
+                                <td>
+                                    <%= offer.indication %>
+                                </td>
+                                <td>
+                                    <%= offer.num_docs_req %>
+                                </td>
+                                <td>
+                                    <%= offer.date_validite %>
+                                </td>
+                                <td>
+                                    <%= offer.etat %>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-outline btn-warning" onclick="viewOffer('<%= offer.num %>')">Consulter</button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-outline btn-success" onclick="applyToOffer('<%= offer.num %>')">Candidater</button>
+                                </td>
+                                
+                            </tr>
+                        <% } ) %>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
     </main>
 
     <footer>
@@ -94,6 +112,17 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>
+
+
+    <script>
+        function viewOffer(num) {
+            // window.location.href = "/candidat/consulterOffre?num=" + num;
+        }
+
+        function applyToOffer(num) {
+            // window.location.href = "/candidat/candidater?num=" + num;
+        }
+    </script>
 
 </body>
 
