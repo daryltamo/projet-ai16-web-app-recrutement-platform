@@ -90,7 +90,7 @@ router.post('/:email', function(req, res, next) {
 
 });
 
-router.post('/addUser', function(req, res, next) {
+router.post('/adduser', function(req, res, next) {
     const email = req.body.email; // body pour les posts et params pour le get
     const mot_de_passe = req.body.mdp;
     const nom = req.body.nom;
@@ -117,8 +117,8 @@ router.post('/addUser', function(req, res, next) {
                     message: "Echec d'ajout de l'utilisateur",
                     status: 'error',
                 });
-                console.log("Utilisateur non ajoute");
             }
+            console.log("Utilisateur non ajoute");
         });
     } catch (error) {
         res.status(500).json({

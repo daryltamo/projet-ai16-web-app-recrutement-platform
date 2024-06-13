@@ -2,17 +2,17 @@ var express = require('express');
 var router = express.Router();
 var ficheDePosteModel = require("../../model/ficheDePoste");
 
-router.get('/:siren_org', function(req, res) {
-    const siren_org = req.params.siren_org;
+router.get('/', function(req, res) {
+    const siren_org = req.session.id_organisation;
     ficheDePosteModel.readallInOrganisation(siren_org, function(results) {
         if (results) {
-            res.render('../views/recruteur/listeFichesDePoste', {
+            res.render('../views/recruteur/gestionFichesDePoste', {
                 title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
                 fichesDePoste: results,
                 message: 'Fiches de poste trouvees',
             });
         } else {
-            res.render('../views/recruteur/listeFichesDePoste', {
+            res.render('../views/recruteur/gestionFichesDePoste', {
                 title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
                 fichesDePoste: [],
                 message: 'Aucune fiche de poste',

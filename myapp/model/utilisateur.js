@@ -1,5 +1,6 @@
 const { readall } = require('./candidature.js');
 var db = require('./db.js');
+const SHA2 = require("sha2");
 
 module.exports = {
     create: function (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
@@ -234,7 +235,7 @@ module.exports = {
                 console.log("Erreur lors de la lecture de l'utilisateur (email= " + email + "): " + err);
                 callback(false);
             } else {
-                if (result.length == 1 && result[0].mot_de_passe === password) { 
+                if (result.length >= 1 && result[0].mot_de_passe === password) { 
                     console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont corrects. - (areValid)");
                     callback(true); // utilisateur valide
                 } else { 

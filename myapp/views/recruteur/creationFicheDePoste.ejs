@@ -6,6 +6,7 @@
      
     <title>MT Rec - Creation d'une fiche de poste</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
+    <link rel="stylesheet" href="stylesheets/formulaires.css">
     <!--
     <link rel="stylesheet" href="../stylesheets/connexion.css">
     <link rel="stylesheet" href="../stylesheets/formulaires.css">
@@ -35,8 +36,33 @@
     </header>
 
     <main class="content">
-        <div>
+        <div class="formulaire">
+            <form action="/recruteur/creationFicheDePoste" method="post" id="connexionForm">
+                <label for="intitule">Intitulé : </label>
+                <input type="text" id="intitule" name="intitule" required>
 
+                <label for="statut_poste">Statut du poste : </label>
+                <input type="text"  id="statut_poste" name="statut_poste" required>
+        
+                <label for="resp_hierarch">Responsable hiérarchique : </label>
+                <input type="text"  id="resp_hierarch" name="resp_hierarch" required>
+
+                <label for="type_metier">Type de métier : </label>
+                <input type="text"  id="type_metier" name="type_metier" required>
+
+                <label for="lieu_mission">Lieu mission : </label>
+                <input type="text"  id="lieu_mission" name="lieu_mission" required>
+
+                <label for="rythme">Rythme : </label>
+                <input type="text"  id="rythme" name="rythme" required>
+
+                <label for="fourchette_salaire">Fourchette salaire : </label>
+                <input type="text"  id="fourchette_salaire" name="fourchette_salaire" required>
+
+                <label for="description">Description : </label>
+                <input type="text"  id="description" name="description" required>
+                <input type="submit" value="Creer">
+            </form> 
         </div>
     </main>
 

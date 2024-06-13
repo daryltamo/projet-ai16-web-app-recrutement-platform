@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var userModel = require('../model/utilisateur');
+let session = require ('../sessions')
 
 
 router.get('/', function(req, res, next) {
@@ -8,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 
-router.post('/connectUser', function(req, res) {
+router.post('/connectUser', async function(req, res) {
     const email = req.body.email;
     const mot_de_passe = req.body.mdp;
     try {
@@ -16,35 +17,28 @@ router.post('/connectUser', function(req, res) {
             console.log("/connexion/connectuser says: isValid = " + isValid);
             if (isValid) {
                 // console.log("Les paramètres fournis par l'utilisateur(email: " + email + ") lors de la connexion sont corrects.");
-                userModel.isUserActive(email, function(isActive) {
+                userModel.isUserActive(email, async function(isActive) {
                     if (isActive) {
-                        userModel.isUserACandidate(email, function(isCandidate) {
+                        userModel.isUserACandidate(email, async function(isCandidate) {
                             if (isCandidate) {
-                                res.status(200).json({
-                                    redirect: '/candidat/accueilCandidat',
-                                    message: 'Connecte en tant que candidat',
-                                    status: 'success',
-                                });
+                                const results = await session.createSession(req.session, email,'Candidat');
                                 console.log("Utilisateur(email: " + email + ") est connecté en tant que Candidat");
+                                if(results)
+                                    res.redirect("/candidat/accueilCandidat");
                             } else {
-                                userModel.isUserARecruiter(email, function(isRecruiter) {
+                                userModel.isUserARecruiter(email, async function(isRecruiter) {
                                     if (isRecruiter) {
-                                        res.status(200).json({
-                                            redirect: '/recruteur/accueilRecruteur',
-                                            message: 'Connecte en tant que recruteur',
-                                            status: 'success',
-                                            
-                                        });
+                                        const results = await session.createSession(req.session, email,'Recruteur');
                                         console.log("Utilisateur(email: " + email + ") est connecté en tant que Recruteur");
+                                        if(results)
+                                            res.redirect("/recruteur/accueilRecruteur");
                                     } else {
-                                        userModel.isUserAnAdmin(email, function(isAdmin) {
+                                        userModel.isUserAnAdmin(email, async function(isAdmin) {
                                             if (isAdmin) {
-                                                res.status(200).json({
-                                                    redirect: '/admin/accueilAdmin',
-                                                    message: 'Connecte en tant qu\'admin',
-                                                    status: 'success',
-                                                });
+                                                const results = await session.createSession(req.session, email,'Administrateur');
                                                 console.log("Utilisateur(email: " + email + ") est connecté en tant qu'Admin");
+                                                if(results)
+                                                    res.redirect("/admin/accueilAdmin");
                                             } else {
                                                 res.status(401).json({
                                                     error: "Role inconnu",
@@ -69,11 +63,7 @@ router.post('/connectUser', function(req, res) {
                     }
                 });
             } else {
-                res.status(401).json({
-                    error: "Email ou mot de passe incorrect",
-                    message: 'Email ou mot de passe incorrect',
-                    status: 'error',
-                });
+                res.redirect("/connexion");
                 console.log("Email ou mot de passe incorrect");
             }
             
