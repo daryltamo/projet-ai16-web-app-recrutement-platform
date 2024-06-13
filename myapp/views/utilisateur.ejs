@@ -88,10 +88,10 @@
                 <div class="formulaire">
 
                     <div class="titre-formulaire">
-                        <h3>Formulaire de création d'un utilisateur</h3>
+                        <h3>Formulaire d'ajout' d'un utilisateur</h3>
                     </div>
                     
-                    <form action="/users" method="post" id="utilisateurForm">
+                    <form id="addUserForm" action="/users/addUser" method="post">
                         <label for="email">E-mail</label>
                         <input type="text" id="email" name="email" required><br>
 
@@ -119,9 +119,9 @@
 
                 </div>
 
-                <div class="formulaire" id="updateForm" style="display: none;">
+                <div id="updateUtilisateurForm"  class="formulaire" style="display: none;">
                     <h3>Update User Information</h3>
-                    <form id="updateUserForm">
+                    <form id="updateUserForm" action="/users/", method="PUT">
                         Email: <input type="text" id="update_email" name="email" required><br>
                         Nom: <input type="text" id="update_nom" name="nom" required><br>
                         Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
@@ -169,7 +169,7 @@
         function deleteUser(email) {
             if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
                 var formData = {
-                    email : document.getElementById('email').value,
+                    email : email,
                 };
 
 
@@ -189,7 +189,7 @@
                         }
                     })
                     .catch((error) => {
-                        console.log('Erreur:', error);
+                        console.log('Erreur:' + error);
                         alert(error.message);
                     });
             }
@@ -221,25 +221,65 @@
                         // document.getElementById('update_mdp').value = old_password;
 
                         // Show the update form
-                        document.getElementById('updateForm').style.display = 'block';
+                        document.getElementById('updateUtilisateurForm').style.display = 'block';
 
                     } else  {
-                        console.log('Erreur:', data.message);
+                        console.log('Erreur:' + data.message);
                     }
 
                 })
                 .catch((error) => {
-                    console.log('Erreur:', error);
+                    console.log('Erreur:' + error);
                     alert(error.message);
                 });
         }
 
         // TODO: make a hidden form that appears when the update button is clicked
         function hideUpdateForm() {
-            document.getElementById('updateForm').style.display = 'none';
+            document.getElementById('updateUtilisateurForm').style.display = 'none';
         }
 
-        document.getElementById('utilisateurForm').addEventListener('submit', (event) => {
+        document.getElementById('addUserForm').addEventListener('submit', (event) => {
+            event.preventDefault(); // prevent default form submission
+
+            // Collect form data
+            var formData = {
+                email: document.getElementById('email').value,
+                nom: document.getElementById('nom').value,
+                prenom: document.getElementById('prenom').value,
+                telephone: document.getElementById('telephone').value,
+                mdp: document.getElementById('mdp').value
+            };
+
+            fetch('/users', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if(data.status === 'success') {
+                        alert(data.message);
+                        // Cacher le formulaire de mise a jour
+                        document.getElementById('updateUtilisateurForm').style.display = 'none';
+
+                        // Recharger la page pour refléter la modification
+                        window.location.reload();
+                    } else {
+                        console.log('Erreur:' + data.message);
+                        alert(data.message);
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert('An error occurred while updating the user.');
+                });
+        });
+
+        document.getElementById('updateUserForm').addEventListener('submit', (event) => {
             event.preventDefault(); // prevent default form submission
 
             // Collect form data
@@ -264,20 +304,21 @@
                     if(data.status === 'success') {
                         alert(data.message);
                         // Cacher le formulaire de mise a jour
-                        document.getElementById('updateForm').style.display = 'none';
+                        document.getElementById('updateUtilisateurForm').style.display = 'none';
 
                         // Recharger la page pour refléter la modification
                         window.location.reload();
                     } else {
-                        console.log('Erreur:', data.message);
+                        console.log('Erreur:' + data.message);
                         alert(data.message);
                     }
                 })
                 .catch((error) => {
-                    console.log('Erreur:', error);
+                    console.log('Erreur:' + error);
                     alert('An error occurred while updating the user.');
                 });
         });
+        
     </script>
 
 </body>

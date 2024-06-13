@@ -8,13 +8,15 @@ router.get('/', function(req, res) {
 
 router.post('/', function(req, res) {
     const intitule = req.body.intitule;
+
+    // const id_organisation = req.body.id_organisation;
     const id_organisation = req.session.id_organisation;
     const statut_poste = req.body.statut_poste;
     const resp_hierarch = req.body.resp_hierarch;
     const type_metier = req.body.type_metier;
     const lieu_mission = req.body.lieu_mission;
     const rythme = req.body.rythme;
-    const fourchette_salaire = req.body.fourchette_salaire;
+    const salaire = req.body.salaire;
     const description = req.body.description;
 
     ficheDePosteModel.create(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description, function(success) {

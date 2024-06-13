@@ -55,6 +55,39 @@ router.get('/usersList', function(req, res, next) {
         console.log('Echec de la lecture des utilisateurs: ' + error);
     }
 });
+router.get('/:email', function(req, res, next) {
+    const email = req.params.email;
+
+    console.log('Test de lecture d\'un utilisateur');
+
+    try {
+        userModel.read(email, function(result) {
+            if (result) {
+                res.status(200).json({
+                    user: result,
+                    status: 'success',
+                    message: "Utilisateur trouve",
+                });
+                console.log("Utilisateur trouve");
+            } else {
+                res.status(404).json({
+                    error: "Utilisateur non trouve",
+                    status: 'error',
+                    message: "Utilisateur non trouve",
+                });
+                console.log("Utilisateur non trouve");
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de lecture de l'utilisateur",
+            status: 'error',
+            message: "Echec de lecture de l'utilisateur",
+        });
+        console.log("Echec de lecture de l'utilisateur: " + error);
+    }
+
+});
 
 router.post('/:email', function(req, res, next) {
     const email = req.params.email;
@@ -90,7 +123,7 @@ router.post('/:email', function(req, res, next) {
 
 });
 
-router.post('/adduser', function(req, res, next) {
+router.post('/addUser', function(req, res, next) {
     const email = req.body.email; // body pour les posts et params pour le get
     const mot_de_passe = req.body.mdp;
     const nom = req.body.nom;
@@ -117,8 +150,8 @@ router.post('/adduser', function(req, res, next) {
                     message: "Echec d'ajout de l'utilisateur",
                     status: 'error',
                 });
+                console.log("Utilisateur non ajoute");
             }
-            console.log("Utilisateur non ajoute");
         });
     } catch (error) {
         res.status(500).json({
@@ -167,12 +200,13 @@ router.put('/', function(req, res, next) {
     const nom = req.body.nom;
     const prenom = req.body.prenom;
     const num_telephone = req.body.telephone;
+    const type_utilisateur = req.body.type_utilisateur;
     const mot_de_passe = req.body.mdp;
 
     console.log('Test de modification d\'un utilisateur');
 
     try {
-        userModel.update(email, nom, prenom, num_telephone, mot_de_passe, function(success) {
+        userModel.update(email, nom, prenom, num_telephone, type_utilisateur, mot_de_passe, function(success) {
             if (success) {
                 res.status(200).json({
                     message: "Utilisateur modifie avec succes",
@@ -211,6 +245,7 @@ router.delete('/', function(req, res, next) {
                 console.log("Utilisateur supprime avec succes");
             } else {
                 res.status(500).json({
+                    message: "Echec de suppression de l'utilisateur",
                     error: "Echec de suppression de l'utilisateur",
                     status: 'error',
                 });
@@ -219,6 +254,7 @@ router.delete('/', function(req, res, next) {
         });
     } catch (error) {
         res.status(500).json({
+            message: "Echec de suppression de l'utilisateur",
             error: "Echec de suppression de l'utilisateur",
             status: 'error',
         });

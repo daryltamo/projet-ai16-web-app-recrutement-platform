@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
      
-    <title>MT Rec - Gestion des fiches de postes </title>
+    <title>MT Rec - Gestion des fiches de postes de l'organisation ORGANISATION_NAME </title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
     <!--
     <link rel="stylesheet" href="../stylesheets/connexion.css">
@@ -32,10 +32,12 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
 
-    <main>
+    <main class="content">
         <div>
-            <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationFicheDePoste')"> Créer fiche de poste </button>
-        </div>
+            <div>
+                <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationFicheDePoste')"> Créer fiche de poste </button>
+            </div>
+
             <div class="tableau">
                 <div class="titre-tableau">
                     <h3> <%= title %> </h3>

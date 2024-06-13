@@ -65,7 +65,7 @@ module.exports = {
     },
 
 
-    readallRecruteur: function (callback) {
+    readallRecruteurs: function (callback) {
         const USER_TYPE_RECRUTEUR = "Recruteur";
         let sql_query = "SELECT * FROM utilisateur WHERE type_utilisateur = ?";
         
@@ -148,11 +148,11 @@ module.exports = {
         });
     },
 
-    update: function (email, nom, prenom, num_telephone, mot_de_passe, callback) {
+    update: function (email, nom, prenom, num_telephone, type_utilisateur, mot_de_passe, callback) {
         // mettre a jour un utilisateur dans la BD
-        let sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, num_telephone = ?, mot_de_passe = ? WHERE email = ?";
+        let sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, num_telephone = ?, type_utilisateur = ?, mot_de_passe = ? WHERE email = ?";
         
-        db.query(sql_query, [nom, prenom, num_telephone, mot_de_passe, email], function(err, result){
+        db.query(sql_query, [nom, prenom, num_telephone, type_utilisateur, mot_de_passe, email], function(err, result){
             if (err) {
                 console.log("Erreur lors de la mise a jour (update) de l'utilisateur (email= " + email + "): " + err);
                 callback(false);

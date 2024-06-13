@@ -1,5 +1,6 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html>
+
 <head>
     <title>MT Rec - Candidature</title>
 
@@ -10,15 +11,7 @@
     <link rel="stylesheet" href="stylesheets/general.css">
     -->
 </head>
-<header>
-  <img src="../images/mt-logo.png" class="logo">
-  <nav>
-    <a href="#">Devenez un recruteur</a>
-    <a href="#">Mes candidatures</a>
-    <a href="#">Profil</a>
-    <a href="#" class="deconnexion">Deconnexion</a>
-  </nav>
-</header>
+
 <body>
 
     <header>
@@ -28,9 +21,9 @@
             </div>
         
             <nav>
-                <a href="#">Link 1</a>
-                <a href="#">link 2</a>
-                <a href="#">link 3</a>
+                <a href="#">Devenez recruteur</a>
+                <a href="#">Mes candidatures</a>
+                <a href="#">Profil</a>
                 <a href="#">link 4</a>
                 <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
             </nav>
@@ -38,17 +31,28 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
 
-    <h1>
-        Candidature pour : <%= titre_offre %>
-    </h1>
-    <form action = "/candidature" method="post">
-        <label for="cv">Curriculum Vitae : </label>
-    
-        <label for="lm">Lettre de motivation : </label>
 
-        <input type="submit" value="Candidater">
-    </form>
-    
+    <main class="content">
+        <div>
+            <div class="formulaire" id="candidatureForm">
+                <div  class = "titre-formulaire">
+                    <h1>
+                        Candidature pour : <%= titre_offre %>
+                    </h1>
+                </div>
+                
+                <form action = "/candidature" method="post">
+                    <label for="cv">Curriculum Vitae : </label>
+                
+                    <label for="lm">Lettre de motivation : </label>
+            
+                    <input type="submit" value="Candidater">
+                </form>
+            </div>
+        </div>
+    </main>
+
+
     <footer>
         <div class="container">
             <div class="logo">
@@ -74,4 +78,5 @@
     </footer>
 
 </body>
+
 </html>

@@ -7,7 +7,7 @@ router.get('/', function(req, res) {
         if (result) {
             res.render('../views/admin/gestionUtilisateurs', {
                 title: 'MT Rec - Gestion des utilisateurs',
-                utilisateurs: result,
+                users: result,
             });
         } else {
             res.status(404).json({
