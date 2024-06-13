@@ -115,11 +115,12 @@ module.exports = {
         // verifier les parametres (email, mdp) d'un utilisateur
         let sql = "SELECT mot_de_passe FROM utilisateur WHERE email = ?"; 
         try {
-            db.query(sql, [email], function (err, result) { 
+            db.query(sql, email, function (err, result) { 
                 if (err) {
                     throw err;
                 } else {
-                    if (result.length == 1 && result[0].mot_de_passe === password) { 
+                    console.log(result);
+                    if (result.length > 1 && result[0].mot_de_passe === password) { 
                         callback(false) 
                     } else { 
                         callback(true); 

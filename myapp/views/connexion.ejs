@@ -29,7 +29,7 @@
                     <input type="reset" value="Effacer">
                 </form>
 
-                <script>
+                <!--<script>
                     document.getElementById('connexionForm').addEventListener('submit', function (event) {
                         event.preventDefault();  // Empêcher la soumission normale du formulaire
 
@@ -52,6 +52,23 @@
                                 console.log('Success:', data);
                                 alert('Connexion réussie!');
                                 window.location.href = '/users/';
+                                // Promise to create a session
+                                fetch('/sessions', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify(formData)
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    console.log('Success:', data);
+                                    alert('Enregistrement du profil réussie réussie!');
+                                })
+                                .catch((error) => {
+                                    console.error('Error:', error);
+                                    alert('Erreur lors de l initialisation de la session.');
+                                });
                                 // TODO: faire la redirection depuis le controleur (routes/connexion.js)
                             })
                             .catch((error) => {
@@ -59,7 +76,7 @@
                                 alert('Erreur lors de la connexion.');
                             });
                     });
-                </script>
+                </script>-->
 
             </div>
             
