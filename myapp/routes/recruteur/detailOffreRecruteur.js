@@ -3,7 +3,9 @@ var router = express.Router();
 var offreDemploiModel = require("../../model/offreDemploi");
 
 router.get('/', function(req, res) {
-    res.redirect("../views/recruteur/gestionOffresRecruteur")
+    // rediriger vers la des offres  (coté recruteur : /recruteur/gestionOffresRecruteur) parce qu'il faut utiliser la routes /recruteur/detailOffreRecruteur/:num_offre qui précise sur quelle offre on veut candidater
+    // on pourrait faire mieux: si le numéro de l'offre est dans la session, on le récupère et on affiche la vue ../views/recruteur/detailOffreRecruteur
+    res.redirect("/recruteur/gestionOffresRecruteur");
 });
 
 router.get('/:num_offre', function(req, res) {
@@ -24,9 +26,6 @@ router.get('/:num_offre', function(req, res) {
         }
     });
 });
-
-
-
 
 
 
