@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-var candidatureModel =require("../model/candidature");
+var candidatureModel = require("../model/candidature");
 
 // GET route for /candidature
 router.get('/', function(req, res) {
@@ -34,7 +34,7 @@ router.get('/candidat/:id_candidat', function(req, res, next) {
             if (result) {
                 res.render('candidature-details', {
                     title: 'Détails de la candidature du canidat' + id_candidat,
-                    candidature: result 
+                    candidature: result
                 });
             } else {
                 res.status(404).json({
@@ -73,20 +73,20 @@ router.get('/offre/:id_offre_demploi', function(req, res) {
         res.status(500).json({
             error: "Echec de la lecture des candidatures pour l'offre d'emploi.",
         });
-        console.log("Echec de la lecture des candidatures pour l'offre d'emploi "+ id_offre_demploi + ": " + error);
+        console.log("Echec de la lecture des candidatures pour l'offre d'emploi " + id_offre_demploi + ": " + error);
     }
 });
 
 
 // POST route for /candidature
-router.post('/addCandidature',  function (req, res) {
+router.post('/addCandidature', function(req, res) {
     const id_candidat = req.body.id_candidat;
     const id_offre_demploi = req.body.id_offre_demploi;
     const date_application = new Date();
     // const { id_applicant, id_jobOffer, date_application} = req.body;
 
     try {
-        candidatureModel.create(id_applicant, id_jobOffer, function(success) {
+        candidatureModel.create(id_candidat, id_offre_demploi, function(success) {
             if (success) {
                 res.status(201).json({
                     message: "Candidature ajoutee avec succes.",
@@ -108,7 +108,7 @@ router.post('/addCandidature',  function (req, res) {
 });
 
 // PUT route for /candidature/:id
-router.put('/', function (req, res) {
+router.put('/', function(req, res) {
 
     const id_candidat = req.body.id_candidat;
     const id_offre_demploi = req.body.id_offre_demploi;
@@ -117,7 +117,7 @@ router.put('/', function (req, res) {
 
     try {
         candidatureModel.isApplicationValid(id_candidat, id_offre_demploi, function(isValid) {
-            if(isValid === true) {
+            if (isValid === true) {
                 candidatureModel.update(id_candidat, id_offre_demploi, date_application, function(success) {
                     if (success) {
                         res.json({
@@ -147,13 +147,13 @@ router.put('/', function (req, res) {
 });
 
 // DELETE route for /candidature/:id
-router.delete('/', function (req, res) {
+router.delete('/', function(req, res) {
     const id_candidat = req.body.id_candidat;
     const id_offre_demploi = req.body.id_offre_demploi;
 
     try {
         candidatureModel.isApplicationValid(id_candidat, id_offre_demploi, function(isValid) {
-            if(isValid === true) {
+            if (isValid === true) {
                 candidatureModel.delete(id_candidat, id_offre_demploi, function(success) {
                     if (success) {
                         res.json({

@@ -3,15 +3,17 @@
 
 <head>
     <meta charset="utf-8">
-    <title>MT Rec - Erreur <%= error.status %></title>
+    <title>MT Rec - Erreur
+        <%= error.status %>
+    </title>
     <link rel="stylesheet" href="stylesheets/accueil.css">
-    
+
     <!--
     <link rel="stylesheet" href="stylesheets/connexion.css">
     <link rel="stylesheet" href="stylesheets/formulaires.css">
     <link rel="stylesheet" href="stylesheets/general.css">
     -->
-    
+
 </head>
 
 <body>
@@ -21,7 +23,7 @@
             <div class="logo">
                 <img src="images/mt-logo.png" alt="Logo" class="logo">
             </div>
-        
+
         </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
@@ -29,17 +31,21 @@
 
     <main class="content">
         <div class="disposition_verticale">
-            <div class = "image_erreur">
+            <div class="image_erreur">
                 <img src="images/cute-cat-sleeping-cartoon-icon-illustration-freepik.jpg" alt="Erreur">
             </div>
             <div class="message_erreur">
-                <h2>Erreur <%= error.status %></h2>
-                <h3><%= message %></h3>
+                <h2>Erreur
+                    <%= error.status %>
+                </h2>
+                <h3>
+                    <%= message %>
+                </h3>
                 <pre><%= error.stack %></pre>
             </div>
         </div>
     </main>
-    
+
 
     <footer>
         <div class="container">
@@ -48,7 +54,7 @@
             </div>
 
             <div class="disposition_verticale">
-                
+
                 <div class="disposition_horizontale">
                     <a href="#">A propos de nous</a>
                     <a href="#">Nous contacter</a>
@@ -59,19 +65,18 @@
                 </div>
 
             </div>
-            
+
         </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
-    
+
     </footer>
 
     <script>
-        setTimeout(function() {
-            window.location.href = "/";
-        }, 10000);
+        // setTimeout(function() {
+        //     window.location.href = "/";
+        // }, 10000);
     </script>
 
 </body>
 
 </html>
-

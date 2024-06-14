@@ -1,11 +1,11 @@
 var db = require("./db.js");
 
 module.exports = {
-    create: function (num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
+    create: function(num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
         // ajouter une nouvelle offreDemploi dans la BD
         let sql_query = "INSERT INTO offreDemploi (num, date_validite, indication, num_docs_req, etat, id_recruteur) VALUES (?, ?, ?, ?, ?, ?)";
-        
-        db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
+
+        db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, id_recruteur], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la creation de offreDemploi(num=", num_offre, "): " + err);
                 callback(false);
@@ -21,31 +21,52 @@ module.exports = {
         });
     },
 
-    read: function (num_offre, callback) {
-        // recuperer une offreDemploi depuis la BD
-        let sql_query = "SELECT * FROM offreDemploi WHERE num= ?";
-        
-        db.query(sql_query, [num_offre], function (err, result) {
+    readOffer: function(callback, num) {
+        console.log('Le numero est ', num)
+        let id_offre = "offreDemploi.num=" + num
+        console.log('Le numero est ', id_offre)
+        let demande = "SELECT organisation.nom AS Nom_organisation, ficheDePoste.intitule, ficheDePoste.statut_poste, ficheDePoste.resp_hierarch, ficheDePoste.type_metier, ficheDePoste.lieu_mission, ficheDePoste.rythme, ficheDePoste.salaire, ficheDePoste.description, offreDemploi.num_docs_req, offreDemploi.indication, offreDemploi.num FROM offreDemploi JOIN ficheDePoste ON offreDemploi.id_fichedeposte = ficheDePoste.id_ficheDePoste JOIN organisation ON ficheDePoste.id_organisation = organisation.siren WHERE " + id_offre + ";"
+        db.query(demande, function(err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (read) de offreDemploi(num=", num_offre, "): " + err);
-                callback(null);
+                //console.log("Good");
+                console.log("Erreur lors de la lecture de offreDemploi(num=", num, "):" + err);
             } else {
                 if (result.length > 0) {
-                    console.log("offreDemploi(num=", num_offre, ") trouvee. - (read)");
+                    console.log("offreDemploi(num=", num, ") trouvee. - (read)");
                     callback(result);
                 } else {
-                    console.log("Erreur lors de la lecture (read) de offreDemploi(num=", num_offre, "): aucune offreDemploi trouvee / echec de la requete SQL. - (read)");
+                    console.log("Erreur lors de la lecture (read) de offreDemploi(num=", num, "): aucune offreDemploi trouvee / echec de la requete SQL. - (read)");
                     callback(null);
                 }
             }
         });
     },
 
-    readall:function (callback) {
+    // read: function (num_offre, callback) {
+    //     // recuperer une offreDemploi depuis la BD
+    //     let sql_query = "SELECT * FROM offreDemploi WHERE num= ?";
+
+    //     db.query(sql_query, [num_offre], function (err, result) {
+    //         if (err) {
+    //             console.log("Erreur lors de la lecture (read) de offreDemploi(num=", num_offre, "): " + err);
+    //             callback(null);
+    //         } else {
+    //             if (result.length > 0) {
+    //                 console.log("offreDemploi(num=", num_offre, ") trouvee. - (read)");
+    //                 callback(result);
+    //             } else {
+    //                 console.log("Erreur lors de la lecture (read) de offreDemploi(num=", num_offre, "): aucune offreDemploi trouvee / echec de la requete SQL. - (read)");
+    //                 callback(null);
+    //             }
+    //         }
+    //     });
+    // },
+
+    readall: function(callback) {
         // recuperer toutes les offresDemploi depuis la BD
         let sql_query = "SELECT * FROM offreDemploi";
-        
-        db.query(sql_query, function (err, result) {
+
+        db.query(sql_query, function(err, result) {
             if (err) {
                 console.log("Erreur lors de la lecture (readall) des offresDemploi: " + err);
                 callback(null);
@@ -61,11 +82,11 @@ module.exports = {
         });
     },
 
-    readallInOrganisation: function (id_organisation, callback) {
+    readallInOrganisation: function(id_organisation, callback) {
         // recuperer toutes les offresDemploi d'un recruteur depuis la BD
         let sql_query = "SELECT * FROM offreDemploi WHERE id_recruteur IN (SELECT id_utilisateur FROM utilisateur WHERE id_organisation= ?)";
-        
-        db.query(sql_query, [id_organisation], function (err, result) {
+
+        db.query(sql_query, [id_organisation], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la lecture (readallInOrganisation) des offresDemploi: " + err);
                 callback(null);
@@ -81,12 +102,12 @@ module.exports = {
         });
     },
 
-    readallPublished: function (callback) {
+    readallPublished: function(callback) {
         // recuperer toutes les offresDemploi publiees depuis la BD
         const NEED_OFFER_STATE = "publié";
         let sql_query = "SELECT * FROM offreDemploi WHERE etat= ?";
 
-        db.query(sql_query, [NEED_OFFER_STATE], function (err, result) {
+        db.query(sql_query, [NEED_OFFER_STATE], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la lecture (readallPublished) des offresDemploi: " + err);
                 callback(null);
@@ -102,12 +123,12 @@ module.exports = {
         });
     },
 
-    readallPublishedInOrganisation: function (id_organisation, callback) {
+    readallPublishedInOrganisation: function(id_organisation, callback) {
         // recuperer toutes les offresDemploi publiees d'un recruteur depuis la BD
         const NEED_OFFER_STATE = "publié";
         let sql_query = "SELECT * FROM offreDemploi WHERE etat= ? AND id_recruteur IN (SELECT id_utilisateur FROM utilisateur WHERE id_organisation= ?)";
-        
-        db.query(sql_query, [NEED_OFFER_STATE, id_organisation], function (err, result) {
+
+        db.query(sql_query, [NEED_OFFER_STATE, id_organisation], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la lecture (readallPublishedInOrganisation) des offresDemploi: " + err);
                 callback(null);
@@ -123,11 +144,11 @@ module.exports = {
         });
     },
 
-    update:function (num_offre, date_validite, indication, num_docs_req, etat, recruteur, callback) {
+    update: function(num_offre, date_validite, indication, num_docs_req, etat, recruteur, callback) {
         // mettre a jour une offreDemploi dans la BD
         let sql_query = "UPDATE offreDemploi SET date_validite= ?, indication= ?, num_docs_req= ?, etat= ?, id_recruteur= ? WHERE num= ?";
-        
-        db.query(sql_query, [date_validite, indication, num_docs_req, etat, recruteur, num_offre], function (err, result) {
+
+        db.query(sql_query, [date_validite, indication, num_docs_req, etat, recruteur, num_offre], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la mise a jour de offreDemploi(num_offre=", num_offre, "): " + err);
                 callback(false);
@@ -143,16 +164,16 @@ module.exports = {
         });
     },
 
-    delete: function (num_offre, callback) {
+    delete: function(num_offre, callback) {
         // supprimer une offreDemploi de la BD
         let sql_query = "DELETE FROM offreDemploi WHERE num= ?";
-        
-        db.query(sql_query, [num_offre], function (err, result) {
+
+        db.query(sql_query, [num_offre], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la suppression de offreDemploi(num_offre=", num_offre, "): " + err);
                 callback(false);
             } else {
-                if (result.affectedRows === 1){
+                if (result.affectedRows === 1) {
                     console.log("offreDemploi(num_offre=", num_offre, ") supprimee avec succes. - (delete)");
                     callback(true); // delete offreDemploi succeeded
                 } else {
@@ -163,11 +184,11 @@ module.exports = {
         });
     },
 
-    isOfferValid: function (num_offre, callback) {
+    isOfferValid: function(num_offre, callback) {
         // verifier si une offreDemploi est valide
         let sql_query = "SELECT date_validite FROM offreDemploi WHERE num_offre = ?";
-        
-        db.query(sql_query, [num_offre], function (err, result) {
+
+        db.query(sql_query, [num_offre], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la verification de validite (isOfferValid) de offreDemploi(num_offre=", num_offre, "): " + err);
                 callback(false); // offreDemploi is invalid
@@ -190,13 +211,13 @@ module.exports = {
             }
         });
     },
-    
-    publishOffer: function (num_offre, callback) {
+
+    publishOffer: function(num_offre, callback) {
         // publier une offreDemploi
         const NEED_OFFER_STATE = "publié"
         let sql_query = "UPDATE offreDemploi SET etat= ? WHERE num= ?";
-        
-        db.query(sql_query, [NEED_OFFER_STATE, num_offre], function (err, result) {
+
+        db.query(sql_query, [NEED_OFFER_STATE, num_offre], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la publication de offreDemploi(num_offre=", num_offre, "): " + err);
                 callback(false); // publish offreDemploi failed
@@ -214,4 +235,3 @@ module.exports = {
 
     // other functions are to be implemented here
 }
-

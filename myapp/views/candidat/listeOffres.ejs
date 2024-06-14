@@ -5,12 +5,6 @@
     <meta charset="utf-8">
     <title>MT Rec - Offres d'emploi</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
-    
-    <!--
-    <link rel="stylesheet" href="../stylesheets/connexion.css">
-    <link rel="stylesheet" href="../stylesheets/formulaires.css">
-    <link rel="stylesheet" href="../stylesheets/general.css">
-    -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
 </head>
 
@@ -18,9 +12,9 @@
     <header>
         <div class="container">
             <div class="logo">
-                <a href="/candidat/accueilCandidat"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
+                <a href="/candidat/accueilCandidat"><img src="../images/mt-logo.png" alt="Accueil" class="logo"></a>
             </div>
-            
+
             <nav>
                 <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
                 <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
@@ -31,7 +25,7 @@
         </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
-    
+
 
     <main class="content">
         <div>
@@ -48,8 +42,8 @@
                             <th>Indication</th>
                             <th>Documents requis</th>
                             <th>Date de fin de validité</th>
-                            <th>Etat</th> 
-                            
+                            <th>Etat</th>
+                            <th>Fiche de poste</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -73,16 +67,23 @@
                                 <td>
                                     <%= offer.etat %>
                                 </td>
+                                <td>
+                                    <%= offer.id_fichedeposte %>
+                                </td>
 
                                 <td>
-                                    <button class="btn btn-outline btn-warning" onclick="viewOffer('<%= offer.num %>')">Consulter</button>
+                                    <a href="/candidat/detailOffreCandidat?numero=<%= offer.id_fichedeposte %>"><button
+                                        class="btn btn-outline">Consulter</button></a>
+                                    <!-- <button class="btn btn-outline btn-warning" onclick="viewOffer('<%= offer.num %>')">Consulter</button> -->
                                 </td>
                                 <td>
-                                    <button class="btn btn-outline btn-success" onclick="applyToOffer('<%= offer.num %>')">Candidater</button>
+                                    <a href="/candidat/detailOffreCandidat?numero=<%= offer.id_fichedeposte %>"><button
+                                        class="btn btn-success">Postuler</button></a>
+                                    <!-- <button class="btn btn-outline btn-success" onclick="applyToOffer('<%= offer.num %>')">Candidater</button> -->
                                 </td>
-                                
+
                             </tr>
-                        <% } ) %>
+                            <% } ) %>
                     </tbody>
                 </table>
             </div>
@@ -93,11 +94,11 @@
     <footer>
         <div class="container">
             <div class="logo">
-                <img src="images/mt-logo.png" alt="Logo" class="logo">
+                <img src="../images/mt-logo.png" alt="Logo" class="logo">
             </div>
 
             <div class="disposition_verticale">
-                
+
                 <div class="disposition_horizontale">
                     <a href="#">A propos de nous</a>
                     <a href="#">Nous contacter</a>
@@ -108,10 +109,10 @@
                 </div>
 
             </div>
-            
+
         </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
-    
+
     </footer>
 
 
@@ -128,4 +129,3 @@
 </body>
 
 </html>
-
