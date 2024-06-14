@@ -25,6 +25,66 @@ router.get('/', function(req, res) {
     }
 });
 
+router.get('/demandesAjoutOrg', function(req, res) {
+    try {
+        demandeModel.readallDemandesAjoutOrg(function(result) {
+            if (result) {
+                consolo.log("Lecture des demandes d'ajout d'organisation effectuee. " + result + " -(/demande/demandesAjoutOrg)");
+                res.render('demande', {
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation. -(/demande/demandesAjoutOrg)");
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                    message: 'Erreur lors de la lecture des demandes d\'ajout d\'organisation.'
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes d\'ajout d\'organisation.',
+            status: 'error',
+            message: 'Erreur lors de la lecture des demandes d\'ajout d\'organisation.'
+        });
+        console.log("Echec de la lecture des demandes d\'ajout d\'organisation: " + error + " -(/demande/demandesAjoutOrg)");
+    }
+});
+
+router.get('/demandesRejoindreOrg', function(req, res) {
+    try {
+        demandeModel.readallDemandesRejoindreOrg(function(result) {
+            if (result) {
+                consolo.log("Lecture des demandes de rejoindre une organisation effectuee. " + result + " -(/demande/demandesRejoindreOrg)");
+                res.render('demande', {
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            }
+            else {
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation. -(/demande/demandesRejoindreOrg)");
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                    message: 'Erreur lors de la lecture des demandes de rejoindre une organisation.'
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de rejoindre une organisation.',
+            status: 'error',
+            message: 'Erreur lors de la lecture des demandes de rejoindre une organisation.'
+        });
+        console.log("Echec de la lecture des demandes de rejoindre une organisation: " + error + " -(/demande/demandesRejoindreOrg)");
+    }
+});
+
+
 // GET route for /demande/:id
 router.get('/:id', function(req, res, next) {
     const id_demande = req.params.id;
@@ -104,16 +164,19 @@ router.delete('/:id', function(req, res) {
             if (success) {
                 res.status(200).json({
                     message: "Demande supprimee avec succes.",
+                    status: 'success',
                 });
             } else {
                 res.status(500).json({
                     error: "Echec de la suppression de la demande.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec de la suppression de la demande.",
+            status: 'error',
         });
         console.log("Echec de la suppression de la demande: " + error);
     }
