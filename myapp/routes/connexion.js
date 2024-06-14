@@ -100,9 +100,7 @@ router.post('/connectUser', async function(req, res) {
 });
 
 router.post('/disconnectUser', function(req, res) {
-    session = req.session;
-    session.destroy();
-    res.status(200).render('/connexion');
+    req.session.role = 'Guest';
 });
 
 module.exports = router;

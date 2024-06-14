@@ -76,7 +76,7 @@
                                     <button class="btn btn-outline btn-success" onclick="deleteUser('<%= user.email %>')"> Supprimer </button>
                                     
                                     <!-- <div>Debug: <%= user.type_utilisateur %></div> -->
-                                    <% if (user.type_utilisateur !== "Admin") { %>
+                                    <% if (user.type_utilisateur !== "Administrateur") { %>
                                         <button class="btn btn-outline btn-warning" onclick="rendreAdmin('<%= user.email %>')"> Rendre Admin </button>
                                     <% }else { %>
                                         <button class="btn btn-outline btn-success" onclick="enleverAdmin('<%= user.email %>')"> Enlever Admin </button>
@@ -469,7 +469,7 @@
                     allValid = false;
                 }
 
-                if(document.getElementById('type_utilisateur').value !== 'Admin' && document.getElementById('type_utilisateur').value !== 'Recruteur' && document.getElementById('type_utilisateur').value !== 'Candidat') {
+                if(document.getElementById('type_utilisateur').value !== 'Administrateur' && document.getElementById('type_utilisateur').value !== 'Recruteur' && document.getElementById('type_utilisateur').value !== 'Candidat') {
                     allValid = false;
                 }
 

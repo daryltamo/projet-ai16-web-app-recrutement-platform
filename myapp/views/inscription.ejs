@@ -221,7 +221,7 @@
 		});
 		// Récupérer les valeurs du formulaire
 		async function postJSON() {
-
+			console.log("DEBUG : postJSON");
 			var donnees = {
 				email: document.getElementById('email').value,
 				nom: document.getElementById('nom').value,
@@ -232,7 +232,7 @@
 
 			};
 			try {
-				const reponse = await fetch("/users/addUser", {
+				cfetch("/users/addUser", {
 					method: "POST", // ou 'PUT'
 					headers: {
 						"Content-Type": "application/json",
@@ -248,8 +248,8 @@
 				}else{
 					alert("Erreur : mot de passe incorrect");
 				}
-			} catch (erreur) {
-				console.error("Erreur :", erreur);
+			} catch (error) {
+				console.error("Erreur :", error);
 			}
 		}
 

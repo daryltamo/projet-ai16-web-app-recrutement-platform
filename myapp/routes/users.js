@@ -276,7 +276,7 @@ router.delete('/', function(req, res, next) {
 // Route to make a user an admin
 router.put('/rendreAdmin/:email', async (req, res) => {
     const email = req.params.email;
-    const NEEDED_USER_TYPE = "Admin";
+    const NEEDED_USER_TYPE = "Administrateur";
     try {
         userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
             if (success) {
