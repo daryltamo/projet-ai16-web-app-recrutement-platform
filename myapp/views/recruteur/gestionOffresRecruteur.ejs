@@ -77,9 +77,8 @@
                                     <td>
                                         <button class="btn btn-outline btn-warning" onclick="updateOffer('<%= offer.num %>')"> Modifier </button>
                                         <button class="btn btn-outline btn-success" onclick="deleteoffer('<%= offer.num %>')"> Supprimer </button>
-                                        <!-- <button class="btn btn outline" onclick="consultOffer('<%= offer.num %>')">Consulter</button> -->
-                                        <button class="btn btn outline" href="/recruteur/detailOffreRecruteur/<%= offer.num %>">Consulter</button>
-                                        <button class="btn btn-outline" href="/recruteur/gestionCandAUneOffre/<%= offer.num %>" >Voir les candidatures</button>
+                                        <button class="btn btn outline" onclick="consultOffer('<%= offer.num %>')">Consulter</button>
+                                        <button class="btn btn-outline" onclick="viewApplicationsToOffer('<%= offer.num %>')">Voir les candidatures</button>
                                     </td>
                                 </tr>
                             <% } ) %>
@@ -117,6 +116,31 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>
+    
+    <script>
+        function redirectTo(url) {
+            window.location.href = url;
+        }
+
+        function updateOffer(num) {
+            // window.location.href = '/recruteur/modificationOffre/' + num;
+            // TODO
+        }
+
+        function deleteoffer(num) {
+            // window.location.href = '/recruteur/suppressionOffre/' + num;
+            // TODO
+        }
+
+        function consultOffer(num) {
+            window.location.href = '/recruteur/detailOffreRecruteur/' + num;
+        }
+
+        function viewApplicationsToOffer(num) {
+            window.location.href = '/recruteur/gestionCandAUneOffre/' + num;
+        }
+
+    </script>
 
 </body>
 

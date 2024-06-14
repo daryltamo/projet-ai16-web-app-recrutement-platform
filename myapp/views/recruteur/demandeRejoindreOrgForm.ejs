@@ -41,6 +41,7 @@
                 <form id="rejoindreOrgForm" action="/recruteur/demandeRejoindreOrg" method="POST">
                     
                     ID Organisation: <input type="text" id="id_org" name="id_org" required>
+                    Raison: <input type="text" id="raison" name="raison" required>
 
                     <input type="submit" id="submit">Envoyer la demande</button>
                     
@@ -83,7 +84,8 @@
 
             formData = {
                 id_organisation: document.getElementById("id_org").value,
-                type_demande: "demande_joindre_organisation"
+                type_demande: "demande_joindre_organisation",
+                raison: document.getElementById("raison").value,
             }
             
             fetch("/recruteur/demandeRejoindreOrg/", { // ou  /demande/addDemande
