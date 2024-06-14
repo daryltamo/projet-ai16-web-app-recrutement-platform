@@ -46,7 +46,7 @@ router.post('/adduser', function(req, res, next) {
 	if(mot_de_passe != req.body.mdp_repete){
 		console.log("Les mots de passe ne correspondent pas");
 		console.log("Echec d'ajout de l'utilisateur");
-	res.json({
+	    res.json({
 			status: 'mdp'
 		})
 	}
