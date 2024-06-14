@@ -3,7 +3,7 @@ var router = express.Router();
 utilisateurModel = require("../../model/utilisateur");
 
 router.get('/', function(req, res) {
-    utilisateurModel.readallRecruteurs(function(result) {
+    utilisateurModel.readallRecruteur(function(result) {
         if (result) {
             res.render('../views/admin/gestionRecruteurs', {
                 title: 'MT Rec - Gestion des recruteurs',
