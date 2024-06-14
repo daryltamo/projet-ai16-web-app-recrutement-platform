@@ -10,6 +10,43 @@ router.get('/', function(req, res, next) {
     });
 });
 
+router.get('/:email', function(req, res, next) {
+    const email = req.params.email;
+
+    console.log('Test de lecture d\'un utilisateur');
+
+    try {
+        userModel.read(email, function(result) {
+            if (result) {
+                console.log("Utilisateur trouve");
+
+                res.status(200).json({
+                    user: result,
+                    status: 'success',
+                    message: "Utilisateur trouve",
+                });
+            } else {
+                console.log("Utilisateur non trouve");
+
+                res.status(404).json({
+                    error: "Utilisateur non trouve",
+                    status: 'error',
+                    message: "Utilisateur non trouve",
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de lecture de l'utilisateur: " + error);
+
+        res.status(500).json({
+            error: "Echec de lecture de l'utilisateur",
+            status: 'error',
+            message: "Echec de lecture de l'utilisateur",
+        });
+    }
+
+});
+
 router.get('/users', function(req, res, next) {
     try {
         userModel.readall(function(result) {
@@ -19,17 +56,19 @@ router.get('/users', function(req, res, next) {
                     users: result,
                 });
             } else {
+                console.log('Echec de la lecture des utilisateurs.');
+
                 res.status(404).json({
                     error: 'Echec de la lecture des utilisateurs.',
                 });
-                console.log('Echec de la lecture des utilisateurs.');
             }
         });
     } catch (error) {
+        console.log('Echec de la lecture des utilisateurs: ' + error);
+
         res.status(500).json({
             error: 'Echec de la lecture des utilisateurs.',
         });
-        console.log('Echec de la lecture des utilisateurs: ' + error);
     }
 });
 
@@ -37,57 +76,27 @@ router.get('/usersList', function(req, res, next) {
     try {
         userModel.readall(function(result) {
             if (result) {
+                console.log("Utilisateurs lus avec succes");
+
                 res.render('utilisateur', {
                     title: 'Liste des utilisateurs',
                     users: result,
                 });
             } else {
+                console.log('Echec de la lecture des utilisateurs.');
+
                 res.status(404).json({
                     error: 'Echec de la lecture des utilisateurs.',
                 });
-                console.log('Echec de la lecture des utilisateurs.');
             }
         });
     } catch (error) {
+        console.log('Echec de la lecture des utilisateurs: ' + error);
+
         res.status(500).json({
             error: 'Echec de la lecture des utilisateurs.',
         });
-        console.log('Echec de la lecture des utilisateurs: ' + error);
     }
-});
-
-router.get('/:email', function(req, res, next) {
-    const email = req.params.email;
-
-    console.log('Test de lecture d\'un utilisateur');
-
-    try {
-        userModel.read(email, function(result) {
-            if (result) {
-                res.status(200).json({
-                    user: result,
-                    status: 'success',
-                    message: "Utilisateur trouve",
-                });
-                console.log("Utilisateur trouve");
-            } else {
-                res.status(404).json({
-                    error: "Utilisateur non trouve",
-                    status: 'error',
-                    message: "Utilisateur non trouve",
-                });
-                console.log("Utilisateur non trouve");
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: "Echec de lecture de l'utilisateur",
-            status: 'error',
-            message: "Echec de lecture de l'utilisateur",
-        });
-        console.log("Echec de lecture de l'utilisateur: " + error);
-    }
-
 });
 
 
@@ -100,28 +109,32 @@ router.post('/:email', function(req, res, next) {
     try {
         userModel.read(email, function(result) {
             if (result) {
+
+                console.log("Utilisateur trouve");
+
                 res.status(200).json({
                     user: result,
                     status: 'success',
                     message: "Utilisateur trouve",
                 });
-                console.log("Utilisateur trouve");
             } else {
+                console.log("Utilisateur trouve");
+
                 res.status(404).json({
                     error: "Utilisateur non trouve",
                     status: 'error',
                     message: "Utilisateur non trouve",
                 });
-                console.log("Utilisateur non trouve");
             }
         });
     } catch (error) {
+        console.log("Echec de lecture de l'utilisateur: " + error);
+
         res.status(500).json({
             error: "Echec de lecture de l'utilisateur",
             status: 'error',
             message: "Echec de lecture de l'utilisateur",
         });
-        console.log("Echec de lecture de l'utilisateur: " + error);
     }
 
 });
@@ -137,33 +150,41 @@ router.post('/addUser', function(req, res, next) {
     const id_organisation = 0; //par defaut
     const date_creation_compte = new Date();
 
-    console.log('*** Test d\'ajout utilisateur  (/users/adduser) **********************');
-    try {
-        userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
-            if (success) {
-                res.status(200).json({
-                    redirect: '/connexion',
-                    message: "Utilisateur ajoute correctement",
-                    status: 'success',
-                });
-                console.log("Utilisateur ajoute correctement. - (/users/adduser)");
-            } else {
-                res.status(500).json({
-                    error: "Echec d'ajout de l'utilisateur",
-                    message: "Echec d'ajout de l'utilisateur",
-                    status: 'error',
-                });
-                console.log("Utilisateur non ajoute. - (/users/adduser)");
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: "Echec d'ajout de l'utilisateur",
-            message: "Echec d'ajout de l'utilisateur",
-            status: 'error',
-        });
-        console.log("Echec d'ajout de l'utilisateur: " + error +  ". - (/users/adduser)");
-    }
+    console.log('*** Ajout utilisateur  (/users/adduser) **********************');
+
+    if(mot_de_passe != req.body.mdp_repete){
+		console.log("Les mots de passe ne correspondent pas");
+		console.log("Echec d'ajout de l'utilisateur");
+
+	    res.json({
+			status: 'mdp'
+		})
+	}
+
+	try {
+		userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
+			if (success) {
+				console.log("Utilisateur ajoute correctement. - (/users/addUser)");
+
+                res.json({
+					status: 'success'
+				})
+			} else {
+				console.log("Echec d'ajout de l'utilisateur");
+
+                res.json({
+					status: 'email'
+				})
+			}
+		});
+	} catch (error) {
+		console.log("Echec d'ajout de l'utilisateur: " + error+  ". - (/users/addUser)");
+
+        res.json({
+			status: 'error'
+		})
+	}
+
 });
 
 
@@ -173,33 +194,35 @@ router.put('/', function(req, res, next) {
     const nom = req.body.nom;
     const prenom = req.body.prenom;
     const num_telephone = req.body.telephone;
-    const type_utilisateur = req.body.type_utilisateur;
     const mot_de_passe = req.body.mdp;
 
     console.log('Test de modification d\'un utilisateur');
 
     try {
-        userModel.update(email, nom, prenom, num_telephone, type_utilisateur, mot_de_passe, function(success) {
+        userModel.update(email, nom, prenom, num_telephone, mot_de_passe, function(success) {
             if (success) {
+                console.log("Utilisateur modifie avec succes");
+
                 res.status(200).json({
                     message: "Utilisateur modifie avec succes",
                     status: 'success',
                 });
-                console.log("Utilisateur modifie avec succes");
             } else {
+                console.log("Utilisateur non modifie");
+
                 res.status(500).json({
                     error: "Echec de modification de l'utilisateur",
                     status: 'error',
                 });
-                console.log("Utilisateur non modifie");
             }
         });
     } catch (error) {
+        console.log("Echec de modification de l'utilisateur: " + error);
+
         res.status(500).json({
             error: "Echec de modification de l'utilisateur",
             status: 'error',
         });
-        console.log("Echec de modification de l'utilisateur: " + error);
     }
 });
 
@@ -292,32 +315,31 @@ router.delete('/', function(req, res, next) {
     try {
         userModel.deleteUser(email, function(success) {
             if (success) {
+                console.log("Utilisateur supprime avec succes");
+
                 res.status(200).json({
                     message: "Utilisateur supprime avec succes",
                     status: 'success',
                 });
-                console.log("Utilisateur supprime avec succes");
             } else {
+                console.log("Utilisateur non supprime");
+
                 res.status(500).json({
-                    message: "Echec de suppression de l'utilisateur",
                     error: "Echec de suppression de l'utilisateur",
                     status: 'error',
                 });
-                console.log("Utilisateur non supprime");
             }
         });
     } catch (error) {
+        console.log("Echec de suppression de l'utilisateur: " + error);
+
         res.status(500).json({
-            message: "Echec de suppression de l'utilisateur",
             error: "Echec de suppression de l'utilisateur",
             status: 'error',
         });
-        console.log("Echec de suppression de l'utilisateur: " + error);
     }
 
 });
-
-
 
 router.delete('/:email', function(req, res, next) {
     const email = req.params.email;
@@ -329,28 +351,30 @@ router.delete('/:email', function(req, res, next) {
     try {
         userModel.deleteUser(email, function(success) {
             if (success) {
+                console.log("Utilisateur supprime avec succes");
+
                 res.status(200).json({
                     message: "Utilisateur supprime avec succes",
                     status: 'success',
                 });
-                console.log("Utilisateur supprime avec succes");
             } else {
+                console.log("Utilisateur non supprime");
+
                 res.status(500).json({
                     error: "Echec de suppression de l'utilisateur",
                     status: 'error',
                 });
-                console.log("Utilisateur non supprime");
             }
         });
     } catch (error) {
+        console.log("Echec de suppression de l'utilisateur: " + error);
+
         res.status(500).json({
             error: "Echec de suppression de l'utilisateur",
             status: 'error',
         });
-        console.log("Echec de suppression de l'utilisateur: " + error);
     }
 });
-
 
 
 
