@@ -176,7 +176,7 @@ app.use('/recruteur/monCompteRecruteur', recruteurmonCompteRecruteurRouter);
 app.use('/recruteur/accueilRecruteur', recruteuraccueilRecruteurRouter);
 app.use('/recruteur/creationFicheDePoste', recruteurcreationFicheDePosteRouter);
 app.use('/recruteur/creationOffre', recruteurCreationOffreRouter);
-app.use('/recruteur/demandeAttrOrg', recruteurdemandeRejoindreOrgRouter);
+app.use('/recruteur/demandeRejoindreOrg', recruteurdemandeRejoindreOrgRouter);
 app.use('/recruteur/detailCandidatureRecruteur', recruteurdetailCandidatureRecruteurRouter);
 app.use('/recruteur/detailOffreRecruteur', recruteurdetailOffreRecruteurRouter);
 app.use('/recruteur/gestionCandAUneOffre', recruteurgestionCandAUneOffreRouter);

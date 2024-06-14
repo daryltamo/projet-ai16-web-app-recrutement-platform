@@ -35,6 +35,59 @@
     <main class="content">
         <div>
 
+            <div class="disposition_verticale">
+                <div>
+                    <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationOffre')"> Créer une offre </button>
+                </div>
+
+                <div class="tableau">
+                    <div class="titre-tableau">
+                        <h3> <%= title %> </h3>
+                    </div>
+
+                    <table border>
+
+                        <thead>
+                            <th>Num Offre</th>
+                            <th>ID ficheDePoste</th>
+                            <th>Nombre de documents requis</th>
+                            <th>Etat</th>
+                            <th>Date de validité</th>
+                            <th>Actions</th>
+                        </thead>
+
+                        <tbody>
+                            <% offresDemploi.forEach((offer)=> { %>
+                                <tr>
+                                    <td>
+                                        <%= offer.num %>
+                                    </td>
+                                    <td>
+                                        <%= offer.id_ficheDePoste %>
+                                    </td>
+                                    <td>
+                                        <%= offer.num_docs_req %>
+                                    </td>
+                                    <td>
+                                        <%= offer.etat %>
+                                    </td>
+                                    <td>
+                                        <%= offer.date_validite %>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline btn-warning" onclick="updateOffer('<%= offer.num %>')"> Modifier </button>
+                                        <button class="btn btn-outline btn-success" onclick="deleteoffer('<%= offer.num %>')"> Supprimer </button>
+                                        <button class="btn btn-outline" href="/recruteur/gestionCandAUneOffre/<%= offer.num %>" >Voir les candidatures</button>
+                                    </td>
+                                </tr>
+                            <% } ) %>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
         </div>
     </main>
 

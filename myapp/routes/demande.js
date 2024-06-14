@@ -111,24 +111,31 @@ router.get('/:id', function(req, res, next) {
 
 // POST route for /demande
 router.post('/addDemande',  function (req, res) {
-    const { id_applicant, id_jobOffer, date_application} = req.body;
+    const id_utilisateur = req.session.id_utilisateur;
+    const id_organisation = req.body.id_organisation;
+    const type_demande = req.body.type_demande;
+
     try {
-        demandeModel.create(id_applicant, id_jobOffer, date_application, id_applicant, id_jobOffer, date_application, function(success) {
+        demandeModel.create(id_organisation, id_utilisateur, type_demande, function(success) {
             if (success) {
+                console.log("Demande(type_demande = " + type_demande + ") ajoutee avec succes. - (/demande/addDemande)");
                 res.status(201).json({
                     message: "Demande ajoutee avec succes.",
+                    status: 'success',
                 });
             } else {
                 res.status(500).json({
-                    error: "Echec de l'ajout de la demande.",
+                    error: "Echec de l'ajout de la demande.- (/demande/addDemande)",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec de l'ajout de la demande.",
+            status: 'error',
         });
-        console.log("Echec de l'ajout de la demande: " + error);
+        console.log("Echec de l'ajout de la demande: " + error + ". - (/demande/addDemande)");
     }
 });
 

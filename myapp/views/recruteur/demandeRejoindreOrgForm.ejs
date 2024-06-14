@@ -33,6 +33,20 @@
 
     <main class="content">
         <div>
+            <div id="rejoindreOrganisationForm" class="formulaire">
+                <div class="titre-formulaire">
+                    <h3> Formulaire pour rejoindre une organisation </h3>
+                </div>
+                
+                <form id="rejoindreOrgForm" action="/recruteur/demandeRejoindreOrg" method="POST">
+                    
+                    ID Organisation: <input type="text" id="id_org" name="id_org" required>
+
+                    <input type="submit" id="submit">Envoyer la demande</button>
+                    
+                </form>
+
+            </div>
 
             
 
@@ -63,6 +77,37 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>
+    <script>
+        document.getElementById('rejoindreOrgForm').addEventListener('submit', (event) => {
+            event.preventDefault(); 
+
+            formData = {
+                id_organisation: document.getElementById("id_org").value,
+                type_demande: "demande_joindre_organisation"
+            }
+            
+            fetch("/recruteur/demandeRejoindreOrg/", { // ou  /demande/addDemande
+                method: "POST",
+                body: JSON.stringify(formData),
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.status ===  'success') {
+                    alert("Demande envoyée avec succès");
+                } else {
+                    alert("Erreur lors de l'envoi de la demande");
+                }
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert("Erreur lors de l'envoi de la demande");
+            });
+        });
+    </script>
 
 </body>
 
