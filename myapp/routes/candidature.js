@@ -86,7 +86,8 @@ router.post('/addCandidature', function(req, res) {
     // const { id_applicant, id_jobOffer, date_application} = req.body;
 
     try {
-        candidatureModel.create(id_candidat, id_offre_demploi, function(success) {
+        // candidatureModel.create(id_applicant, id_jobOffer, function(success) {
+        candidatureModel.create(3, 2, function(success) {
             if (success) {
                 res.status(201).json({
                     message: "Candidature ajoutee avec succes.",

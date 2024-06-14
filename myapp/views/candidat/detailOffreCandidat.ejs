@@ -5,8 +5,15 @@
     <meta charset="utf-8">
 
     <title>MT Rec - Détail de l'offre INDICATION_OFFREDEMPLOI</title>
-    <link rel="stylesheet" href="../stylesheets/accueil.css">
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <<<<<<< HEAD <link rel="stylesheet" href="../stylesheets/accueil.css">
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" /> =======
+        <link rel="stylesheet" href="/stylesheets/accueil.css">
+        <!--
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheetsetsetsetsetsetsetsets/general.css">
+    -->
+        >>>>>>> 79b435510d0b198ca24220ec7aba65dd28d018cf
 </head>
 
 <body>
@@ -72,40 +79,62 @@
                         <%= offre.num %>
                     </p>
 
+                    <<<<<<< HEAD=======< /div>
+
                 </div>
-                <button class=" btn btn-success" onclick="location.href='/candidat/candidatureAUneOffre'">
+        </main>
+
+
+        <footer>
+            <div class="container">
+                <div class="logo">
+                    <img src="/images/mt-logo.png" alt="Logo" class="logo">
+                </div>
+
+                <div class="disposition_verticale">
+
+                    <div class="disposition_horizontale">
+                        <a href="#">A propos de nous</a>
+                        <a href="#">Nous contacter</a>
+                    </div>
+
+                    <div class="copyright">
+                        <p>Copyright - MT Rec 2024©</p>
+                        >>>>>>> 79b435510d0b198ca24220ec7aba65dd28d018cf
+                    </div>
+                    <button class=" btn btn-success" onclick="location.href='/candidat/candidatureAUneOffre'">
                     Postuler
                 </button>
-                <!-- <form action="/candidat/candidatureAUneOffre<%= offre.num %>" method="POST">
+                    <!-- <form action="/candidat/candidatureAUneOffre<%= offre.num %>" method="POST">
                     <button type="submit" class="btn btn-primary">Postuler</button> -->
 
-            </div>
-        </main>
-        <% }) %>
-
-            <footer>
-                <div class="container">
-                    <div class="logo">
-                        <img src="../images/mt-logo.png" alt="Logo" class="logo">
-                    </div>
-
-                    <div class="disposition_verticale">
-
-                        <div class="disposition_horizontale">
-                            <a href="#">A propos de nous</a>
-                            <a href="#">Nous contacter</a>
-                        </div>
-
-                        <div class="copyright">
-                            <p>Copyright - MT Rec 2024©</p>
-                        </div>
-
-                    </div>
-
                 </div>
-                <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+                </main>
+                <% }) %>
 
-            </footer>
+                    <footer>
+                        <div class="container">
+                            <div class="logo">
+                                <img src="../images/mt-logo.png" alt="Logo" class="logo">
+                            </div>
+
+                            <div class="disposition_verticale">
+
+                                <div class="disposition_horizontale">
+                                    <a href="#">A propos de nous</a>
+                                    <a href="#">Nous contacter</a>
+                                </div>
+
+                                <div class="copyright">
+                                    <p>Copyright - MT Rec 2024©</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+
+                    </footer>
 
 </body>
 

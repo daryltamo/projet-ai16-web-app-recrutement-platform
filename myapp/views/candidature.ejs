@@ -1,23 +1,30 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="fr">
 <head>
-    <title><%= title %></title>
+    <title>MT Rec - Candidature</title>
 
-    <link rel="stylesheet" href="stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
     <!--
-    <link rel="stylesheet" href="stylesheets/connexion.css">
-    <link rel="stylesheet" href="stylesheets/formulaires.css">
-    <link rel="stylesheet" href="stylesheets/general.css">
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
     -->
 </head>
-
+<header>
+  <img src="../images/mt-logo.png" class="logo">
+  <nav>
+    <a href="#">Devenez un recruteur</a>
+    <a href="#">Mes candidatures</a>
+    <a href="#">Profil</a>
+    <a href="#" class="deconnexion">Deconnexion</a>
+  </nav>
+</header>
 <body>
 
     <header>
         <div class="container">
             <div class="logo">
-                <img src="images/mt-logo.png" alt="Logo" class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
             </div>
         
             <nav>
@@ -31,21 +38,21 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
 
+    <h1>
+        Candidature pour : <%= titre_offre %>
+    </h1>
+    <form action = "/candidature" method="post">
+        <label for="cv">Curriculum Vitae : </label>
+    
+        <label for="lm">Lettre de motivation : </label>
 
-    <main class="content">
-        <div>
-            <div>
-                <h1><%= title %></h1>
-                <p>Welcome to <%= title %></p>
-            </div>
-        </div>
-    </main>
-
-
+        <input type="submit" value="Candidater">
+    </form>
+    
     <footer>
         <div class="container">
             <div class="logo">
-                <img src="images/mt-logo.png" alt="Logo" class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
             </div>
 
             <div class="disposition_verticale">
@@ -67,5 +74,4 @@
     </footer>
 
 </body>
-
 </html>

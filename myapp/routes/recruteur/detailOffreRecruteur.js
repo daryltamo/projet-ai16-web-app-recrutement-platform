@@ -11,7 +11,7 @@ router.get('/:num_offre', function(req, res) {
         if (result) {
             res.render('../views/recruteur/detailOffreRecruteur', {
                 title: 'MT Rec - Detail Offre pour Recruteur',
-                offre: result,
+                offreDemploi: result,
             });
         } else {
             res.status(404).json({

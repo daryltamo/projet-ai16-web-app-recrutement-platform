@@ -4,12 +4,12 @@
 <head>
     <meta charset="utf-8">
      
-    <title>MT Rec - Listes des fiches de postes de l'organisation ORGANISATION_NAME </title>
-    <link rel="stylesheet" href="../stylesheets/accueil.css">
+    <title>MT Rec - Gestion des fiches de postes </title>
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
     <!--
-    <link rel="stylesheet" href="../stylesheets/connexion.css">
-    <link rel="stylesheet" href="../stylesheets/formulaires.css">
-    <link rel="stylesheet" href="../stylesheets/general.css">
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
     -->
 </head>
 
@@ -18,7 +18,7 @@
     <header>
         <div class="container">
             <div class="logo">
-                <a href="/recruteur/accueilRecruteur"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
+                <a href="/recruteur/accueilRecruteur"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
             </div>
         
             <nav>
@@ -32,9 +32,10 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
 
-    <main class="content">
+    <main>
         <div>
-
+            <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationFicheDePoste')"> Créer fiche de poste </button>
+        </div>
             <div class="tableau">
                 <div class="titre-tableau">
                     <h3> <%= title %> </h3>
@@ -97,11 +98,10 @@
         </div>
     </main>
 
-
     <footer>
         <div class="container">
             <div class="logo">
-                <img src="images/mt-logo.png" alt="Logo" class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
             </div>
 
             <div class="disposition_verticale">
@@ -124,7 +124,11 @@
 
 </body>
 
-
+<script> 
+    function redirectTo(route) {
+            window.location.href = route;
+        }
+</script>
 
 </html>
 

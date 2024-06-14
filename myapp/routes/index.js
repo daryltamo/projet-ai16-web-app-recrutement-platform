@@ -1,7 +1,14 @@
 var express = require('express');
 var router = express.Router();
-var userModel =require("../model/utilisateur");
+var userModel = require("../model/utilisateur");
 
+/**router.get('/', function(req, res, next) {
+  // @TODO Il faut récupérer le titre de l'offre depuis la BDD
+  res.render('candidature', { titre_offre: 'Test_candidature'});
+});
+
+router.get('/', function(req, res, next) {
+  result=userModel.readall(function(result){*/
 
 router.get('/', function(req, res, next) {
   res.render('index', {
@@ -33,7 +40,17 @@ router.get('/users', function(req, res, next) {
   try {
     userModel.readall(function(result){
       if (result) {
+        session=req.session;
+
+        if(session.id_candidat){
+          nom_candidat = req.session.nom_candidat;
+        }
+        else{
+          console.log('Erreur, Id introuvable : ', session.id_candidat);
+        }
+
         res.render('utilisateur', {
+          user_name: nom_candidat,
           title: 'Liste des utilisateurs',
           users: result,
         });

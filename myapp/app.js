@@ -1,8 +1,9 @@
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
-var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const cookieParser = require("cookie-parser");
+var flash = require('connect-flash');
 
 var indexRouter = require('./routes/index');
 var connexionRouter = require('./routes/connexion');
@@ -10,14 +11,18 @@ var usersRouter = require('./routes/users');
 var organisationRouter = require('./routes/organisation');
 var offreDemploiRouter = require('./routes/offreDemploi');
 var ficheDePosteRouter = require('./routes/ficheDePoste');
-var candidatureRouter = require('./routes/candidature')
-var demandeRouter = require('./routes/demande')
+var candidatureRouter = require('./routes/candidature');
+var demandeRouter = require('./routes/demande');
+var sessions = require("express-session");
+var sessionFonctions = require('./sessions');
+
 
 
 var adminmonCompteAdminRouter = require('./routes/admin/monCompteAdmin');
 var adminaccueilAdminRouter = require('./routes/admin/accueilAdmin');
 var admingestionOrganisationsRouter = require('./routes/admin/gestionOrganisations');
 var admingestionUtilisateursRouter = require('./routes/admin/gestionUtilisateurs');
+var admingestionRecruteursRouter = require('./routes/admin/gestionRecruteurs');
 var adminlisteDemandesAjoutOrgRouter = require('./routes/admin/listeDemandesAjoutOrg');
 var adminlisteDemandesRejoindreOrgRouter = require('./routes/admin/listeDemandesRejoindreOrg');
 var adminlisteOrganisationsRouter = require('./routes/admin/listeOrganisations');
@@ -48,8 +53,6 @@ var recruteurdetailFicheDePosteRouter = require('./routes/recruteur/detailFicheD
 
 // var recruteurconsulterPieceJointeRouter = require('./routes/recruteur/consulterPieceJointe');
 
-
-
 var app = express();
 
 // Serve static files from the "public" directory
@@ -62,8 +65,80 @@ app.set('view engine', 'ejs');
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+// cookie parser middleware
 app.use(cookieParser());
 app.use(express.static('./views'));
+
+app.use(sessions({
+  secret: "3B3sX*Gmzq7ub//MINK.PFjx",
+  saveUninitialized: true,
+  cookie: { maxAge: 3600 * 1000 }, // 60 minutes
+  resave: false
+ }));
+ 
+
+// check user before app.use (path, router)
+app.all("*", function (req, res, next) {
+  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
+  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat"]; //list des urls candidat
+  const recruteurPaths = ["/recruteur/accueilRecruteur"]; //list des urls recruteur
+  const administrateurPaths = ["/admin/accueilAdmin"]; //list des urls recruteur
+
+
+  console.log(req.path)
+  if (nonSecurePaths.includes(req.path)) return next();
+  //authenticate user
+
+  if (candidatPaths.includes(req.path)) {
+    if (sessionFonctions.isConnected(req.session, "Candidat")) 
+    {
+      return next();
+    }  
+    else 
+    {
+      res
+        .status(403)
+        .render("error", { message: " Unauthorized access", error: {} });
+    }
+  } 
+  else if(recruteurPaths.includes(req.path)){
+    if (sessionFonctions.isConnected(req.session, "Recruteur")) 
+      {
+        console.log(req.session.nom_candidat)
+        return next();
+      }  
+      else 
+      {
+        console.log("Role : ", req.session.role);
+        console.log("Id : ", req.session.id_utilisateur);
+        res
+          .status(403)
+          .render("error", { message: " Unauthorized access", error: {} });
+      }
+  }
+  else if(administrateurPaths.includes(req.path)){
+    if (sessionFonctions.isConnected(req.session, "Administrateur")) 
+      {
+        return next();
+      }  
+      else 
+      {
+        res
+          .status(403)
+          .render("error", { message: " Unauthorized access", error: {} });
+      }
+  }
+  else {
+    if (sessionFonctions.isConnected(req.session)) return next();
+    // not authenticated
+    else 
+    {
+      res
+      .status(404)
+      .redirect("/connexion");
+    }
+  }
+});
 
 app.use('/', indexRouter);
 app.use('/index', indexRouter);
@@ -77,11 +152,11 @@ app.use('/ficheDePoste', ficheDePosteRouter);
 app.use('/candidature', candidatureRouter);
 app.use('/demande', demandeRouter);
 
-
 app.use('/admin/monCompteAdmin', adminmonCompteAdminRouter);
 app.use('/admin/accueilAdmin', adminaccueilAdminRouter);
 app.use('/admin/gestionOrganisations', admingestionOrganisationsRouter);
 app.use('/admin/gestionUtilisateurs', admingestionUtilisateursRouter);
+app.use('/admin/gestionRecruteurs', admingestionRecruteursRouter);
 app.use('/admin/listeDemandesAjoutOrg', adminlisteDemandesAjoutOrgRouter);
 app.use('/admin/listeDemandesRejoindreOrg', adminlisteDemandesRejoindreOrgRouter);
 app.use('/admin/listeOrganisations', adminlisteOrganisationsRouter);

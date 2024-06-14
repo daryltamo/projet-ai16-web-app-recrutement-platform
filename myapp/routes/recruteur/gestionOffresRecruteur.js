@@ -4,11 +4,15 @@ var offreDemploiModel =require("../../model/offreDemploi");
 
 router.get('/', function(req, res) {
     offreDemploiModel.readall(function(result) {
+        
         if (result) {
+            result = result.filter(element => element.id_recruteur === req.session.id_utilisateur);
+            console.log(req.session.id_utilisateur, " ", result)
             res.render('../views/recruteur/gestionOffresRecruteur', {
                 title: 'MT Rec - Gestion des offres',
-                offres: result,
-            });
+                offresDemploi: result,
+            }
+        );
         } else {
             res.status(404).json({
                 error: 'Aucune offre trouve.',
