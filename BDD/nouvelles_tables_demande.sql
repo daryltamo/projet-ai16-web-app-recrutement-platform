@@ -7,7 +7,7 @@ create table demande_joindre_org (
     statut_demande VARCHAR(255) DEFAULT 'En attente',
     date_validation_demande DATE,
     CONSTRAINT chk_statut_demande_joindre CHECK (statut_demande IN ('En attente', 'Acceptée', 'Refusée')),
-    CONSTRAINT fk_id_utilisateur FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
+    CONSTRAINT fk_demande_joindre_org_id_utilisateur FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
 );
 
 create table demande_ajout_org (
@@ -20,7 +20,7 @@ create table demande_ajout_org (
     statut_demande VARCHAR(255) DEFAULT 'En attente',
     date_validation_demande DATE,
     CONSTRAINT chk_statut_demande_ajout_org CHECK (statut_demande IN ('En attente', 'Acceptée', 'Refusée')),
-    CONSTRAINT fk_id_utilisateur FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
+    CONSTRAINT fk_demande_ajout_org_id_utilisateur FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
 );
 
 create table demande_devenir_recruteur (
@@ -28,7 +28,7 @@ create table demande_devenir_recruteur (
     id_organisation_cible INT(11),
     nom_organisation_cible VARCHAR(255),
     raison TEXT,
-    date_creation_demande DATE, DEFAULT current_timestamp,
+    date_creation_demande DATE DEFAULT current_timestamp,
     statut_demande VARCHAR(255) DEFAULT 'En attente',
     date_validation_demande DATE,
     CONSTRAINT chk_statut_demande_recruteur CHECK (statut_demande IN ('En attente', 'Acceptée', 'Refusée')),
@@ -39,9 +39,9 @@ create table demande_devenir_admin (
     id_utilisateur INT(11),
     date_creation_demande DATE DEFAULT current_timestamp,
     raison TEXT,
-    statut_demande (255) DEFAULT 'En attente',
+    statut_demande VARCHAR(255) DEFAULT 'En attente',
     date_validation_demande DATE,
-    CONSTRAINT chk_statut_demande_admin CHECK (statut_demande IN ('En attente', 'Acceptée', 'Refusée'))
+    CONSTRAINT chk_statut_demande_admin CHECK (statut_demande IN ('En attente', 'Acceptée', 'Refusée')),
     CONSTRAINT fk_id_utilisateur FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
 );
 
