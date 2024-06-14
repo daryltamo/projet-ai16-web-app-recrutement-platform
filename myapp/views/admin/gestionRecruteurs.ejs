@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
      
-    <title>MT Rec - Gestion des recruteurs</title>
+    <title>MT Rec - Liste des demandes d'attribution d'organisation</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
     
     <!--
@@ -24,7 +24,7 @@
         
             <nav>
                 <a href="/admin/gestionOrganisations">Gérer les organisations</a>
-                <!-- <a href="/admin/gestionRecruteurs">Gérer les recruteurs</a> -->
+                <a href="/admin/gestionRecruteurs">Gérer les recruteurs</a>
                 <a href="/admin/gestionUtilisateurs">Gérer les utilisateurs</a>
                 <a href="/admin/listeDemandesRejoindreOrg">Demandes Rejoindre Org</a>
                 <a href="/admin/listeDemandesAjoutOrg">Demandes Ajout Org</a>
@@ -38,6 +38,42 @@
 
     <main class="content">
         <div>
+
+            <div class="disposition_verticale">
+
+                <div class="tableau">
+                    <div class="titre-tableau">
+                        <h3> <%= title %> </h3>
+                    </div>
+
+                    <table border="1">
+                        <thead>
+                            <th>ID Demande</th>
+                            <th>ID Organisation</th>
+                            <th>ID Utilisateur</th>
+                            <th>Type de Demande</th>
+                            
+                        </thead>
+
+                        <tbody>
+                            <% demandes.forEach(function(demande) { %>
+                            <tr>
+                                <td><%= demande.id_demande %></td>
+                                <td><%= demande.id_organisation %></td>
+                                <td><%= demande.id_utilisateur %></td>
+                                <td><%= demande.type_demande %></td>
+                                <td>
+                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>')"> Accepter </button>
+                                    <button class="btn btn-outline btn-success" onclick="supprimerDemande('<%= demande.id_demande %>')"> Supprimer </button>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                        
+                    </table>
+                </div>
+
+            </div>
 
         </div>
     </main>
@@ -66,6 +102,42 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>
+
+
+    <script>
+        function accepterDemande(id_demande) {
+            window.location.href = "/admin/accepterDemandeAjoutOrg/" + id_demande;
+        }
+
+        function supprimerDemande(id_demande) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette demande ?')) {
+                fetch("/demande/" + id_demande, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert("Erreur lors de la suppression de la demande");
+                });
+            }
+        }
+
+        function accepterDemande(id_demande) {
+            // TODO: implementer la logique pour accepter une demande
+        }
+
+
+    </script>
 
 </body>
 

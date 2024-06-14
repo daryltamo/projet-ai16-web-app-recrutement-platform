@@ -103,6 +103,27 @@ module.exports = {
             }
         });
     },
+
+    readalldDemandesDevenirReruteur: function (callback) {
+        // recuperer toutes les demandes de devenir recruteur depuis la BD
+        const TYPE_DEMANDE_DEVENIR_RECRUTEUR = "demande_devenir_recruteur";
+        let sql_query = "SELECT * FROM demande WHERE type_demande= ?";
+
+        db.query(sql_query, [TYPE_DEMANDE_DEVENIR_RECRUTEUR], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandesDevenirRecruteur) de demande." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("Demandes de devenir recruteur trouvees. - (readallDemandesDevenirRecruteur)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readallDemandesDevenirRecruteur) de demande: aucune organisation trouvee / echec de la requete SQL. - (readallDemandesDevenirRecruteur)");
+                    callback(null);
+                }
+            }
+        });
+    },
     
     update: function (id_demande, id_organisation, id_utilisateur, type_demande, callback) {
         // mettre a jour une demande dans la BD

@@ -55,6 +55,7 @@ router.get('/usersList', function(req, res, next) {
         console.log('Echec de la lecture des utilisateurs: ' + error);
     }
 });
+
 router.get('/:email', function(req, res, next) {
     const email = req.params.email;
 
@@ -88,6 +89,8 @@ router.get('/:email', function(req, res, next) {
     }
 
 });
+
+
 
 router.post('/:email', function(req, res, next) {
     const email = req.params.email;
@@ -262,6 +265,100 @@ router.delete('/', function(req, res, next) {
     }
 
 });
+
+
+
+
+
+
+
+
+// Route to make a user an admin
+router.put('/rendreAdmin/:email', async (req, res) => {
+    const email = req.params.email;
+    const NEEDED_USER_TYPE = "Admin";
+    try {
+        userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
+            if (success) {
+                res.status(200).send({
+                    message: "Utilisateur promu admin avec succès.",
+                    status: 'success'
+                });
+            } else {
+                res.status(500).send({
+                    message: "Echec de la promotion de l'utilisateur.",
+                    status: 'error'
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).send({
+            message: "Echec de la promotion de l'utilisateur: " + error,
+            status: 'error', 
+         });
+    }
+});
+
+// Route to make a user a recruiter
+router.put('/rendreRecruteur/:email', async (req, res) => {
+    const email = req.params.email;
+    const NEEDED_USER_TYPE = "Recruteur";
+    try {
+        userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
+            if (success) {
+                res.status(200).send({
+                    message: "Utilisateur promu recruteur avec succès.",
+                    status: 'success'
+                });
+            } else {
+                res.status(500).send({
+                    message: "Echec de la promotion de l'utilisateur.",
+                    status: 'error'
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).send({
+            message: "Echec de la promotion de l'utilisateur: " + error,
+            status: 'error', 
+         });
+    }
+});
+
+// Route to remove admin status from a user
+router.put('/enleverAdmin/:email', async (req, res) => {
+    const email = req.params.email;
+    const NEEDED_USER_TYPE = "Candidat";
+
+    try {
+        userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
+            if (success) {
+                res.status(200).send({
+                    message: "Privilege admin enleve avec succes.",
+                    status: 'success'
+                });
+            } else {
+                res.status(500).send({
+                    message: "Echec de la promotion de l'utilisateur.",
+                    status: 'error'
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).send({
+            message: "Echec de la promotion de l'utilisateur: " + error,
+            status: 'error', 
+         });
+    }
+});
+
+
+
+
+
+
+
+
 
 module.exports = router;
 

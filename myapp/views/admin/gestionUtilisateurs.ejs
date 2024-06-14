@@ -24,7 +24,7 @@
         
             <nav>
                 <a href="/admin/gestionOrganisations">Gérer les organisations</a>
-                <!-- <a href="/admin/gestionRecruteurs">Gérer les recruteurs</a> -->
+                <a href="/admin/gestionRecruteurs">Gérer les recruteurs</a>
                 <a href="/admin/gestionUtilisateurs">Gérer les utilisateurs</a>
                 <a href="/admin/listeDemandesRejoindreOrg">Demandes Rejoindre Org</a>
                 <a href="/admin/listeDemandesAjoutOrg">Demandes Ajout Org</a>
@@ -74,6 +74,16 @@
                                 <td>
                                     <button class="btn btn-outline btn-warning" onclick="updateUser('<%= user.email %>')"> Modifier </button>
                                     <button class="btn btn-outline btn-success" onclick="deleteUser('<%= user.email %>')"> Supprimer </button>
+                                    
+                                    <!-- <div>Debug: <%= user.type_utilisateur %></div> -->
+                                    <% if (user.type_utilisateur !== "Admin") { %>
+                                        <button class="btn btn-outline btn-warning" onclick="rendreAdmin('<%= user.email %>')"> Rendre Admin </button>
+                                    <% }else { %>
+                                        <button class="btn btn-outline btn-success" onclick="enleverAdmin('<%= user.email %>')"> Enlever Admin </button>
+                                    <%} %>
+                                    <% if (user.type_utilisateur === "Candidat") { %>
+                                        <button class="btn btn-outline btn-success" onclick="rendreRecruteur('<%= user.email %>')"> Rendre Recruteur </button>
+                                    <% } %>
                                 </td>
                             </tr>
                             <% }); %>
@@ -136,6 +146,8 @@
             document.getElementById('updateUtilisateurForm').style.display = 'none';
         }
 
+
+
         function deleteUser(email) {
             if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
                 var formData = {
@@ -164,6 +176,8 @@
                     });
             }
         }
+
+
 
         function updateUser(email) {
             // window.location.href = "/users/" + email;
@@ -203,6 +217,88 @@
                 console.log('Erreur:' + error);
                 alert(error.message);
             });
+        }
+
+
+
+        function rendreAdmin(email) {
+            var formData = {
+                email : email,
+            };
+
+            fetch('/users/rendreAdmin/' + email, {
+                method: 'PUTT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
+        }
+
+        
+
+        function enleverAdmin(email) {
+            var formData = {
+                email : email,
+            };
+
+            fetch('/users/enleverAdmin/' + email, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
+        }
+
+        function rendreRecruteur(email) {
+            var formData = {
+                email : email,
+            };
+
+            fetch('/users/rendreRecruteur/' + email, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
         }
 
         document.getElementById('updateUserForm').addEventListener('submit', (event) => {
@@ -246,6 +342,7 @@
                 });
         });
         
+
 
         document.addEventListener('DOMContentLoaded', function() {
             const emailInput = document.getElementById('update_email');
