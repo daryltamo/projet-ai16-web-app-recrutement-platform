@@ -4,7 +4,7 @@ var candidatureModel = require("../../model/candidature");
 
 router.get('/', function(req, res) {
     // const id_candidat = req.params.id_candidat
-    const id_candidat = session.id_candidat;
+    const id_candidat = req.session.id_utilisateur;
 
     candidatureModel.readallforCandidat(id_candidat, function(results){
         if (results) {
