@@ -22,6 +22,7 @@ var adminmonCompteAdminRouter = require('./routes/admin/monCompteAdmin');
 var adminaccueilAdminRouter = require('./routes/admin/accueilAdmin');
 var admingestionOrganisationsRouter = require('./routes/admin/gestionOrganisations');
 var admingestionUtilisateursRouter = require('./routes/admin/gestionUtilisateurs');
+var admingestionRecruteursRouter = require('./routes/admin/gestionRecruteurs');
 var adminlisteDemandesAjoutOrgRouter = require('./routes/admin/listeDemandesAjoutOrg');
 var adminlisteDemandesRejoindreOrgRouter = require('./routes/admin/listeDemandesRejoindreOrg');
 var adminlisteOrganisationsRouter = require('./routes/admin/listeOrganisations');
@@ -155,7 +156,8 @@ app.use('/admin/monCompteAdmin', adminmonCompteAdminRouter);
 app.use('/admin/accueilAdmin', adminaccueilAdminRouter);
 app.use('/admin/gestionOrganisations', admingestionOrganisationsRouter);
 app.use('/admin/gestionUtilisateurs', admingestionUtilisateursRouter);
-app.use('/admin/listeDemandesAjoutOrg', adminlisteDemandesAjoutOrgRouter);
+app.use('/admin/gestionRecruteurs', admingestionRecruteursRouter)
+app.use('/admin/listeDemandesAjoutOrg', adminlisteDemandesAjoutOrgRouter)
 app.use('/admin/listeDemandesRejoindreOrg', adminlisteDemandesRejoindreOrgRouter);
 app.use('/admin/listeOrganisations', adminlisteOrganisationsRouter);
 

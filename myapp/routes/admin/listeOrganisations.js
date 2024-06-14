@@ -5,7 +5,7 @@ var organisationModel = require("../../model/organisation");
 router.get('/', function(req, res) {
     organisationModel.readall(function(results) {
         if (results) {
-            res.render('../views/admin/listeOrganisation', {
+            res.render('../views/admin/gestionOrganisation', {
                 title: 'MT Rec - Liste des organisations',
                 organisations: results,
                 message: 'Organisations trouvees',
