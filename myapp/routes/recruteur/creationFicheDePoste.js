@@ -19,10 +19,7 @@ router.post('/', function(req, res) {
 
     ficheDePosteModel.create(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description, function(success) {
         if (success) {
-            res.json({
-                message: "ficheDePoste ajoutée avec succès",
-                redirect: "/recruteur/listeFichesDePoste/" + id_organisation,
-            })
+            res.redirect("/recruteur/gestionFichesDePoste");
         } else {
             res.status(500).json({
                 message: "Erreur lors de l'ajout de la ficheDePoste",

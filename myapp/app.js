@@ -79,8 +79,8 @@ app.use(sessions({
 
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
-  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/addusers"];
-  const candidatPaths = ["/candidat/accueilCandidat"]; //list des urls candidat
+  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
+  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat"]; //list des urls candidat
   const recruteurPaths = ["/recruteur/accueilRecruteur"]; //list des urls recruteur
   const administrateurPaths = ["/admin/accueilAdmin"]; //list des urls recruteur
 

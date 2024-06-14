@@ -32,7 +32,7 @@
 
 					<div class="formulaire">
 						<h2>Inscription</h2>
-						<form method="post" id="inscriptionForm">
+						<form id="inscriptionForm" onsubmit="return false">
 							<label for="email">E-mail</label>
 							<input type="email" id="email" name="email" required>
 
@@ -241,7 +241,13 @@
 				});
 
 				const resultat = await reponse.json();
-				console.log("Réussite :", resultat);
+				if(resultat.status === "success") {
+					window.location.href = "/connexion";
+				} else if(resultat.status === "email") {
+					alert("Erreur : email déjà utilisé");
+				}else{
+					alert("Erreur : mot de passe incorrect");
+				}
 			} catch (erreur) {
 				console.error("Erreur :", erreur);
 			}

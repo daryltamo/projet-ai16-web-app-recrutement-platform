@@ -212,6 +212,38 @@ module.exports = {
         });
     },
 
+    readallPublishedDetails: function (callback) {
+        // recuperer toutes les offresDemploi publiees depuis la BD
+        const NEED_OFFER_STATE = "publié";
+        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste WHERE etat= ?";
+
+        db.query(sql_query, [NEED_OFFER_STATE], function (err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallPublishedDetails) des offresDemploi: " + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("offresDemploi publiees trouvees. - (readallPublishedDetails)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readallPublishedDetails) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readallPublishedDetails)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    troncateDate: function (date) {
+        const new_date = date;
+        const yyyy = new_date.getFullYear();
+        let mm = new_date.getMonth() + 1; // Months start at 0!
+        let dd = new_date.getDate();   
+
+        if (dd < 10) dd = '0' + dd;
+        if (mm < 10) mm = '0' + mm;
+
+        return dd + '/' + mm + '/' + yyyy;
+    }
     // other functions are to be implemented here
 }
 
