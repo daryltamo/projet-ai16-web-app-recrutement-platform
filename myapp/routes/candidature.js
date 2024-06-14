@@ -55,39 +55,7 @@ router.get('/offre/:id_offre_demploi', function(req, res) {
     const id_offre_demploi = req.params.id_offre_demploi;
 
     try {
-        candidatureModel.readallforOffer(id_offre_demploi, function(result) {
-            if (result) {
-                res.render('candidature', {
-                    title: "Liste des candidatures pour l'offre d'emploi" + id_offre_demploi,
-                    candidatures: result
-                });
-                console.log("Candidatures trouvees pour l'offre d'emploi " + id_offre_demploi + ".");
-            } else {
-                res.status(404).json({
-                    error: "Aucune candidature trouvee pour l'offre d'emploi.",
-                });
-                console.log("Aucune candidature trouvee pour l'offre d'emploi " + id_offre_demploi + ".");
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: "Echec de la lecture des candidatures pour l'offre d'emploi.",
-        });
-        console.log("Echec de la lecture des candidatures pour l'offre d'emploi " + id_offre_demploi + ": " + error);
-    }
-});
-
-
-// POST route for /candidature
-router.post('/addCandidature', function(req, res) {
-    const id_candidat = req.body.id_candidat;
-    const id_offre_demploi = req.body.id_offre_demploi;
-    const date_application = new Date();
-    // const { id_applicant, id_jobOffer, date_application} = req.body;
-
-    try {
-        // candidatureModel.create(id_applicant, id_jobOffer, function(success) {
-        candidatureModel.create(3, 2, function(success) {
+        candidatureModel.create(3, 2, Date.now(), function(success) {
             if (success) {
                 res.status(201).json({
                     message: "Candidature ajoutee avec succes.",

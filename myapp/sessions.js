@@ -1,49 +1,28 @@
-var db = require('./model/db.js');
+var sessions = require("express-session");
 
 module.exports = {
     init: () => {
-    return session({
-        secret: "3B3sX*Gmzq7ub//MINK.PFjx",
+    return sessions({
+        secret: "xxxzzzyyyaaabbbcc",
         saveUninitialized: true,
         cookie: { maxAge: 3600 * 1000 }, // 60 minutes
-        resave: false
+        resave: false,
     });
     },
 
-    createSession: function (session, mail, role) {
-        return new Promise((resolve, reject) => {
-                let sql_query = "SELECT nom, prenom, id_utilisateur, id_organisation, num_telephone, date_creation_compte FROM utilisateur WHERE email = ?";
-                db.query(sql_query, [mail], function (err, result) {
-                    if (err) {
-                        console.error("Erreur lors de la requete:", err);
-                        reject(err);
-                    }
-
-                    if (result.length > 0) {
-                        const user = result[0]; // Un seul utilisateur trouvé
-                        session.mail = mail;
-                        session.role = role;
-                        session.nom = user.nom;
-                        session.prenom = user.prenom;
-                        session.id_utilisateur = user.id_utilisateur;
-                        session.id_organisation = user.id_organisation;
-                        session.num_telephone = user.num_telephone;
-                        session.date_creation = user.date_creation_compte;
-
-                        session.save(function (err) {
-                            console.log(err);
-                        });
-
-                        resolve(true);
-                    }
-                if (err) reject(err);
-                resolve(false);
-            });
-        });
+    createSession: function (session, mail, role, nom_candidat, id_candidat) {
+        session.userid = mail;
+        session.role = role;
+        session.nom_candidat = nom_candidat;
+        session.id_candidat = id_candidat;
+        session.save(function (err) {
+        console.log(err);
+    });
+    return session;
     },
 
     isConnected: (session, role) => {
-    if ( !session || !session.id_utilisateur || session.id_utilisateur === undefined) return false;
+    if (!session.userid || session.userid === undefined) return false;
     if (role && session.role !== role) return false;
     return true;
     },
@@ -52,3 +31,4 @@ module.exports = {
         session.destroy();
     },
 };
+    

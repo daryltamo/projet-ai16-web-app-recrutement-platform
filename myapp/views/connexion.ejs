@@ -35,9 +35,9 @@
                         <h3>Connexion</h3>
                     </div>
 
-                    <form action="/connexion/connectUser" method="post" id="connexionForm">
-                        <label for="email">E-mail</label>
-                        <input type="text" id="email" name="email" required>
+                <!--<script>
+                    document.getElementById('connexionForm').addEventListener('submit', function (event) {
+                        event.preventDefault();  // Empêcher la soumission normale du formulaire
 
                         <label for="mdp">Mot de passe</label>
                         <input type="password"  id="mdp" name="mdp" required>
@@ -46,35 +46,44 @@
                         <input type="reset" value="Effacer">
                     </form>
 
-                    <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
-                    
-                </div>
-
-                <div class="img_presentation">
-                    <img src="/images/clock-concept-illustration-freepik.jpg" alt="ConnexionImage" class="img_presentation">
-                </div>
-
-            </div>
-
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="logo">
-                <img src="/images/mt-logo.png" alt="Logo" class="logo">
-            </div>
-
-            <div class="disposition_verticale">
-                
-                <div class="disposition_horizontale">
-                    <a href="#">A propos de nous</a>
-                    <a href="#">Nous contacter</a>
-                </div>
-
-                <div class="copyright">
-                    <p>Copyright - MT Rec 2024©</p>
-                </div>
+                        // Envoi des données du formulaire en utilisant fetch API
+                        fetch('/connexion', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log('Success:', data);
+                                alert('Connexion réussie!');
+                                window.location.href = '/users/';
+                                // Promise to create a session
+                                fetch('/sessions', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify(formData)
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    console.log('Success:', data);
+                                    alert('Enregistrement du profil réussie réussie!');
+                                })
+                                .catch((error) => {
+                                    console.error('Error:', error);
+                                    alert('Erreur lors de l initialisation de la session.');
+                                });
+                                // TODO: faire la redirection depuis le controleur (routes/connexion.js)
+                            })
+                            .catch((error) => {
+                                console.log('Error:', error);
+                                alert('Erreur lors de la connexion.');
+                            });
+                    });
+                </script>-->
 
             </div>
             
