@@ -65,7 +65,7 @@ module.exports = {
     },
 
 
-    readallRecruteurs: function (callback) {
+    readallRecruteur: function (callback) {
         const USER_TYPE_RECRUTEUR = "Recruteur";
         let sql_query = "SELECT * FROM utilisateur WHERE type_utilisateur = ?";
         
