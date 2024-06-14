@@ -152,38 +152,38 @@ router.post('/addUser', function(req, res, next) {
 
     console.log('*** Ajout utilisateur  (/users/adduser) **********************');
 
-    if(mot_de_passe != req.body.mdp_repete){
+    if(mot_de_passe !== req.body.mdp_repete){
 		console.log("Les mots de passe ne correspondent pas");
 		console.log("Echec d'ajout de l'utilisateur");
 
-	    res.json({
-			status: 'mdp'
-		})
-	}
-
-	try {
-		userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
-			if (success) {
-				console.log("Utilisateur ajoute correctement. - (/users/addUser)");
-
-                res.json({
-					status: 'success'
-				})
-			} else {
-				console.log("Echec d'ajout de l'utilisateur");
-
-                res.json({
-					status: 'email'
-				})
-			}
+	    res.status(401).json({
+			status: 'mdp',
 		});
-	} catch (error) {
-		console.log("Echec d'ajout de l'utilisateur: " + error+  ". - (/users/addUser)");
-
-        res.json({
-			status: 'error'
-		})
 	}
+
+	// try {
+    userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
+        if (success) {
+            console.log("Utilisateur ajoute correctement. - (/users/addUser)");
+
+            res.status(200).json({
+                status: 'success',
+            });
+        } else {
+            console.log("Echec d'ajout de l'utilisateur");
+
+            res.status(401).json({
+                status: 'email',
+            });
+        }
+    });
+	// } catch (error) {
+	// 	console.log("Echec d'ajout de l'utilisateur: " + error+  ". - (/users/addUser)");
+
+    //     res.status(500).json({
+	// 		status: 'error',
+	// 	});
+	// }
 
 });
 

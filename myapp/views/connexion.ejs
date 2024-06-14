@@ -97,7 +97,7 @@
             fetch('/connexion/connectUser', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })
@@ -113,7 +113,7 @@
                     }
                 })
                 .catch((error) => {
-                    console.error('Erreur lors de la connexion: ', error);
+                    console.log('Erreur lors de la connexion: ', error);
                     alert('Erreur de connexion');
                 });
             

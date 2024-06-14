@@ -5,7 +5,7 @@ let session = require ('../sessions');
 
 
 router.get('/', function(req, res, next) {
-    res.render('/connexion');
+    res.render('../views/connexion');
 });
 
 

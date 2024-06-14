@@ -176,7 +176,7 @@
                 fetch('/users/' + email, {
                     method: 'DELETE',
                     headers: {
-                        'Content-Type': 'application/json'
+                        "content-Type": "application/json"
                     },
                     body: JSON.stringify(formData)
                 })
@@ -200,7 +200,7 @@
             fetch('/users/' + email, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 }
             })
                 .then(response => response.json())
@@ -254,7 +254,7 @@
             fetch('/users', {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })
@@ -294,7 +294,7 @@
             fetch('/users', {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })

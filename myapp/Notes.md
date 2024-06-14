@@ -29,7 +29,7 @@ Then, on the client-side, you can use the URL parameters to set the values:
 fetch('/connexion', {
     method: 'POST',
     headers: {
-        'Content-Type': 'application/json',
+        "content-Type": "application/json",
     },
     body: JSON.stringify(formData)
 })

@@ -158,7 +158,7 @@
                 fetch('/users/' + email, {
                     method: 'DELETE',
                     headers: {
-                        'Content-Type': 'application/json'
+                        "content-Type": "application/json"
                     },
                     body: JSON.stringify(formData)
                 })
@@ -184,7 +184,7 @@
             fetch('/users/' + email, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 }
             })
             .then(response => response.json())
@@ -229,7 +229,7 @@
             fetch('/users/rendreAdmin/' + email, {
                 method: 'PUTT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })
@@ -257,7 +257,7 @@
             fetch('/users/enleverAdmin/' + email, {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })
@@ -283,7 +283,7 @@
             fetch('/users/rendreRecruteur/' + email, {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })
@@ -317,7 +317,7 @@
             fetch('/users', {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    "content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
             })
@@ -486,7 +486,7 @@
                 fetch('/users/addUser', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
+                        "content-Type": "application/json",
                     },
                     body: JSON.stringify(formData)
                 })
