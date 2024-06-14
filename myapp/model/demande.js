@@ -64,7 +64,7 @@ module.exports = {
 
     readallDemandesRejoindreOrg: function (callback) {
         // recuperer toutes les demandes d'attribution d'organisations depuis la BD
-        const TYPE_DEMANDE_ATTRIBUTION_ORGANISATION = "demande_rejoindre_organisation";
+        const TYPE_DEMANDE_ATTRIBUTION_ORGANISATION = "demande_joindre_organisation";
         let sql_query = "SELECT * FROM demande WHERE type_demande= ?";
 
         db.query(sql_query, [TYPE_DEMANDE_ATTRIBUTION_ORGANISATION], function(err, result) {
