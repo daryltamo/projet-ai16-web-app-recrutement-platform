@@ -4,12 +4,12 @@
 <head>
     <meta charset="utf-8">
      
-    <title>MT Rec - Détail de l'offre INDICATION_OFFREDEMPLOI</title>
+    <title>MT Rec - Détail de l'offre</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
     <!--
     <link rel="stylesheet" href="../stylesheets/connexion.css">
     <link rel="stylesheet" href="../stylesheets/formulaires.css">
-    <link rel="stylesheet" href="../stylesheetsetsetsetsetsetsetsets/general.css">
+    <link rel="stylesheet" href="../stylesheets/general.css">
     -->
 </head>
 
@@ -36,8 +36,44 @@
     <main class="content">
         <div>
 
-            <div>
+            <div class="disposition_verticale">
 
+                <h2>
+                    <%= offre.intitule %>
+                </h2>
+                <p><strong>Organisation:</strong>
+                    <%= offre.Nom_organisation %>
+                </p>
+                <p><strong>Statut du poste:</strong>
+                    <%= offre.statut_poste %>
+                </p>
+                <p><strong>Responsable hiérarchique:</strong>
+                    <%= offre.resp_hierarch %>
+                </p>
+                <p><strong>Type de métier:</strong>
+                    <%= offre.type_metier %>
+                </p>
+                <p><strong>Lieu de mission:</strong>
+                    <%= offre.lieu_mission %>
+                </p>
+                <p><strong>Rythme:</strong>
+                    <%= offre.rythme %>
+                </p>
+                <p><strong>Salaire:</strong>
+                    <%= offre.salaire %>
+                </p>
+                <p><strong>Description:</strong>
+                    <%= offre.description %>
+                </p>
+                <p><strong>Documents requis:</strong>
+                    <%= offre.num_docs_req %>
+                </p>
+                <p><strong>Indication:</strong>
+                    <%= offre.indication %>
+                </p>
+                <p><strong>Numéro de l'offre:</strong>
+                    <%= offre.num %>
+                </p>
 
             </div>
 

@@ -57,7 +57,7 @@
                         </thead>
 
                         <tbody>
-                            <% offresDemploi.forEach((offer)=> { %>
+                            <% offres.forEach((offer)=> { %>
                                 <tr>
                                     <td>
                                         <%= offer.num %>
@@ -77,6 +77,8 @@
                                     <td>
                                         <button class="btn btn-outline btn-warning" onclick="updateOffer('<%= offer.num %>')"> Modifier </button>
                                         <button class="btn btn-outline btn-success" onclick="deleteoffer('<%= offer.num %>')"> Supprimer </button>
+                                        <!-- <button class="btn btn outline" onclick="consultOffer('<%= offer.num %>')">Consulter</button> -->
+                                        <button class="btn btn outline" href="/recruteur/detailOffreRecruteur/<%= offer.num %>">Consulter</button>
                                         <button class="btn btn-outline" href="/recruteur/gestionCandAUneOffre/<%= offer.num %>" >Voir les candidatures</button>
                                     </td>
                                 </tr>

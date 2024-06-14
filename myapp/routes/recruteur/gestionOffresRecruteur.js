@@ -27,7 +27,7 @@ router.get('/', function(req, res) {
             console.log(req.session.id_utilisateur, " ", result)
             res.render('../views/recruteur/gestionOffresRecruteur', {
                 title: 'MT Rec - Gestion des offres',
-                offresDemploi: result,
+                offres: result,
             }
         );
         } else {

@@ -219,10 +219,11 @@
 
 			});
 		});
-		// Récupérer les valeurs du formulaire
-		async function postJSON() {
+		document.getElementById('inscriptionForm').addEventListener('submit', function(event) {
+			event.preventDefault();
+
 			console.log("DEBUG : postJSON");
-			var donnees = {
+			var formData = {
 				email: document.getElementById('email').value,
 				nom: document.getElementById('nom').value,
 				prenom: document.getElementById('prenom').value,
@@ -231,27 +232,70 @@
 				mdp_repete: document.getElementById('mdp_repete').value
 
 			};
-			try {
-				cfetch("/users/addUser", {
-					method: "POST", // ou 'PUT'
-					headers: {
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify(donnees),
-				});
-
-				const resultat = await reponse.json();
-				if(resultat.status === "success") {
+			
+			fetch("/users/addUser", {
+				method: "POST", // ou 'PUT'
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(formData),
+			})
+			.then(response => response.json())
+			.then(data => {
+				if(data.status === "success") {
 					window.location.href = "/connexion";
-				} else if(resultat.status === "email") {
-					alert("Erreur : email déjà utilisé");
-				}else{
-					alert("Erreur : mot de passe incorrect");
+				} else {
+					alert("Echec de l'inscription");
 				}
-			} catch (error) {
-				console.error("Erreur :", error);
-			}
-		}
+				
+				// } else if(resultat.status === "email") {
+				// 	alert("Erreur : email déjà utilisé");
+				// }else{
+				// 	alert("Erreur : mot de passe incorrect");
+				// }
+
+			})
+			.catch((error) => {
+				console.error("Erreur : " + error);
+			})
+		});
+
+
+
+
+		// Récupérer les valeurs du formulaire
+		// async function postJSON() {
+		// 	console.log("DEBUG : postJSON");
+		// 	var donnees = {
+		// 		email: document.getElementById('email').value,
+		// 		nom: document.getElementById('nom').value,
+		// 		prenom: document.getElementById('prenom').value,
+		// 		telephone: document.getElementById('telephone').value,
+		// 		mdp: document.getElementById('mdp').value,
+		// 		mdp_repete: document.getElementById('mdp_repete').value
+
+		// 	};
+		// 	try {
+		// 		fetch("/users/addUser", {
+		// 			method: "POST", // ou 'PUT'
+		// 			headers: {
+		// 				"Content-Type": "application/json",
+		// 			},
+		// 			body: JSON.stringify(donnees),
+		// 		});
+
+		// 		const resultat = await reponse.json();
+		// 		if(resultat.status === "success") {
+		// 			window.location.href = "/connexion";
+		// 		} else if(resultat.status === "email") {
+		// 			alert("Erreur : email déjà utilisé");
+		// 		}else{
+		// 			alert("Erreur : mot de passe incorrect");
+		// 		}
+		// 	} catch (error) {
+		// 		console.error("Erreur :", error);
+		// 	}
+		// }
 
 		</script>
 

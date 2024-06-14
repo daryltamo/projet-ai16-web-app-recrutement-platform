@@ -128,16 +128,16 @@ router.post('/:email', function(req, res, next) {
 
 router.post('/addUser', function(req, res, next) {
     const email = req.body.email; // body pour les posts et params pour le get
-    const mot_de_passe = req.body.mdp;
     const nom = req.body.nom;
     const prenom = req.body.prenom;
     const num_telephone = req.body.telephone;
+    const mot_de_passe = req.body.mdp;
     const statut = 1; // 1 renseigne sur le fait que l'utilisateur soit actif par defaut
-    const type_utilisateur = "Candidat";
+    const type_utilisateur = "Candidat"; // Candidat par défaut
     const id_organisation = 0; //par defaut
     const date_creation_compte = new Date();
 
-    console.log('*** Test d\'ajout utilisateur **********************');
+    console.log('*** Test d\'ajout utilisateur  (/users/adduser) **********************');
     try {
         userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
             if (success) {
@@ -146,14 +146,14 @@ router.post('/addUser', function(req, res, next) {
                     message: "Utilisateur ajoute correctement",
                     status: 'success',
                 });
-                console.log("Utilisateur ajoute correctement");
+                console.log("Utilisateur ajoute correctement. - (/users/adduser)");
             } else {
                 res.status(500).json({
                     error: "Echec d'ajout de l'utilisateur",
                     message: "Echec d'ajout de l'utilisateur",
                     status: 'error',
                 });
-                console.log("Utilisateur non ajoute");
+                console.log("Utilisateur non ajoute. - (/users/adduser)");
             }
         });
     } catch (error) {
@@ -162,41 +162,11 @@ router.post('/addUser', function(req, res, next) {
             message: "Echec d'ajout de l'utilisateur",
             status: 'error',
         });
-        console.log("Echec d'ajout de l'utilisateur: " + error);
+        console.log("Echec d'ajout de l'utilisateur: " + error +  ". - (/users/adduser)");
     }
 });
 
-router.delete('/:email', function(req, res, next) {
-    const email = req.params.email;
-    // const nom = ;
-    // const prenom = ;
 
-    console.log('Test de suppression d\'un utilisateur');
-
-    try {
-        userModel.deleteUser(email, function(success) {
-            if (success) {
-                res.status(200).json({
-                    message: "Utilisateur supprime avec succes",
-                    status: 'success',
-                });
-                console.log("Utilisateur supprime avec succes");
-            } else {
-                res.status(500).json({
-                    error: "Echec de suppression de l'utilisateur",
-                    status: 'error',
-                });
-                console.log("Utilisateur non supprime");
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            error: "Echec de suppression de l'utilisateur",
-            status: 'error',
-        });
-        console.log("Echec de suppression de l'utilisateur: " + error);
-    }
-});
 
 router.put('/', function(req, res, next) {
     const email = req.body.email;
@@ -232,46 +202,6 @@ router.put('/', function(req, res, next) {
         console.log("Echec de modification de l'utilisateur: " + error);
     }
 });
-
-router.delete('/', function(req, res, next) {
-    const email = req.body.email;
-
-    console.log('Test de suppression d\'un utilisateur');
-
-    try {
-        userModel.deleteUser(email, function(success) {
-            if (success) {
-                res.status(200).json({
-                    message: "Utilisateur supprime avec succes",
-                    status: 'success',
-                });
-                console.log("Utilisateur supprime avec succes");
-            } else {
-                res.status(500).json({
-                    message: "Echec de suppression de l'utilisateur",
-                    error: "Echec de suppression de l'utilisateur",
-                    status: 'error',
-                });
-                console.log("Utilisateur non supprime");
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
-            message: "Echec de suppression de l'utilisateur",
-            error: "Echec de suppression de l'utilisateur",
-            status: 'error',
-        });
-        console.log("Echec de suppression de l'utilisateur: " + error);
-    }
-
-});
-
-
-
-
-
-
-
 
 // Route to make a user an admin
 router.put('/rendreAdmin/:email', async (req, res) => {
@@ -354,7 +284,72 @@ router.put('/enleverAdmin/:email', async (req, res) => {
 
 
 
+router.delete('/', function(req, res, next) {
+    const email = req.body.email;
 
+    console.log('Test de suppression d\'un utilisateur');
+
+    try {
+        userModel.deleteUser(email, function(success) {
+            if (success) {
+                res.status(200).json({
+                    message: "Utilisateur supprime avec succes",
+                    status: 'success',
+                });
+                console.log("Utilisateur supprime avec succes");
+            } else {
+                res.status(500).json({
+                    message: "Echec de suppression de l'utilisateur",
+                    error: "Echec de suppression de l'utilisateur",
+                    status: 'error',
+                });
+                console.log("Utilisateur non supprime");
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Echec de suppression de l'utilisateur",
+            error: "Echec de suppression de l'utilisateur",
+            status: 'error',
+        });
+        console.log("Echec de suppression de l'utilisateur: " + error);
+    }
+
+});
+
+
+
+router.delete('/:email', function(req, res, next) {
+    const email = req.params.email;
+    // const nom = ;
+    // const prenom = ;
+
+    console.log('Test de suppression d\'un utilisateur');
+
+    try {
+        userModel.deleteUser(email, function(success) {
+            if (success) {
+                res.status(200).json({
+                    message: "Utilisateur supprime avec succes",
+                    status: 'success',
+                });
+                console.log("Utilisateur supprime avec succes");
+            } else {
+                res.status(500).json({
+                    error: "Echec de suppression de l'utilisateur",
+                    status: 'error',
+                });
+                console.log("Utilisateur non supprime");
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de suppression de l'utilisateur",
+            status: 'error',
+        });
+        console.log("Echec de suppression de l'utilisateur: " + error);
+    }
+});
 
 
 
