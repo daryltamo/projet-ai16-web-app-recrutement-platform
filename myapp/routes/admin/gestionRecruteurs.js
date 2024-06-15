@@ -22,7 +22,7 @@ demandeModel = require("../../model/demande");
 // });
 
 router.get('/', function(req, res) {
-    demandeModel.readalldDemandeDevenirReruteur(function(result) {
+    demandeModel.readalldDemandeDevenirRecruteur(function(result) {
         if (result) {
             res.render('../views/admin/gestionRecruteurs', {
                 title: 'MT Rec - Gestion des demandes de devenir recruteur',
@@ -40,7 +40,7 @@ router.get('/', function(req, res) {
 
 
 router.get('/demandeDevenirRecruteur', function(req, res) {
-    demandeModel.readalldDemandeDevenirReruteur(function(result) {
+    demandeModel.readalldDemandeDevenirRecruteur(function(result) {
         if (result) {
             res.render('../views/admin/gestionRecruteurs', {
                 title: 'MT Rec - Gestion des demandes de devenir recruteur',

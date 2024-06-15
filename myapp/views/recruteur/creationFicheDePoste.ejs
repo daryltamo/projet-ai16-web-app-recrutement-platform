@@ -5,12 +5,12 @@
     <meta charset="utf-8">
      
     <title>MT Rec - Creation d'une fiche de poste</title>
-    <link rel="stylesheet" href="../stylesheets/accueil.css">
-    <link rel="stylesheet" href="stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
     <!--
-    <link rel="stylesheet" href="../stylesheets/connexion.css">
-    <link rel="stylesheet" href="../stylesheets/formulaires.css">
-    <link rel="stylesheet" href="../stylesheets/general.css">
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
     -->
 </head>
 
@@ -21,7 +21,7 @@
     <header>
         <div class="container">
             <div class="logo">
-                <a href="/recruteur/accueilRecruteur"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
+                <a href="/recruteur/accueilRecruteur"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
             </div>
         
             <nav>
@@ -40,7 +40,7 @@
             <div class="formulaire">
 
                 <div class="titre-formulaire">
-                    <h3>UCréation d'une fiche de poste</h3>
+                    <h3>Création d'une fiche de poste</h3>
                 </div>
 
                 <form action="/recruteur/creationFicheDePoste" method="post" id="addFicheDePosteForm">
@@ -62,8 +62,8 @@
                     <label for="rythme">Rythme : </label>
                     <input type="text"  id="rythme" name="rythme" required>
     
-                    <label for="fourchette_salaire">Fourchette salaire : </label>
-                    <input type="text"  id="fourchette_salaire" name="fourchette_salaire" required>
+                    <label for="salaire">Salaire (brut) : </label>
+                    <input type="text"  id="salaire" name="salaire" required>
     
                     <label for="description">Description : </label>
                     <input type="text"  id="description" name="description" required>
@@ -78,7 +78,7 @@
     <footer>
         <div class="container">
             <div class="logo">
-                <img src="images/mt-logo.png" alt="Logo" class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
             </div>
 
             <div class="disposition_verticale">

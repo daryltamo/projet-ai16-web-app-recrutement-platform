@@ -4,16 +4,14 @@ var db = require("./db.js");
 module.exports = {
     create: function (id_candidat, id_offre_demploi, callback) {
         let sql_query = "INSERT INTO candidature (id_candidat, id_offre_demploi, date_candidature) VALUES (?,?,?)";
-        const date_candidature = new Date();
-        
-        db.query(sql_query, [id_candidat, id_offre_demploi, date_candidature], function(err, result) {
-            if (err) {
-                console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): " + err);
-                callback(false);
-            } else {
-                if (result.affectedRows === 1) {
-                    console.log("Candidature(id=" + result.insertId + ") creee avec succes. - (create)");
-                    callback(true); // create candidature succeeded
+            db.query(sql_query, [id_candidat, id_offre_demploi, Date.now()], function(err, result) {
+                if (err) {
+                    console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): " + err);
+                    callback(false);
+                } else {
+                    if (result.affectedRows === 1) {
+                        console.log("Candidature(id=" + result.insertId + ") creee avec succes. - (create)");
+                        callback(true); // create candidature succeeded
                 } else {
                     console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): Echec de la requete SQL - (create)");
                     callback(false);

@@ -4,12 +4,12 @@
 <head>
     <meta charset="utf-8">
      
-    <title>MT Rec - Gestion des offres du recruteur NOM_RECRUTEUR</title>
-    <link rel="stylesheet" href="../stylesheets/accueil.css">
+    <title>MT Rec - Gestion des offres recruteur</title>
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
     <!--
-    <link rel="stylesheet" href="../stylesheets/connexion.css">
-    <link rel="stylesheet" href="../stylesheets/formulaires.css">
-    <link rel="stylesheet" href="../stylesheets/general.css">
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
     -->
 </head>
 
@@ -18,7 +18,7 @@
     <header>
         <div class="container">
             <div class="logo">
-                <a href="/recruteur/accueilRecruteur"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
+                <a href="/recruteur/accueilRecruteur"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
             </div>
         
             <nav>
@@ -31,6 +31,13 @@
         </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
+
+    <div class="popup" id="popup">
+        <h2>Modification de l'offre</h2>
+        <p>Ce texte apparaitra dans une fenêtre de type pop-up.</p>
+        <p>Celle-ci ne sera activée que lorsque l'utilisateur cliquera sur le lien adéquat.</p>
+        <button onclick="closePopup()">Fermer</button>
+    </div>
 
     <main class="content">
         <div>
@@ -92,11 +99,10 @@
         </div>
     </main>
 
-
     <footer>
         <div class="container">
             <div class="logo">
-                <img src="images/mt-logo.png" alt="Logo" class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
             </div>
 
             <div class="disposition_verticale">
@@ -144,6 +150,20 @@
 
 </body>
 
+<script>
+    // Script pour gérer l'ouverture et la fermeture du popup
+    function ouvrirPopup() {
+        document.getElementById('popup').classList.add('active');
+        document.getElementById('overlay').classList.add('active');
+    }
+
+    function fermerPopup() {
+        document.getElementById('popup').classList.remove('active');
+        document.getElementById('overlay').classList.remove('active');
+    }
+
+    document.getElementById('overlay').addEventListener('click', fermerPopup);
+</script>
 
 
 </html>

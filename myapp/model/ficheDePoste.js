@@ -1,6 +1,6 @@
 var db = require("./db.js");
 module.exports = {
-    create: function (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description) {
+    create: function (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, callback) {
         console.log(intitule, " ",id_organisation, " ",statut_poste, " ",resp_hierarch, " ",type_metier, " ",lieu_mission, " ",rythme, " ",salaire, " ",description)
         let sql_query = "INSERT INTO ficheDePoste (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description) VALUES (?,?,?,?,?,?,?,?,?)";
         
@@ -20,7 +20,7 @@ module.exports = {
         });
     },
 
-    read: async function (intitule, id_organisation) {
+    read: async function (intitule, id_organisation, callback) {
         let sql_query = "SELECT * FROM ficheDePoste WHERE intitule = ? and organisation = ?";
         
         db.query(sql_query, [intitule, id_organisation], function(err, result) {

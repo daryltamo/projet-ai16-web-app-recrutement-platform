@@ -64,6 +64,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+// Gestion de la session
+const session_expiration_time = 1000 * 60 * 60 * 24; // 24 heures
+app.use(sessionFonctions.init());
+app.use(flash());
+
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -81,7 +87,7 @@ app.use(sessions({
 
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
-  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/addusers"];
+  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
   const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirRecruteur", "/candidat/listeOffres"]; //list des urls candidat
   const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste"]; //list des urls recruteur
   const administrateurPaths = ["/admin/accueilAdmin", "/admin/monCompteAdmin", "/admin/gestionOrganisations", "/admin/gestionRecruteurs", "/admin/gestionUtilisateurs", "/admin/listeDemandesAjoutOrg", "/admin/listeDemandesRejoindreOrg", "/admin/listeOrganisations"]; //list des urls recruteur

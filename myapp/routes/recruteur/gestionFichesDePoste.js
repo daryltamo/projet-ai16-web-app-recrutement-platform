@@ -48,10 +48,10 @@ router.put('/', function (req, res) {
     const type_metier = req.body.type_metier;
     const lieu_mission = req.body.lieu_mission;
     const rythme = req.body.rythme;
-    const fourchette_salaire = req.body.rythme;
+    const salaire = req.body.rythme;
     const description = req.body.description;
 
-    ficheDePosteModel.update(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description, function(success) {
+    ficheDePosteModel.update(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, function(success) {
         if (success) {
             res.json({
                 message: "ficheDePoste modifiee avec succes",

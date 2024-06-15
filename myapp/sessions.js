@@ -1,4 +1,5 @@
 var db = require('./model/db.js');
+var session = require("express-session");
 
 module.exports = {
     init: () => {

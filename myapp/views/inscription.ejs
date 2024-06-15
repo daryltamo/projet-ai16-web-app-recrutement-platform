@@ -31,11 +31,7 @@
 				<div class="disposition_horizontale">
 
 					<div class="formulaire">
-
-						<div class="titre-formulaire">
-							<h3>Inscription</h3>
-						</div>
-						
+						<h2>Inscription</h2>
 						<form id="inscriptionForm" onsubmit="return false">
 							<label for="email">E-mail</label>
 							<input type="email" id="email" name="email" required>
@@ -67,7 +63,7 @@
 								<br>
 							</center>
 
-							<input type="submit" id="submit" onclick="postJSON()" value="S'inscrire">
+							<input type="submit" onclick="postJSON()" value="S'inscrire">
 							<input type="reset" value="Effacer">
 						</form>
 
@@ -223,12 +219,10 @@
 
 			});
 		});
-
-
 		// Récupérer les valeurs du formulaire
 		async function postJSON() {
-			console.log("DEBUG : postJSON");
-			var formData = {
+
+			var donnees = {
 				email: document.getElementById('email').value,
 				nom: document.getElementById('nom').value,
 				prenom: document.getElementById('prenom').value,
@@ -238,13 +232,12 @@
 
 			};
 			try {
-				const reponse = await fetch("/users/addUser", {
+				const reponse = await fetch("/users/adduser", {
 					method: "POST", // ou 'PUT'
 					headers: {
 						"Content-Type": "application/json",
-						"Accept": "application/json",
 					},
-					body: JSON.stringify(formData),
+					body: JSON.stringify(donnees),
 				});
 
 				const resultat = await reponse.json();
@@ -255,8 +248,8 @@
 				}else{
 					alert("Erreur : mot de passe incorrect");
 				}
-			} catch (error) {
-				console.log("Erreur :", error);
+			} catch (erreur) {
+				console.error("Erreur :", erreur);
 			}
 		}
 

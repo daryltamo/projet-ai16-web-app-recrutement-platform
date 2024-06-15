@@ -38,7 +38,7 @@ module.exports = {
                     callback(result[0]);
                 } else {
                     console.log("Erreur lors de la lecture (read) de l'utilisateur (email= " + email + "): aucun utilisateur trouve / echec de la requete SQL. - (read)");
-                    callback(null);
+                    callback(-1);
                 }
             }
         });
@@ -229,22 +229,25 @@ module.exports = {
     areValid: function (email, password, callback) {
         // verifier les parametres (email, mdp) d'un utilisateur
         let sql_query = "SELECT mot_de_passe FROM utilisateur WHERE email = ?"; 
-        
-        db.query(sql_query, [email], function (err, result) { 
-            if (err) {
-                console.log("Erreur lors de la lecture de l'utilisateur (email= " + email + "): " + err);
-                callback(false);
-            } else {
-                if (result.length >= 1 && result[0].mot_de_passe === SHA2.SHA224(password).toString("hex")) { 
-                    console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont corrects. - (areValid)");
-                    callback(true); // utilisateur valide
-                } else { 
-                    console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont incorrects. - (areValid)");
-                    callback(false); // utilisateur invalide
+        try {
+            db.query(sql_query, [email], function (err, result) { 
+                if (err) {
+                    throw err;
+                } else {
+                    if (result.length >= 1 && result[0].mot_de_passe === SHA2.SHA224(password).toString("hex")) { 
+                        console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont corrects. - (areValid)");
+                        callback(true); // utilisateur valide
+                    } else { 
+                        console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont incorrects. - (areValid)");
+                        callback(false); // utilisateur invalide
+                    }
                 }
-            }
-        });
-    }, 
+            });
+        }
+        catch (err) {
+            console.log("Erreur lors de la lecture de l'utilisateur (email= " + email + "): " + err);
+        }
+    },
     
     deactivateUser: function(email, callback) {
         // desactiver un utilisateur

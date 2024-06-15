@@ -10,42 +10,6 @@ router.get('/', function(req, res, next) {
     });
 });
 
-router.get('/:email', function(req, res, next) {
-    try {
-
-        const email = req.params.email;
-
-        console.log('Test de lecture d\'un utilisateur');
-
-        userModel.read(email, function(result) {
-            if (result) {
-                console.log("Utilisateur trouve");
-
-                res.status(200).json({
-                    user: result,
-                    status: 'success',
-                    message: "Utilisateur trouve",
-                });
-            } else {
-                console.log("Utilisateur non trouve");
-
-                res.status(404).json({
-                    error: "Utilisateur non trouve",
-                    status: 'error',
-                });
-            }
-        });
-    } catch (error) {
-        console.log("Echec de lecture de l'utilisateur: " + error);
-
-        res.status(500).json({
-            error: "Echec de lecture de l'utilisateur",
-            status: 'error',
-        });
-    }
-
-});
-
 router.get('/users', function(req, res, next) {
     try {
         userModel.readall(function(result) {
@@ -102,44 +66,6 @@ router.get('/usersList', function(req, res, next) {
             status: 'error',
         });
     }
-});
-
-
-
-router.post('/:email', function(req, res, next) {
-    try {
-        const email = req.params.email;
-
-        console.log('Test de lecture d\'un utilisateur');
-    
-        userModel.read(email, function(result) {
-            if (result) {
-
-                console.log("Utilisateur trouve");
-
-                res.status(200).json({
-                    user: result,
-                    status: 'success',
-                    message: "Utilisateur trouve",
-                });
-            } else {
-                console.log("Utilisateur trouve");
-
-                res.status(404).json({
-                    error: "Utilisateur non trouve",
-                    status: 'error',
-                });
-            }
-        });
-    } catch (error) {
-        console.log("Echec de lecture de l'utilisateur: " + error);
-
-        res.status(500).json({
-            error: "Echec de lecture de l'utilisateur",
-            status: 'error',
-        });
-    }
-
 });
 
 router.post('/addUser', function(req, res, next) {
@@ -388,7 +314,77 @@ router.delete('/:email', function(req, res, next) {
     }
 });
 
+router.get('/:email', function(req, res, next) {
+    try {
 
+        const email = req.params.email;
+
+        console.log('Test de lecture d\'un utilisateur');
+
+        userModel.read(email, function(result) {
+            if (result) {
+                console.log("Utilisateur trouve");
+
+                res.status(200).json({
+                    user: result,
+                    status: 'success',
+                    message: "Utilisateur trouve",
+                });
+            } else {
+                console.log("Utilisateur non trouve");
+
+                res.status(404).json({
+                    error: "Utilisateur non trouve",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de lecture de l'utilisateur: " + error);
+
+        res.status(500).json({
+            error: "Echec de lecture de l'utilisateur",
+            status: 'error',
+        });
+    }
+
+});
+
+router.post('/:email', function(req, res, next) {
+    try {
+        const email = req.params.email;
+
+        console.log('Test de lecture d\'un utilisateur');
+    
+        userModel.read(email, function(result) {
+            if (result) {
+
+                console.log("Utilisateur trouve");
+
+                res.status(200).json({
+                    user: result,
+                    status: 'success',
+                    message: "Utilisateur trouve",
+                });
+            } else {
+                console.log("Utilisateur trouve");
+
+                res.status(404).json({
+                    error: "Utilisateur non trouve",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de lecture de l'utilisateur: " + error);
+
+        res.status(500).json({
+            error: "Echec de lecture de l'utilisateur",
+            status: 'error',
+        });
+    }
+
+});
 
 
 module.exports = router;
