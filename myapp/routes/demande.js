@@ -70,6 +70,40 @@ router.get('/demandesAjoutOrg/:id', function(req, res) {
     }
 });
 
+// GET route for /demande/demandesAjoutOrg/utilisateur/:id
+router.get('/demandesAjoutOrg/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeAjoutOrgForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes d'ajout d'organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandesAjoutOrg/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation pour un utilisateur. - (GET /demande/demandesAjoutOrg/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes d'ajout d'organisation pour un utilisateur: " + error + " - (GET /demande/demandesAjoutOrg/utilisateur/:id)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes d\'ajout d\'organisation pour un utilisateur.',
+            status: 'error',
+        });
+    }
+});
+
+
 // Accepter une demande d'ajout d'organisation
 router.get('/demandesAjoutOrg/accept/:id', function(req, res) {
     const id_demande = req.params.id;
@@ -254,7 +288,7 @@ router.get('/demandesRejoindreOrg', function(req, res) {
             if (result) {
                 console.log("Lecture des demandes de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandesRejoindreOrg)");
 
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result,
                     status: 'success'
@@ -287,7 +321,7 @@ router.get('/demandesRejoindreOrg/:id', function(req, res) {
             if (result) {
                 console.log("Lecture de la demande de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandesRejoindreOrg/:id)");
 
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result,
                     status: 'success'
@@ -306,6 +340,39 @@ router.get('/demandesRejoindreOrg/:id', function(req, res) {
 
         res.status(500).json({
             error: 'Echec de la lecture de la demande de rejoindre une organisation.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandesRejoindreOrg/utilisateur/:id
+router.get('/demandesRejoindreOrg/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeJoindreOrgForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes de rejoindre une organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandesRejoindreOrg/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation pour un utilisateur. - (GET /demande/demandesRejoindreOrg/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de rejoindre une organisation pour un utilisateur: " + error + " - (GET /demande/demandesRejoindreOrg/utilisateur/:id)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de rejoindre une organisation pour un utilisateur.',
             status: 'error',
         });
     }
@@ -480,7 +547,7 @@ router.get('/demandesDevenirRecruteur', function(req, res) {
             if (result) {
                 console.log("Lecture des demandes de devenir recruteur effectuee. " + result + " - (GET /demande/demandesDevenirRecruteur)");
 
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result,
                     status: 'success'
@@ -513,7 +580,7 @@ router.get('/demandesDevenirRecruteur/:id', function(req, res) {
             if (result) {
                 console.log("Lecture de la demande de devenir recruteur effectuee. " + result + " - (GET /demande/demandesDevenirRecruteur/:id)");
 
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result,
                     status: 'success'
@@ -535,6 +602,39 @@ router.get('/demandesDevenirRecruteur/:id', function(req, res) {
             status: 'error',
         });
 
+    }
+});
+
+// GET route for /demande/demandesDevenirRecruteur/utilisateur/:id
+router.get('/demandesDevenirRecruteur/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeDevenirRecruteurForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes de devenir recruteur pour un utilisateur effectuee. " + result + " - (GET /demande/demandesDevenirRecruteur/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de devenir recruteur pour un utilisateur. - (GET /demande/demandesDevenirRecruteur/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de devenir recruteur pour un utilisateur: " + error + " - (GET /demande/demandesDevenirRecruteur/utilisateur/:id)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de devenir recruteur pour un utilisateur.',
+            status: 'error',
+        });
     }
 });
 
@@ -719,7 +819,7 @@ router.get('/demandesDevenirAdmin', function(req, res) {
             if (result) {
                 console.log("Lecture des demandes de devenir admin effectuee. " + result + " - (GET /demande/demandesDevenirAdmin)");
 
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result,
                     status: 'success'
@@ -752,7 +852,7 @@ router.get('/demandesDevenirAdmin/:id', function(req, res) {
             if (result) {
                 console.log("Lecture de la demande de devenir admin effectuee. " + result + " - (GET /demande/demandesDevenirAdmin/:id)");
 
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result,
                     status: 'success'
@@ -771,6 +871,39 @@ router.get('/demandesDevenirAdmin/:id', function(req, res) {
         
         res.status(500).json({
             error: 'Echec de la lecture de la demande de devenir admin.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandesDevenirAdmin/utilisateur/:id
+router.get('/demandesDevenirAdmin/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeDevenirAdminForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes de devenir admin pour un utilisateur effectuee. " + result + " - (GET /demande/demandesDevenirAdmin/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de devenir admin pour un utilisateur. - (GET /demande/demandesDevenirAdmin/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de devenir admin pour un utilisateur: " + error + " - (GET /demande/demandesDevenirAdmin/utilisateur/:id)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de devenir admin pour un utilisateur.',
             status: 'error',
         });
     }
@@ -951,7 +1084,7 @@ router.get('/', function(req, res) {
     try {
         demandeModel.readall(function(result) {
             if (result) {
-                res.render('demande', {
+                res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result
                 });
