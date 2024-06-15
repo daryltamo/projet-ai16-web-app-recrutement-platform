@@ -12,7 +12,7 @@ router.get('/', function(req, res) {
 // POST route for /recruteur/demandeRejoindreorg/ inspired from /demande/demandeRejoindreOrg
 router.post('/', function(req, res) {
     try {
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.siren_org;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
@@ -47,10 +47,11 @@ router.post('/', function(req, res) {
 // POST route for /recruteur/demandeRejoindreorg/addDemande inspired from /demande/demandeRejoindreOrg
 router.post('/addDemande', function(req, res) {
     try {
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.siren_org;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
+        
         demandeModel.createDemandeJoindreOrg(id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
                 console.log("Demande de rejoindre une organisation ajoutee avec succes. - (POST /recruteur/demandeRejoindreorg/)");
@@ -84,7 +85,7 @@ router.post('/addDemande', function(req, res) {
 router.put('/demandeRejoindreOrg/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const siren_organ_cible = req.body.siren_org;
         const nom_organ_cible = req.body.nom_org;
         const raison = req.body.raison;

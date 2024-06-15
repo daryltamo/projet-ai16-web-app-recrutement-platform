@@ -39,18 +39,22 @@
 
             <div class="formulaire">
 
-                <div class="titre-formulaire">
-                    <h3>Candidature à une offre d'emploi</h3>
+                <div id="candidatureFormDiv" class="titre-formulaire" >
+                    <h3>Candidature à une offre d'emploi <%=num_offre%> </h3>
                 </div>
 
-                <form action="/piecesJointes/addPieceJointe" method="POST" enctype="multipart/form-data">
-                    <label for="resume">CV:</label>
-                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                <form id="candidatureForm" action="/candidat/candidatureAUneOffre/upload?num_offre=<%=num_offre%>" method="POST" enctype="multipart/form-data">
+                    <label for="cv">CV:</label>
+                    <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx">
                     
-                    <label for="coverLetter">LM:</label>
-                    <input type="file" id="coverLetter" name="coverLetter" accept=".pdf,.doc,.docx">
-                    
-                    <button type="submit" id="submit" name="submit">Submit</button>
+                    <label for="lettre_motivation">LM:</label>
+                    <input type="file" id="lettre_motivation" name="lettre_motivation" accept=".pdf,.doc,.docx">
+
+                    <label for="autre_document">Autre document supplémentaire : (Facultatif)</label>
+                    <input type="file" id="autre_document" name="autre_document" accept=".pdf,.doc,.docx"><br><br>
+
+                    <input id="submit" type="submit"  name="submit" value="Soumettre">
+                    <input id="reset" type="reset" name="reset" value="Annuler">
                 </form>
 
             </div>
@@ -85,6 +89,37 @@
 
 
     <script>
+        // TODO: make a hidden form that appears when the update button is clicked
+        function hideUpdateForm() {
+            document.getElementById('candidatureFormDiv').style.display = 'none';
+        }
+
+        document.getElementById('candidatureForm').addEventListener('submit', function (event) {
+            event.preventDefault();  // Empêcher la soumission normale du formulaire
+
+            // Récupérer les valeurs du formulaire
+            var formData = new FormData(this);
+
+            // Envoi des données du formulaire en utilisant fetch API
+            fetch("/candidat/candidatureAUneOffre/upload?num_offre=<%=num_offre%>", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.status === 'success') {
+                    alert(data.message);
+                    window.location.href = '/candidat/gestionDesCandidaturesCandidat';
+                }else {
+                    alert(data.error);
+                }
+            })
+            .catch(error => {
+                console.log(error);
+                alert('Une erreur est survenue lors de la soumission du formulaire');
+            });
+        });
 
         
 

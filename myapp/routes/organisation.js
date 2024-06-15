@@ -7,7 +7,8 @@ router.get('/', function(req, res, next) {
     try {
         organisationModel.readall(function(result) {
             if (result) {
-                console.log(result);
+                console.log("organisation.js - GET route for /organisation:\n" + result);
+                
                 res.render('organisation', {
                     title: 'Liste des organisations',
                     organisations: result,
@@ -15,20 +16,21 @@ router.get('/', function(req, res, next) {
                     message: 'Liste des organisations',
                 });
             } else {
+                console.log('Aucune organisation trouvee. - organisation.js - GET route for /organisation');
+
                 res.status(404).json({
-                    message: 'Aucune organisation trouvee.',
                     error: 'Aucune organisation trouvee.',
                     status: 'error',
                 });
             }
         });
     } catch (error) {
+        console.log('Echec de la lecture des organisations: ' + error + ' - organisation.js - GET route for /organisation');
+
         res.status(500).json({
-            message: 'Echec de la lecture des organisations.',
             error: 'Echec de la lecture des organisations.',
             status: 'error',
         });
-        console.log('Echec de la lecture des organisations: ' + error);
     }
 });
 
@@ -39,7 +41,8 @@ router.get('/:siren_org', function(req, res, next) {
 
         organisationModel.read(siren_org, function(result) {
             if (result) {
-                console.log(result);
+                console.log("organisation.js - GET route for /organisation/:siren_org  :\n" + result);
+                
                 res.status(200).json({
                     title: 'Details de l\'organisation',
                     organisation: result,
@@ -47,20 +50,21 @@ router.get('/:siren_org', function(req, res, next) {
                     message: 'Details de l\'organisation',
                 });
             } else {
+                console.log('Organisation non trouvee. - organisation.js - GET route for /organisation/:siren_org');
+
                 res.status(404).json({
-                    message: "Organisation non trouvee.",
                     error: "Organisation non trouvee.",
                     status: 'error',
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la lecture (read) de l'organisation (id_organisation= " + id + "): " + error + " - organisation.js - GET route for /organisation/:siren_org");
+
         res.status(500).json({
-            message: "Echec de la lecture de l'organisation.",
             error: "Echec de la lecture de l'organisation.",
             status: 'error',
         });
-        console.log("Echec de la lecture (read) de l'organisation (id_organisation= " + id + "): " + error);
     }
 });
 
@@ -78,7 +82,6 @@ router.post('/addOrganisation', function (req, res, next){
                 console.log("Organisation ajoutee avec succes.");
             } else {
                 res.status(500).json({
-                    message: "Echec d'ajout de l'organisation.",
                     error: "Echec d'ajout de l'organisation.",
                     status: 'error'
                 });
@@ -87,7 +90,6 @@ router.post('/addOrganisation', function (req, res, next){
         });
     } catch (error) {
         res.status(500).json({
-            message: "Echec d'ajout de l'organisation.",
             error: "Echec d'ajout de l'organisation.",
             status: 'error'
         });
@@ -111,25 +113,28 @@ router.put('/:siren_org', function(req, res, next) {
 
         organisationModel.update(siren_org, nom_org, siege_social, type_assos, function(success) {
             if (success) {
+                console.log("Organisation mise a jour avec succes. - organisation.js - PUT route for /organisation/:siren_org");
+
                 res.json({
                     message: "Organisation mise a jour avec succes.",
                     status: 'success'
                 });
             } else {
+                console.log("Echec de la mise a jour de l'organisation. - organisation.js - PUT route for /organisation/:siren_org");
+
                 res.status(500).json({
-                    message: "Echec de la mise a jour de l'organisation.",
                     error: "Echec de la mise a jour de l'organisation.",
                     status: 'error'
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la mise a jour de l'organisation (id_organisation= " + id + "): " + error + " - organisation.js - PUT route for /organisation/:siren_org");
+
         res.status(500).json({
-            message: "Echec de la mise a jour de l'organisation.",
             error: "Echec de la mise a jour de l'organisation.",
             status: 'error'
         });
-        console.log("Echec de la mise a jour de l'organisation (id_organisation= " + id + "): " + error);
     }
 });
 
@@ -140,25 +145,29 @@ router.delete('/:siren_org', function(req, res, next) {
         
         organisationModel.delete(siren_org, function(success) {
             if (success) {
+                console.log("Organisation supprimee avec succes. - organisation.js - DELETE route for /organisation/:siren_org");
+
                 res.json({
                     message: "Organisation supprimee avec succes.",
                     status: 'success',
                 });
             } else {
+                console.log("Echec de la suppression de l'organisation. - organisation.js - DELETE route for /organisation/:siren_org");
+
                 res.status(500).json({
-                    message: "Echec de la suppression de l'organisation.",
                     error: "Echec de la suppression de l'organisation.",
                     status: 'error',
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la suppression de l'organisation (id_organisation= " + id + "): " + error + " - organisation.js - DELETE route for /organisation/:siren_org");
+
         res.status(500).json({
-            message: "Echec de la suppression de l'organisation.",
             error: "Echec de la suppression de l'organisation.",
             status: 'error',
         });
-        console.log("Echec de la suppression de l'organisation (id_organisation= " + id + "): " + error);
+        
     }  
 });
 

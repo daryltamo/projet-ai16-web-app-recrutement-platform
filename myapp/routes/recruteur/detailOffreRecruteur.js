@@ -6,7 +6,7 @@ router.get('/', function(req, res) {
     // rediriger vers la des offres  (coté recruteur : /recruteur/gestionOffresRecruteur) parce qu'il faut utiliser la routes /recruteur/detailOffreRecruteur/:num_offre qui précise sur quelle offre on veut candidater
     // on pourrait faire mieux: si le numéro de l'offre est dans la session, on le récupère et on affiche la vue ../views/recruteur/detailOffreRecruteur
     res.redirect("/recruteur/gestionOffresRecruteur");
-    const id_candidat = req.session.user.id;
+    const id_candidat = req.session.id_utilisateur;
     const id_offre_demploi = req.params.num_offre;
 
     if (id_offre_demploi === null) {
@@ -35,7 +35,7 @@ router.get('/', function(req, res) {
 });
 
 router.get('/:num_offre', function(req, res) {
-    const id_candidat = req.session.user.id;
+    const id_candidat = req.session.id_utilisateur;
     const id_offre_demploi = req.params.num_offre;
 
     offreDemploiModel.read(id_offre_demploi, function(result) {

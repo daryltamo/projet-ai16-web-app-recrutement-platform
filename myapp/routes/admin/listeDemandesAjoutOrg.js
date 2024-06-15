@@ -12,6 +12,7 @@ router.get('/', function(req, res) {
         } else {
             res.status(404).json({
                 error: 'Aucune demande trouvee.',
+                status: 'error',
             });
         }
     });

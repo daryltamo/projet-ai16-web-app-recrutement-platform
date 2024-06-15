@@ -237,7 +237,7 @@ router.get('/demandeAjoutOrg/refuse/:id', function(req, res) {
 // POST route for /demande/demandeAjoutOrg
 router.post('/demandeOrg', function(req, res) {
     try {
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.id_organisation;
         const nom_org = req.body.nom_org;
         const siege_social = req.body.siege_social;
@@ -274,7 +274,7 @@ router.post('/demandeOrg', function(req, res) {
 router.put('/demandeAjoutOrg/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.id_organisation;
         const nom_org = req.body.nom_org;
         const siege_social = req.body.siege_social;
@@ -573,7 +573,7 @@ router.get('/demandeRejoindreOrg/refuse/:id', function(req, res) {
 // POST route for /demande/demandeRejoindreOrg
 router.post('/demandeRejoindreOrg', function(req, res) {
     try {
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.siren_org;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
@@ -611,7 +611,7 @@ router.post('/demandeRejoindreOrg', function(req, res) {
 router.put('/demandeRejoindreOrg/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const siren_organ_cible = req.body.siren_org;
         const nom_organ_cible = req.body.nom_org;
         const raison = req.body.raison;
@@ -909,7 +909,7 @@ router.get('/demandeDevenirRecruteur/refuse/:id', function(req, res) {
 // POST route for /demande/demandeDevenirRecruteur
 router.post('/demandeDevenirRecruteur', function(req, res) {
     try {
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.id_organisation;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
@@ -945,7 +945,7 @@ router.post('/demandeDevenirRecruteur', function(req, res) {
 router.put('/demandeDevenirRecruteur/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const id_organisation = req.body.id_organisation;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
@@ -1241,7 +1241,7 @@ router.get('/demandeDevenirAdmin/refuse/:id', function(req, res) {
 // POST route for /demande/demandeDevenirAdmin
 router.post('/demandeDevenirAdmin', function(req, res) {
     try {
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const raison = req.body.raison;
     
         demandeModel.createDemandeDevenirAdmin(id_utilisateur, raison, function(success) {
@@ -1275,7 +1275,7 @@ router.post('/demandeDevenirAdmin', function(req, res) {
 router.put('/demandeDevenirAdmin/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
-        const id_utilisateur = req.session.user.id;
+        const id_utilisateur = req.session.id_utilisateur;
         const raison = req.body.raison;
     
         demandeModel.updateDemandeDevenirAdmin(id_demande, id_utilisateur, raison, function(success) {
@@ -1348,21 +1348,28 @@ router.get('/', function(req, res) {
     try {
         demandeModel.readall(function(result) {
             if (result) {
+                console.log("Lecture des demandes effectuee. - (GET /demande)");
+
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
                     demandes: result
                 });
             } else {
+                console.log("Erreur lors de la lecture des demandes. - (GET /demande)");
+
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
+                    status
                 });
             }
         });
     } catch (error) {
+        console.log('Echec de la lecture des demandes: ' + error);
+
         res.status(500).json({
             error: 'Echec de la lecture des demandes.',
+            status: 'error',
         });
-        console.log('Echec de la lecture des demandes: ' + error);
     }
 });
 
@@ -1374,21 +1381,28 @@ router.get('/:id', function(req, res, next) {
 
         demandeModel.read(id_demande, function(result) {
             if (result) {
+                console.log("Lecture de la demande effectuee. - (GET /demande/:id)");
+
                 res.render('demande-detail', { // TODO: create demande-detail.ejs
                     title: 'Détails de la demande',
                     demande: result 
                 });
             } else {
+                console.log("Erreur lors de la lecture de la demande. - (GET /demande/:id)");
+
                 res.status(404).json({
                     error: "Demande non trouvee.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la lecture (read) de la demande (id= " + id + "): " + error);
+
         res.status(500).json({
             error: "Echec de la lecture de la demande.",
+            status: 'error',
         });
-        console.log("Echec de la lecture (read) de la demande (id= " + id + "): " + error);
     }
 });
 
@@ -1408,6 +1422,8 @@ router.post('/addDemande',  function (req, res) {
                     status: 'success',
                 });
             } else {
+                console.log("Echec de l'ajout de la demande. - (POST /demande/addDemande)");
+
                 res.status(500).json({
                     error: "Echec de l'ajout de la demande.- (/demande/addDemande)",
                     status: 'error',
@@ -1432,20 +1448,28 @@ router.put('/:id', function(req, res) {
 
         demandeModel.update(id_demande, id_applicant, id_jobOffer, date_application, function(success) {
             if (success) {
+                console.log("Modification de la demande effectuee. - (PUT /demande/:id)");
+
                 res.status(200).json({
                     message: "Demande modifiee avec succes.",
+                    status: 'success',
                 });
             } else {
+                console.log("Echec de la modification de la demande. - (PUT /demande/:id)");
+
                 res.status(500).json({
                     error: "Echec de la modification de la demande.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la modification de la demande: " + error);
+
         res.status(500).json({
             error: "Echec de la modification de la demande.",
+            status: 'error',
         });
-        console.log("Echec de la modification de la demande: " + error);
     }
 });
 
@@ -1456,11 +1480,15 @@ router.delete('/:id', function(req, res) {
         
         demandeModel.delete(id_demande, function(success) {
             if (success) {
+                console.log("Suppression de la demande effectuee. - (DELETE /demande/:id)");
+
                 res.status(200).json({
                     message: "Demande supprimee avec succes.",
                     status: 'success',
                 });
             } else {
+                console.log("Echec de la suppression de la demande. - (DELETE /demande/:id)");
+
                 res.status(500).json({
                     error: "Echec de la suppression de la demande.",
                     status: 'error',
@@ -1468,11 +1496,12 @@ router.delete('/:id', function(req, res) {
             }
         });
     } catch (error) {
+        console.log("Echec de la suppression de la demande: " + error);
+        
         res.status(500).json({
             error: "Echec de la suppression de la demande.",
             status: 'error',
         });
-        console.log("Echec de la suppression de la demande: " + error);
     }
 });
 

@@ -59,7 +59,7 @@ router.post('/connectUser', async function(req, res) {
                                             } else {
                                                 res.status(401).json({
                                                     error: "Role inconnu",
-                                                    message: 'Role inconnu',
+                                                    // message: 'Role inconnu',
                                                     status: 'error',
                                                 });
                                                 console.log("Role inconnu");
@@ -73,7 +73,7 @@ router.post('/connectUser', async function(req, res) {
                     } else {
                         res.status(401).json({
                             error: "Compte inactif",
-                            message: 'Compte inactif',
+                            // message: 'Compte inactif',
                             status: 'error',
                         });
                         console.log("Compte inactif");
@@ -93,7 +93,7 @@ router.post('/connectUser', async function(req, res) {
     } catch (error) {
         res.status(500).json({
             error: "Echec de la verification de l'utilisateur",
-            message: "Echec de la verification de l'utilisateur",
+            // message: "Echec de la verification de l'utilisateur",
             status: 'error',
         });
         console.log("Echec de la verification de l'utilisateur: " + error);
@@ -101,7 +101,12 @@ router.post('/connectUser', async function(req, res) {
 });
 
 router.post('/disconnectUser', function(req, res) {
-    req.session.role = 'Guest';
+    try {
+        session.deleteSession(req.session);
+        res.redirect("/connexion");
+    } catch (error) {
+        console.log("Erreur lors de la deconnexion de l'utilisateur" + error + ". - (POST /connexion/disconnectUser)");
+    }
 });
 
 module.exports = router;

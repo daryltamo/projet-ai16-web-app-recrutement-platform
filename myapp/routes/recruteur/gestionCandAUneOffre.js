@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 var candidatureModel = require("../../model/candidature");
+const { stat } = require('fs');
 
 router.get ('/', function(req, res) {
     // rediriger vers la des offres  (coté recruteur : /recruteur/gestionOffresRecruteur) parce qu'il faut utiliser la routes /recruteur/gestionCandAUneOffre/:id_offre_demploi qui précise sur quelle offre on veut candidater
@@ -27,6 +28,7 @@ router.get ('/', function(req, res) {
                 
                 res.status(404).json({
                     error: 'Echec de la suppression de la candidature',
+                    status: 'error',
                 });
             }
         });
@@ -50,6 +52,7 @@ router.get('/:num_offre', function(req, res) {
             
             res.status(404).json({
                 error: 'Echec de la suppression de la candidature',
+                status: 'error',
             });
         }
     });
@@ -58,7 +61,7 @@ router.get('/:num_offre', function(req, res) {
 
 router.delete('/:num_offre', function(req, res) {
 
-    const id_candidat = req.session.user.id;
+    const id_candidat = req.session.id_utilisateur;
     const num_offre = req.params.num_offre;
 
     candidatureModel.delete(id_candidat, num_offre, function(result) {

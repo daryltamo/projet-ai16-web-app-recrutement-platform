@@ -32,7 +32,6 @@ router.get('/:email', function(req, res, next) {
                 res.status(404).json({
                     error: "Utilisateur non trouve",
                     status: 'error',
-                    message: "Utilisateur non trouve",
                 });
             }
         });
@@ -42,7 +41,6 @@ router.get('/:email', function(req, res, next) {
         res.status(500).json({
             error: "Echec de lecture de l'utilisateur",
             status: 'error',
-            message: "Echec de lecture de l'utilisateur",
         });
     }
 
@@ -55,12 +53,14 @@ router.get('/users', function(req, res, next) {
                 res.render('usersList', {
                     title: 'Liste des utilisateurs (userList)',
                     users: result,
+                    message: "Utilisateurs lus avec succes",
                 });
             } else {
                 console.log('Echec de la lecture des utilisateurs.');
 
                 res.status(404).json({
                     error: 'Echec de la lecture des utilisateurs.',
+                    status: 'error',
                 });
             }
         });
@@ -69,6 +69,7 @@ router.get('/users', function(req, res, next) {
 
         res.status(500).json({
             error: 'Echec de la lecture des utilisateurs.',
+            status: 'error',
         });
     }
 });
@@ -82,12 +83,14 @@ router.get('/usersList', function(req, res, next) {
                 res.render('utilisateur', {
                     title: 'Liste des utilisateurs',
                     users: result,
+                    message: "Utilisateurs lus avec succes",
                 });
             } else {
                 console.log('Echec de la lecture des utilisateurs.');
 
                 res.status(404).json({
                     error: 'Echec de la lecture des utilisateurs.',
+                    status: 'error',
                 });
             }
         });
@@ -96,6 +99,7 @@ router.get('/usersList', function(req, res, next) {
 
         res.status(500).json({
             error: 'Echec de la lecture des utilisateurs.',
+            status: 'error',
         });
     }
 });
@@ -124,7 +128,6 @@ router.post('/:email', function(req, res, next) {
                 res.status(404).json({
                     error: "Utilisateur non trouve",
                     status: 'error',
-                    message: "Utilisateur non trouve",
                 });
             }
         });
@@ -134,7 +137,6 @@ router.post('/:email', function(req, res, next) {
         res.status(500).json({
             error: "Echec de lecture de l'utilisateur",
             status: 'error',
-            message: "Echec de lecture de l'utilisateur",
         });
     }
 
@@ -159,6 +161,7 @@ router.post('/addUser', function(req, res, next) {
             console.log("Echec d'ajout de l'utilisateur");
     
             res.status(401).json({
+                error: "Les mots de passe ne correspondent pas",
                 status: 'mdp',
             });
         }
@@ -168,12 +171,14 @@ router.post('/addUser', function(req, res, next) {
                 console.log("Utilisateur ajoute correctement. - (/users/addUser)");
 
                 res.status(200).json({
+                    message: "Utilisateur ajoute correctement",
                     status: 'success',
                 });
             } else {
                 console.log("Echec d'ajout de l'utilisateur");
 
                 res.status(401).json({
+                    error: "Echec d'ajout de l'utilisateur",
                     status: 'email',
                 });
             }
@@ -182,6 +187,7 @@ router.post('/addUser', function(req, res, next) {
 		console.log("Echec d'ajout de l'utilisateur: " + error+  ". - (/users/addUser)");
 
         res.status(500).json({
+            error: "Echec d'ajout de l'utilisateur",
 			status: 'error',
 		});
 	}
@@ -241,14 +247,14 @@ router.put('/rendreRecruteur/:email', async (req, res) => {
                 });
             } else {
                 res.status(500).send({
-                    message: "Echec de la promotion de l'utilisateur.",
+                    error: "Echec de la promotion de l'utilisateur.",
                     status: 'error'
                 });
             }
         });
     } catch (error) {
         res.status(500).send({
-            message: "Echec de la promotion de l'utilisateur: " + error,
+            error: "Echec de la promotion de l'utilisateur: " + error,
             status: 'error', 
          });
     }
@@ -268,14 +274,16 @@ router.put('/rendreAdmin/:email', async (req, res) => {
                 });
             } else {
                 res.status(500).send({
-                    message: "Echec de la promotion de l'utilisateur.",
+                    error: "Echec de la promotion de l'utilisateur.",
                     status: 'error'
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la promotion de l'utilisateur: " + error);
+
         res.status(500).send({
-            message: "Echec de la promotion de l'utilisateur: " + error,
+            error: "Echec de la promotion de l'utilisateur: " + error,
             status: 'error', 
          });
     }
@@ -295,14 +303,16 @@ router.put('/enleverAdmin/:email', async (req, res) => {
                 });
             } else {
                 res.status(500).send({
-                    message: "Echec de la promotion de l'utilisateur.",
+                    error: "Echec de la promotion de l'utilisateur.",
                     status: 'error'
                 });
             }
         });
     } catch (error) {
+        console.log("Echec de la promotion de l'utilisateur: " + error);
+
         res.status(500).send({
-            message: "Echec de la promotion de l'utilisateur: " + error,
+            error: "Echec de la promotion de l'utilisateur",
             status: 'error', 
          });
     }

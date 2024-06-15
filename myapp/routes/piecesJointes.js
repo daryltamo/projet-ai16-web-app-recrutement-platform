@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var multer = require('multer');
 const piecesJointes = require('../model/piecesJointes');
+const { stat } = require('fs');
 
 
 // Set up multer
@@ -31,12 +32,14 @@ router.get('/', function(req, res, next) {
             } else {
                 res.status(404).json({
                     error: 'Aucune piece jointe trouvee.',
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: 'Echec de la lecture des pieces jointes.',
+            status: 'error',
         });
         console.log('Echec de la lecture des pieces jointes: ' + error);
     }
@@ -56,12 +59,14 @@ router.get('/:id', function(req, res, next) {
             } else {
                 res.status(404).json({
                     error: "Piece jointe non trouvee.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec de la lecture de la piece jointe.",
+            status: 'error',
         });
         console.log("Echec de la lecture (read) de la piece jointe (id= " + id + "): " + error);
     }
@@ -136,12 +141,14 @@ router.put('/:id', function (req, res, next) {
             } else {
                 res.status(404).json({
                     error: "Piece jointe non trouvee.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec de la mise a jour de la piece jointe.",
+            status: 'error',
         });
         console.log("Echec de la mise a jour de la piece jointe (id= " + id + "): " + error);
     }
@@ -160,12 +167,14 @@ router.delete('/:id', function (req, res, next) {
             } else {
                 res.status(404).json({
                     error: "Piece jointe non trouvee.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec de la suppression de la piece jointe.",
+            status: 'error',
         });
         console.log("Echec de la suppression de la piece jointe (id= " + id + "): " + error);
     }
@@ -182,12 +191,14 @@ router.get('/:id/download', function(req, res, next) {
             } else {
                 res.status(404).json({
                     error: "Piece jointe non trouvee.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec du telechargement de la piece jointe.",
+            status: 'error',
         });
         console.log("Echec du telechargement de la piece jointe (id= " + id + "): " + error);
     }
@@ -207,12 +218,14 @@ router.get('/:id/preview', function(req, res, next) {
             } else {
                 res.status(404).json({
                     error: "Piece jointe non trouvee.",
+                    status: 'error',
                 });
             }
         });
     } catch (error) {
         res.status(500).json({
             error: "Echec de la lecture de la piece jointe.",
+            status: 'error',
         });
         console.log("Echec de la lecture (read) de la piece jointe (id= " + id + "): " + error);
     }

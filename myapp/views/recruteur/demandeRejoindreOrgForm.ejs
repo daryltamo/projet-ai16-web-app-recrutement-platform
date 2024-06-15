@@ -112,12 +112,12 @@
                 if (data.status ===  'success') {
                     alert(data.message);
                 } else {
-                    alert("Erreur lors de l'envoi de la demande");
+                    alert(data.error);
                 }
             })
             .catch((error) => {
                 console.log('Error:' + error);
-                alert(error);
+                alert("Erreur lors de l'envoi de la demande");
             });
         });
     </script>
