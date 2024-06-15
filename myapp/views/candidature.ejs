@@ -34,14 +34,12 @@
 
     <main class="content">
         <div>
-            <div class="formulaire" id="candidatureForm">
-                <div  class = "titre-formulaire">
-                    <h1>
-                        Candidature pour : <%= titre_offre %>
-                    </h1>
+            <div class="formulaire">
+                <div  class="titre-formulaire">
+                    <h3>Candidature pour : <%= titre_offre %></h3>
                 </div>
                 
-                <form action = "/candidature" method="post">
+                <form action = "/candidature" method="post" id="candidatureForm">
                     <label for="cv">Curriculum Vitae : </label>
                 
                     <label for="lm">Lettre de motivation : </label>

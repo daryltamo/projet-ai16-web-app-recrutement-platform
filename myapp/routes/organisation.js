@@ -34,8 +34,9 @@ router.get('/', function(req, res, next) {
 
 // GET route for /organisation/:id
 router.get('/:siren_org', function(req, res, next) {
-    const siren_org = req.params.siren_org;
     try {
+        const siren_org = req.params.siren_org;
+
         organisationModel.read(siren_org, function(result) {
             if (result) {
                 console.log(result);
@@ -65,8 +66,9 @@ router.get('/:siren_org', function(req, res, next) {
 
 // POST route for /organisation
 router.post('/addOrganisation', function (req, res, next){
-    const {siren_org, nom_org, siege_social, type_assos} = req.body;
     try {
+        const {siren_org, nom_org, siege_social, type_assos} = req.body;
+
         organisationModel.create(siren_org, nom_org, siege_social, type_assos, function (success) {
             if (success) {
                 res.json({
@@ -96,16 +98,17 @@ router.post('/addOrganisation', function (req, res, next){
 
 // PUT route for /organisation/:id
 router.put('/:siren_org', function(req, res, next) {
-    // const siren_org = req.params.siren_org;
-    // const {siren_org, nom_org, siege_social, type_assos} = req.body;
-
-    const siren_org  = req.params.siren_org;
-
-    //const siren_org = req.body.siren_org;
-    const nom_org = req.body.nom;
-    const siege_social = req.body.siege_social;
-    const type_assos = req.body.type_assos;
     try {
+        // const siren_org = req.params.siren_org;
+        // const {siren_org, nom_org, siege_social, type_assos} = req.body;
+    
+        const siren_org  = req.params.siren_org;
+    
+        //const siren_org = req.body.siren_org;
+        const nom_org = req.body.nom;
+        const siege_social = req.body.siege_social;
+        const type_assos = req.body.type_assos;
+
         organisationModel.update(siren_org, nom_org, siege_social, type_assos, function(success) {
             if (success) {
                 res.json({
@@ -132,8 +135,9 @@ router.put('/:siren_org', function(req, res, next) {
 
 // DELETE route for /organisation/:id
 router.delete('/:siren_org', function(req, res, next) {
-    const siren_org = req.params.siren_org;
     try {
+        const siren_org = req.params.siren_org;
+        
         organisationModel.delete(siren_org, function(success) {
             if (success) {
                 res.json({

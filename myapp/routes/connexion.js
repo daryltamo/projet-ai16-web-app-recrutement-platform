@@ -10,9 +10,10 @@ router.get('/', function(req, res, next) {
 
 
 router.post('/connectUser', async function(req, res) {
-    const email = req.body.email;
-    const mot_de_passe = req.body.mdp;
     try {
+        const email = req.body.email;
+        const mot_de_passe = req.body.mdp;
+        
         userModel.areValid(email, mot_de_passe, function(isValid) {
             console.log("/connexion/connectuser says: isValid = " + isValid);
             if (isValid) {

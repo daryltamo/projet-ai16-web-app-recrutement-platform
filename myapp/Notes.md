@@ -27,7 +27,7 @@ Then, on the client-side, you can use the URL parameters to set the values:
 ```js
 
 fetch('/connexion', {
-    method: 'POST',
+    method: "POST",
     headers: {
         "content-Type": "application/json",
     },

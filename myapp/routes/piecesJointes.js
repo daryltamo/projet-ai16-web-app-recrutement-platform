@@ -44,8 +44,9 @@ router.get('/', function(req, res, next) {
 
 // GET route for /piecesJointes/:id
 router.get('/:id', function(req, res, next) {
-    const id_piece_jointe = req.params.id;
     try {
+        const id_piece_jointe = req.params.id;
+
         piecesJointes.read(id_piece_jointe, function(result) {
             if (result) {
                 res.render('piecesJointes-details', {
@@ -68,24 +69,24 @@ router.get('/:id', function(req, res, next) {
 
 // POST route for /piecesJointes
 router.post('/addPiecesJointes',  function (req, res, next){
-    const id_candidat = req.body.id_candidat;
-    const id_offre_demploi = req.body.id_offre_demploi;
-
-    // Access uploaded files
-    const resume = req.files['resume'][0];
-    const coverLetter = req.files['coverLetter'][0];
-
-    // Access filenames
-    const resumeFilename = resume.filename;
-    const coverLetterFilename = coverLetter.filename;
-
-    // Access file paths
-    const resumePath = "uploads/" + resumeFilename;
-    const coverLetterPath = "uploads/" + coverLetterFilename;
-
-    // const { id_piece_jointe, id_candidature_candidat, id_candidature_offre_demploi, chemin_fichier} = req.body;
-
     try {
+        const id_candidat = req.body.id_candidat;
+        const id_offre_demploi = req.body.id_offre_demploi;
+    
+        // Access uploaded files
+        const resume = req.files['resume'][0];
+        const coverLetter = req.files['coverLetter'][0];
+    
+        // Access filenames
+        const resumeFilename = resume.filename;
+        const coverLetterFilename = coverLetter.filename;
+    
+        // Access file paths
+        const resumePath = "uploads/" + resumeFilename;
+        const coverLetterPath = "uploads/" + coverLetterFilename;
+    
+        // const { id_piece_jointe, id_candidature_candidat, id_candidature_offre_demploi, chemin_fichier} = req.body;
+    
         piecesJointes.create(id_candidat, id_offre_demploi, resumePath, function(success) {
             if (success) {
                 res.status(201).json({
@@ -124,8 +125,9 @@ router.post('/addPiecesJointes',  function (req, res, next){
 
 // PUT route for /piecesJointes/:id
 router.put('/:id', function (req, res, next) {
-    const id_piece_jointe = req.params.id;
     try {
+        const id_piece_jointe = req.params.id;
+
         piecesJointes.update(id_piece_jointe, function(result) {
             if (result) {
                 res.status(200).json({
@@ -147,8 +149,9 @@ router.put('/:id', function (req, res, next) {
 
 // DELETE route for /piecesJointes/:id
 router.delete('/:id', function (req, res, next) {
-    const id_piece_jointe = req.params.id;
     try {
+        const id_piece_jointe = req.params.id;
+
         piecesJointes.delete(id_piece_jointe, function(result) {
             if (result) {
                 res.status(200).json({
@@ -170,8 +173,9 @@ router.delete('/:id', function (req, res, next) {
 
 // GET route for /piecesJointes/:id/download
 router.get('/:id/download', function(req, res, next) {
-    const id_piece_jointe = req.params.id;
     try {
+        const id_piece_jointe = req.params.id;
+
         piecesJointes.download(id_piece_jointe, function(result) {
             if (result) {
                 res.download(result);
@@ -191,8 +195,9 @@ router.get('/:id/download', function(req, res, next) {
 
 // GET route for /piecesJointes/:id/preview
 router.get('/:id/preview', function(req, res, next) {
-    const id_piece_jointe = req.params.id;
     try {
+        const id_piece_jointe = req.params.id;
+        
         piecesJointes.download(id_piece_jointe, function(result) {
             if (result) {
                 res.render('piecesJointes-preview', {

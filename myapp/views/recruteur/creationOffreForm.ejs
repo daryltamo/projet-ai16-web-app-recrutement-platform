@@ -39,7 +39,13 @@
             <h2>Formulaire de création d'une offre d'emploi</h2>
 
             <div class="disposition_horizontale">
+
                 <div class="formulaire">
+
+                    <div class="titre-formulaire">
+                        <h3>Création d'une offre d'emploi</h3>
+                    </div>
+
                     <form action="/offreDemploi/addOffer" method="post" id="offreDemploiForm">
                         <label for="Numéro de l'offre">Numéro de l'offre:</label>
                         <input type="text" id="num_offre" name="num_offre" required><br>
@@ -63,6 +69,7 @@
                     </form>
                     
                 </div>
+
                 <div class="img_presentation">
                     <img src="images/bureau_connexion.png" alt="Bureau" class="img_presentation">
                 </div>
@@ -113,7 +120,7 @@
 
             // Envoi des données du formulaire en utilisant fetch API
             fetch('/offreDemploi/addoffer', {
-                method: 'POST',
+                method: "POST",
                 headers: {
                     "content-Type": "application/json",
                 },

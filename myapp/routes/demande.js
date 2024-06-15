@@ -39,9 +39,9 @@ router.get('/demandeAjoutOrg', function(req, res) {
 
 // GET route for /demandedemandeAjoutOrg/:id
 router.get('/demandeAjoutOrg/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+
         demandeModel.readDemandeAjoutOrg(id_demande, function(result) {
             if (result) {
                 console.log("Lecture de la demande d'ajout d'organisation effectuee. " + result + " - (GET /demande/demandeAjoutOrg/:id)");
@@ -135,9 +135,9 @@ router.get('/demandeAjoutOrg/notpending', function(req, res) {
 
 // GET route for /demandedemandeAjoutOrg/utilisateur/:id
 router.get('/demandeAjoutOrg/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
     try {
+        const id_utilisateur = req.params.id;
+
         demandeModel.readallDemandeAjoutOrgForUtilisateur(id_utilisateur, function(result) {
             if (result) {
                 console.log("Lecture des demandes d'ajout d'organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandeAjoutOrg/utilisateur/:id)");
@@ -169,9 +169,9 @@ router.get('/demandeAjoutOrg/utilisateur/:id', function(req, res) {
 
 // Accepter une demande d'ajout d'organisation
 router.get('/demandeAjoutOrg/accept/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+
         demandeModel.acceptDemandeAjoutOrg(id_demande, function(success) {
             if (success) {
                 console.log("Acceptation de la demande d'ajout d'organisation effectuee. - (GET /demande/demandeAjoutOrg/accepter/:id)");
@@ -201,9 +201,9 @@ router.get('/demandeAjoutOrg/accept/:id', function(req, res) {
 
 // Refuser une demande d'ajout d'organisation
 router.get('/demandeAjoutOrg/refuse/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+
         demandeModel.refuseDemandeAjoutOrg(id_demande, function(success) {
             if (success) {
                 console.log("Refus de la demande d'ajout d'organisation effectuee. - (GET /demande/demandeAjoutOrg/refuser/:id)");
@@ -236,13 +236,13 @@ router.get('/demandeAjoutOrg/refuse/:id', function(req, res) {
 
 // POST route for /demande/demandeAjoutOrg
 router.post('/demandeOrg', function(req, res) {
-    const id_utilisateur = req.session.user.id;
-    const id_organisation = req.body.id_organisation;
-    const nom_org = req.body.nom_org;
-    const siege_social = req.body.siege_social;
-    const type_assos = req.body.type_assos;
-
     try {
+        const id_utilisateur = req.session.user.id;
+        const id_organisation = req.body.id_organisation;
+        const nom_org = req.body.nom_org;
+        const siege_social = req.body.siege_social;
+        const type_assos = req.body.type_assos;
+    
         demandeModel.createDemandeAjoutOrg(id_utilisateur, id_organisation, nom_org, siege_social, type_assos, function(success) {
             if (success) {
                 console.log("Demande d'ajout d'organisation ajoutee avec succes. - (POST /demande/demandeAjoutOrg)");
@@ -272,14 +272,14 @@ router.post('/demandeOrg', function(req, res) {
 
 // PUT route for /demande/demandeAjoutOrg/:id
 router.put('/demandeAjoutOrg/:id', function(req, res) {
-    const id_demande = req.params.id;
-    const id_utilisateur = req.session.user.id;
-    const id_organisation = req.body.id_organisation;
-    const nom_org = req.body.nom_org;
-    const siege_social = req.body.siege_social;
-    const type_assos = req.body.type_assos;
-
     try {
+        const id_demande = req.params.id;
+        const id_utilisateur = req.session.user.id;
+        const id_organisation = req.body.id_organisation;
+        const nom_org = req.body.nom_org;
+        const siege_social = req.body.siege_social;
+        const type_assos = req.body.type_assos;
+    
         demandeModel.updateDemandeAjoutOrg(id_demande, id_utilisateur, id_organisation, nom_org, siege_social, type_assos, function(success) {
             if (success) {
                 console.log("Modification de la demande d'ajout d'organisation effectuee. - (PUT /demande/demandeAjoutOrg/:id)");
@@ -310,9 +310,9 @@ router.put('/demandeAjoutOrg/:id', function(req, res) {
 
 // DELETE route for /demande/demandeAjoutOrg/:id
 router.delete('/demandeAjoutOrg/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.deleteDemandeAjoutOrg(id_demande, function(success) {
             if (success) {
                 console.log("Suppression de la demande d'ajout d'organisation effectuee. - (DELETE /demande/demandeAjoutOrg/:id)");
@@ -377,9 +377,9 @@ router.get('/demandejoindreOrg', function(req, res) {
 
 // GET route for /demande/demandeRejoindreOrg/:id
 router.get('/demandeRejoindreOrg/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.readDemandeJoindreOrg(id_demande, function(result) {
             if (result) {
                 console.log("Lecture de la demande de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandeRejoindreOrg/:id)");
@@ -473,9 +473,9 @@ router.get('/demandeRejoindreOrg/notpending', function(req, res) {
 
 // GET route for /demande/demandeRejoindreOrg/utilisateur/:id
 router.get('/demandeRejoindreOrg/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
     try {
+        const id_utilisateur = req.params.id;
+    
         demandeModel.readallDemandeJoindreOrgForUtilisateur(id_utilisateur, function(result) {
             if (result) {
                 console.log("Lecture des demandes de rejoindre une organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandeRejoindreOrg/utilisateur/:id)");
@@ -507,9 +507,9 @@ router.get('/demandeRejoindreOrg/utilisateur/:id', function(req, res) {
 
 // Accepter une demande de rejoindre une organisation
 router.get('/demandeRejoindreOrg/accept/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.acceptDemandeJoindreOrg(id_demande, function(success) {
             if (success) {
                 console.log("Acceptation de la demande de rejoindre une organisation effectuee. - (GET /demande/demandeRejoindreOrg/accept/:id)");
@@ -539,9 +539,9 @@ router.get('/demandeRejoindreOrg/accept/:id', function(req, res) {
 
 // Refuser une demande de rejoindre une organisation
 router.get('/demandeRejoindreOrg/refuse/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.refuseDemandeJoindreOrg(id_demande, function(success) {
             if (success) {
                 console.log("Refus de la demande de rejoindre une organisation effectuee. - (GET /demande/demandeefuse/:id)");
@@ -572,12 +572,12 @@ router.get('/demandeRejoindreOrg/refuse/:id', function(req, res) {
 
 // POST route for /demande/demandeRejoindreOrg
 router.post('/demandeRejoindreOrg', function(req, res) {
-    const id_utilisateur = req.session.user.id;
-    const id_organisation = req.body.id_organisation;
-    const nom_org = req.body.nom_org;
-    const raison = req.body.raison;
-
     try {
+        const id_utilisateur = req.session.user.id;
+        const id_organisation = req.body.siren_org;
+        const nom_org = req.body.nom_org;
+        const raison = req.body.raison;
+    
         demandeModel.createDemandeJoindreOrg(id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
                 console.log("Demande de rejoindre une organisation ajoutee avec succes. - (POST /demande/demandeRejoindreOrg)");
@@ -609,14 +609,29 @@ router.post('/demandeRejoindreOrg', function(req, res) {
 
 // PUT route for /demande/demandeRejoindreOrg/:id
 router.put('/demandeRejoindreOrg/:id', function(req, res) {
-    const id_demande = req.params.id;
-    const id_utilisateur = req.session.user.id;
-    const id_organisation = req.body.id_organisation;
-    const nom_org = req.body.nom_org;
-    const raison = req.body.raison;
-
     try {
+        const id_demande = req.params.id;
+        const id_utilisateur = req.session.user.id;
+        const siren_organ_cible = req.body.siren_org;
+        const nom_organ_cible = req.body.nom_org;
+        const raison = req.body.raison;
+    
+        demandeModel.updateDemandeJoindreOrg(id_demande, id_utilisateur, siren_organ_cible, nom_organ_cible, raison, function(succes) {
+            if (succes) {
+                console.log("Modification de la demande de rejoindre une organisation d'organisation effectuee. - (PUT /demande/demandeRejoindreOrg/:id)");
+                res.status(200).json({
+                    message: "Demande de rejoindre une organisation modifiée avec succès.",
+                    status: 'success',
+                });
+            } else {
+                console.log("Echec de la modification de la demande de rejoindre une organisation d'organisation effectuee: Aucune demande trouvee / Echec de la requete SQL. - (PUT /demande/demandeRejoindreOrg/:id)");
+                res.status(500).json({
+                    error: "Echec de la modification de la demande de rejoindre une organisation.",
+                    status: 'error',
+                });
+            }
 
+        });
     } catch (error) {
         console.log("Echec de la modification de la demande de rejoindre une organisation: " + error + ". - (PUT /demande/demandeRejoindreOrg/:id)");
 
@@ -630,9 +645,9 @@ router.put('/demandeRejoindreOrg/:id', function(req, res) {
 
 // DELETE route for /demande/demandeRejoindreOrg/:id
 router.delete('/demandeRejoindreOrg/:id', function(req, res) {
-    const id_demande = req.params.id;
+    try {
+        const id_demande = req.params.id;
 
-    try{
         demandeModel.deleteDemandeJoindreOrg(id_demande, function(success) {
             if (success) {
                 console.log("Suppression de la demande de rejoindre une organisation effectuee. - (DELETE /demande/demandeRejoindreOrg/:id)");
@@ -667,7 +682,6 @@ router.delete('/demandeRejoindreOrg/:id', function(req, res) {
 
 // GET route for /demande/demandeDevenirRecruteur
 router.get('/demandeDevenirRecruteur', function(req, res) {
-
     try {
         demandeModel.readallDemandeDevenirRecruteur(function(result) {
             if (result) {
@@ -699,9 +713,9 @@ router.get('/demandeDevenirRecruteur', function(req, res) {
 
 // GET route for /demande/demandeDevenirRecruteur/:id
 router.get('/demandeDevenirRecruteur/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.readDemandeDevenirRecruteur(id_demande, function(result) {
             if (result) {
                 console.log("Lecture de la demande de devenir recruteur effectuee. " + result + " - (GET /demande/demandeenirRecruteur/:id)");
@@ -796,9 +810,9 @@ router.get('/demandeDevenirRecruteur/notpending', function(req, res) {
 
 // GET route for /demande/demandeDevenirRecruteur/utilisateur/:id
 router.get('/demandeDevenirRecruteur/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
     try {
+        const id_utilisateur = req.params.id;
+    
         demandeModel.readallDemandeDevenirRecruteurForUtilisateur(id_utilisateur, function(result) {
             if (result) {
                 console.log("Lecture des demandes de devenir recruteur pour un utilisateur effectuee. " + result + " - (GET /demande/demandeDevenirRecruteur/utilisateur/:id)");
@@ -830,9 +844,9 @@ router.get('/demandeDevenirRecruteur/utilisateur/:id', function(req, res) {
 
 // Accepter une demande de devenir recruteur
 router.get('/demandeDevenirRecruteur/accept/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.acceptDemandeDevenirRecruteur(id_demande, function(success) {
             if (success) {
                 console.log("Acceptation de la demande de devenir recruteur effectuee. - (GET /demande/demandeDevenirRecruteur/accept/:id)");
@@ -862,9 +876,9 @@ router.get('/demandeDevenirRecruteur/accept/:id', function(req, res) {
 
 // Refuser une demande de devenir recruteur
 router.get('/demandeDevenirRecruteur/refuse/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.refuseDemandeDevenirRecruteur(id_demande, function(success) {
             if (success) {
                 console.log("Refus de la demande de devenir recruteur effectuee. - (GET /demande/demandeDevenirRecruteur/refuse/:id)");
@@ -894,12 +908,12 @@ router.get('/demandeDevenirRecruteur/refuse/:id', function(req, res) {
 
 // POST route for /demande/demandeDevenirRecruteur
 router.post('/demandeDevenirRecruteur', function(req, res) {
-    const id_utilisateur = req.session.user.id;
-    const id_organisation = req.body.id_organisation;
-    const nom_org = req.body.nom_org;
-    const raison = req.body.raison;
-
     try {
+        const id_utilisateur = req.session.user.id;
+        const id_organisation = req.body.id_organisation;
+        const nom_org = req.body.nom_org;
+        const raison = req.body.raison;
+    
         demandeModel.createDemandeDevenirRecruteur(id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
                 console.log("Demande de devenir recruteur ajoutee avec succes. - (POST /demande/demandeDevenirRecruteur)");
@@ -929,13 +943,13 @@ router.post('/demandeDevenirRecruteur', function(req, res) {
 
 // PUT route for /demande/demandeDevenirRecruteur/:id
 router.put('/demandeDevenirRecruteur/:id', function(req, res) {
-    const id_demande = req.params.id;
-    const id_utilisateur = req.session.user.id;
-    const id_organisation = req.body.id_organisation;
-    const nom_org = req.body.nom_org;
-    const raison = req.body.raison;
-
     try {
+        const id_demande = req.params.id;
+        const id_utilisateur = req.session.user.id;
+        const id_organisation = req.body.id_organisation;
+        const nom_org = req.body.nom_org;
+        const raison = req.body.raison;
+
         demandeModel.updateDemandeDevenirRecruteur(id_demande, id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
                 console.log("Modification de la demande de devenir recruteur effectuee. - (PUT /demande/demandeDevenirRecruteur/:id)");
@@ -965,9 +979,9 @@ router.put('/demandeDevenirRecruteur/:id', function(req, res) {
 
 // DELETE route for /demande/demandeDevenirRecruteur/:id
 router.delete('/demandeDevenirRecruteur/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.deleteDemandeDevenirRecruteur(id_demande, function(success) {
             if (success) {
                 console.log("Suppression de la demande de devenir recruteur effectuee. - (DELETE /demande/demandeDevenirRecruteur/:id)");
@@ -1002,7 +1016,6 @@ router.delete('/demandeDevenirRecruteur/:id', function(req, res) {
 
 // GET route for /demande/demandeDevenirAdmin
 router.get('/demandeDevenirAdmin', function(req, res) {
-
     try {
         demandeModel.readallDemandeDevenirAdmin(function(result) {
             if (result) {
@@ -1034,9 +1047,9 @@ router.get('/demandeDevenirAdmin', function(req, res) {
 
 // GET route for /demande/demandeDevenirAdmin/:id
 router.get('/demandeDevenirAdmin/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.readDemandeDevenirAdmin(id_demande, function(result) {
             if (result) {
                 console.log("Lecture de la demande de devenir admin effectuee. " + result + " - (GET /demande/demandeDevenirAdmin/:id)");
@@ -1129,9 +1142,9 @@ router.get('/demandeDevenirAdmin/notpending', function(req, res) {
 
 // GET route for /demande/demandeDevenirAdmin/utilisateur/:id
 router.get('/demandeDevenirAdmin/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
     try {
+        const id_utilisateur = req.params.id;
+    
         demandeModel.readallDemandeDevenirAdminForUtilisateur(id_utilisateur, function(result) {
             if (result) {
                 console.log("Lecture des demandes de devenir admin pour un utilisateur effectuee. " + result + " - (GET /demande/demandeDevenirAdmin/utilisateur/:id)");
@@ -1162,9 +1175,9 @@ router.get('/demandeDevenirAdmin/utilisateur/:id', function(req, res) {
 
 // Accepter une demande de devenir admin
 router.get('/demandeDevenirAdmin/accept/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.acceptDemandeDevenirAdmin(id_demande, function(success) {
             if (success) {
                 console.log("Acceptation de la demande de devenir admin effectuee. - (GET /demande/demandeDevenirAdmin/accept/:id)");
@@ -1195,9 +1208,9 @@ router.get('/demandeDevenirAdmin/accept/:id', function(req, res) {
 
 // Refuser une demande de devenir admin
 router.get('/demandeDevenirAdmin/refuse/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.refuseDemandeDevenirAdmin(id_demande, function(success) {
             if (success) {
                 console.log("Refus de la demande de devenir admin effectuee. - (GET /demande/demandeDevenirAdmin/refuse/:id)");
@@ -1227,10 +1240,10 @@ router.get('/demandeDevenirAdmin/refuse/:id', function(req, res) {
 
 // POST route for /demande/demandeDevenirAdmin
 router.post('/demandeDevenirAdmin', function(req, res) {
-    const id_utilisateur = req.session.user.id;
-    const raison = req.body.raison;
-
     try {
+        const id_utilisateur = req.session.user.id;
+        const raison = req.body.raison;
+    
         demandeModel.createDemandeDevenirAdmin(id_utilisateur, raison, function(success) {
             if (success) {
                 console.log("Demande de devenir admin ajoutee avec succes. - (POST /demande/demandeDevenirAdmin)");
@@ -1260,11 +1273,11 @@ router.post('/demandeDevenirAdmin', function(req, res) {
 
 // PUT route for /demande/demandeDevenirAdmin/:id
 router.put('/demandeDevenirAdmin/:id', function(req, res) {
-    const id_demande = req.params.id;
-    const id_utilisateur = req.session.user.id;
-    const raison = req.body.raison;
-
     try {
+        const id_demande = req.params.id;
+        const id_utilisateur = req.session.user.id;
+        const raison = req.body.raison;
+    
         demandeModel.updateDemandeDevenirAdmin(id_demande, id_utilisateur, raison, function(success) {
             if (success) {
                 console.log("Modification de la demande de devenir admin effectuee. - (PUT /demande/demandeDevenirAdmin/:id)");
@@ -1295,9 +1308,9 @@ router.put('/demandeDevenirAdmin/:id', function(req, res) {
 
 // DELETE route for /demande/demandeDevenirAdmin/:id
 router.delete('/demandeDevenirAdmin/:id', function(req, res) {
-    const id_demande = req.params.id;
-
     try {
+        const id_demande = req.params.id;
+    
         demandeModel.deleteDemandeDevenirAdmin(id_demande, function(success) {
             if (success) {
                 console.log("Suppression de la demande de devenir admin effectuee. - (DELETE /demande/demandeDevenirAdmin/:id)");
@@ -1356,8 +1369,9 @@ router.get('/', function(req, res) {
 
 // GET route for /demande/:id
 router.get('/:id', function(req, res, next) {
-    const id_demande = req.params.id;
     try {
+        const id_demande = req.params.id;
+
         demandeModel.read(id_demande, function(result) {
             if (result) {
                 res.render('demande-detail', { // TODO: create demande-detail.ejs
@@ -1380,11 +1394,11 @@ router.get('/:id', function(req, res, next) {
 
 // POST route for /demande
 router.post('/addDemande',  function (req, res) {
-    const id_utilisateur = req.session.id_utilisateur;
-    const id_organisation = req.body.id_organisation;
-    const type_demande = req.body.type_demande;
-
     try {
+        const id_utilisateur = req.session.id_utilisateur;
+        const id_organisation = req.body.id_organisation;
+        const type_demande = req.body.type_demande;
+    
         demandeModel.create(id_organisation, id_utilisateur, type_demande, function(success) {
             if (success) {
                 console.log("Demande(type_demande = " + type_demande + ") ajoutee avec succes. - (POST /demande/addDemande)");
@@ -1412,9 +1426,10 @@ router.post('/addDemande',  function (req, res) {
 
 // PUT route for /demande/:id
 router.put('/:id', function(req, res) {
-    const id_demande = req.params.id;
-    const { id_applicant, id_jobOffer, date_application} = req.body;
     try {
+        const id_demande = req.params.id;
+        const { id_applicant, id_jobOffer, date_application} = req.body;
+
         demandeModel.update(id_demande, id_applicant, id_jobOffer, date_application, function(success) {
             if (success) {
                 res.status(200).json({
@@ -1436,8 +1451,9 @@ router.put('/:id', function(req, res) {
 
 // DELETE route for /demande/:id
 router.delete('/:id', function(req, res) {
-    const id_demande = req.params.id;
     try {
+        const id_demande = req.params.id;
+        
         demandeModel.delete(id_demande, function(success) {
             if (success) {
                 res.status(200).json({

@@ -27,9 +27,9 @@ router.get('/', function(req, res) {
 
 // GET route for /candidature/:id_candidat
 router.get('/candidat/:id_candidat', function(req, res, next) {
-    const id_candidat = req.params.id_candidat;
-
     try {
+        const id_candidat = req.params.id_candidat;
+
         candidatureModel.readallforCandidat(id_candidat, function(result) {
             if (result) {
                 res.render('candidature-details', {
@@ -52,9 +52,9 @@ router.get('/candidat/:id_candidat', function(req, res, next) {
 
 // GET route for /candidature/:id_offre_demploi
 router.get('/offre/:id_offre_demploi', function(req, res) {
-    const id_offre_demploi = req.params.id_offre_demploi;
-
     try {
+        const id_offre_demploi = req.params.id_offre_demploi;
+
         candidatureModel.readallforOffer(id_offre_demploi, function(result) {
             if (result) {
                 res.render('candidature', {
@@ -80,12 +80,12 @@ router.get('/offre/:id_offre_demploi', function(req, res) {
 
 // POST route for /candidature
 router.post('/addCandidature',  function (req, res) {
-    const id_candidat = req.body.id_candidat;
-    const id_offre_demploi = req.body.id_offre_demploi;
-    const date_application = new Date();
-    // const { id_applicant, id_jobOffer, date_application} = req.body;
-
     try {
+        const id_candidat = req.body.id_candidat;
+        const id_offre_demploi = req.body.id_offre_demploi;
+        const date_application = new Date();
+        // const { id_applicant, id_jobOffer, date_application} = req.body;
+
         candidatureModel.create(id_applicant, id_jobOffer, function(success) {
             if (success) {
                 res.status(201).json({
@@ -109,13 +109,12 @@ router.post('/addCandidature',  function (req, res) {
 
 // PUT route for /candidature/:id
 router.put('/', function (req, res) {
-
-    const id_candidat = req.body.id_candidat;
-    const id_offre_demploi = req.body.id_offre_demploi;
-    // const date_application = req.body.date_application;
-    const date_application = new Date();
-
     try {
+        const id_candidat = req.body.id_candidat;
+        const id_offre_demploi = req.body.id_offre_demploi;
+        // const date_application = req.body.date_application;
+        const date_application = new Date();
+
         candidatureModel.isApplicationValid(id_candidat, id_offre_demploi, function(isValid) {
             if(isValid === true) {
                 candidatureModel.update(id_candidat, id_offre_demploi, date_application, function(success) {
@@ -148,10 +147,10 @@ router.put('/', function (req, res) {
 
 // DELETE route for /candidature/:id
 router.delete('/', function (req, res) {
-    const id_candidat = req.body.id_candidat;
-    const id_offre_demploi = req.body.id_offre_demploi;
-
     try {
+        const id_candidat = req.body.id_candidat;
+        const id_offre_demploi = req.body.id_offre_demploi;
+
         candidatureModel.isApplicationValid(id_candidat, id_offre_demploi, function(isValid) {
             if(isValid === true) {
                 candidatureModel.delete(id_candidat, id_offre_demploi, function(success) {

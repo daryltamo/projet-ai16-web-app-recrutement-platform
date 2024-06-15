@@ -55,47 +55,64 @@ router.post('/addJobDescription', function (req, res){
 
 // PUT route for fiche de poste
 router.put('/', function (req, res) {
-    const intitule = req.body.intitule;
-    const id_organisation = req.body.id_organisation;
-    const statut_poste = req.body.statut_poste;
-    const resp_hierarch = req.body.resp_hierarch;
-    const type_metier = req.body.type_metier;
-    const lieu_mission = req.body.lieu_mission;
-    const rythme = req.body.rythme;
-    const fourchette_salaire = req.body.rythme;
-    const description = req.body.description;
+    try{
+        const intitule = req.body.intitule;
+        const id_organisation = req.body.id_organisation;
+        const statut_poste = req.body.statut_poste;
+        const resp_hierarch = req.body.resp_hierarch;
+        const type_metier = req.body.type_metier;
+        const lieu_mission = req.body.lieu_mission;
+        const rythme = req.body.rythme;
+        const fourchette_salaire = req.body.rythme;
+        const description = req.body.description;
 
-    ficheDePosteModel.update(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description, function(success) {
-        if (success) {
-            res.json({
-                message: "ficheDePoste modifiee avec succes",
-            });
-        } else {
-            res.status(500).json({
-                message: "Erreur lors de la modification de la ficheDePoste",
-            });
-        }
-    });
+        ficheDePosteModel.update(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description, function(success) {
+            if (success) {
+                res.json({
+                    message: "ficheDePoste modifiee avec succes",
+                });
+            } else {
+                res.status(500).json({
+                    message: "Erreur lors de la modification de la ficheDePoste",
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Erreur lors de la modification de la ficheDePoste",
+        });
+    }
 });
 
 // DELETE route for fiche de poste
 router.delete('/', function(req, res) {
-    const intitule = req.body.intitule;
-    const id_organisation = req.body.id_organisation;
+    try {
+        const intitule = req.body.intitule;
+        const id_organisation = req.body.id_organisation;
 
-    ficheDePosteModel.delete(intitule, id_organisation, function(success) {
-        if (success) {
-            res.json({
-                message: "ficheDePoste supprimee avec succes",
-            });
-        } else {
-            res.status(500).json({
-                message: "Erreur lors de la suppression de la ficheDePoste",
-            });
-        }
-    });
-
+        ficheDePosteModel.delete(intitule, id_organisation, function(success) {
+            if (success) {
+                res.json({
+                    message: "ficheDePoste supprimee avec succes",
+                });
+            } else {
+                res.status(500).json({
+                    message: "Erreur lors de la suppression de la ficheDePoste",
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Erreur lors de la suppression de la ficheDePoste",
+        });
+    }
 });
+
+
+
+
+
+
 
 module.exports = router;
 

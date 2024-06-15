@@ -11,11 +11,12 @@ router.get('/', function(req, res, next) {
 });
 
 router.get('/:email', function(req, res, next) {
-    const email = req.params.email;
-
-    console.log('Test de lecture d\'un utilisateur');
-
     try {
+
+        const email = req.params.email;
+
+        console.log('Test de lecture d\'un utilisateur');
+
         userModel.read(email, function(result) {
             if (result) {
                 console.log("Utilisateur trouve");
@@ -102,11 +103,11 @@ router.get('/usersList', function(req, res, next) {
 
 
 router.post('/:email', function(req, res, next) {
-    const email = req.params.email;
-
-    console.log('Test de lecture d\'un utilisateur');
-
     try {
+        const email = req.params.email;
+
+        console.log('Test de lecture d\'un utilisateur');
+    
         userModel.read(email, function(result) {
             if (result) {
 
@@ -140,28 +141,28 @@ router.post('/:email', function(req, res, next) {
 });
 
 router.post('/addUser', function(req, res, next) {
-    const email = req.body.email; // body pour les posts et params pour le get
-    const nom = req.body.nom;
-    const prenom = req.body.prenom;
-    const num_telephone = req.body.telephone;
-    const mot_de_passe = req.body.mdp;
-    const statut = 1; // 1 renseigne sur le fait que l'utilisateur soit actif par defaut
-    const type_utilisateur = "Candidat"; // Candidat par défaut
-    const id_organisation = 0; //par defaut
-    const date_creation_compte = new Date();
-
-    console.log('*** Ajout utilisateur  (/users/adduser) **********************');
-
-    if(mot_de_passe !== req.body.mdp_repete){
-		console.log("Les mots de passe ne correspondent pas");
-		console.log("Echec d'ajout de l'utilisateur");
-
-	    res.status(401).json({
-			status: 'mdp',
-		});
-	}
-
 	try {
+        const email = req.body.email; // body pour les posts et params pour le get
+        const nom = req.body.nom;
+        const prenom = req.body.prenom;
+        const num_telephone = req.body.telephone;
+        const mot_de_passe = req.body.mdp;
+        const statut = 1; // 1 renseigne sur le fait que l'utilisateur soit actif par defaut
+        const type_utilisateur = "Candidat"; // Candidat par défaut
+        const id_organisation = 0; //par defaut
+        const date_creation_compte = new Date();
+    
+        console.log('*** Ajout utilisateur  (/users/adduser) **********************');
+    
+        if(mot_de_passe !== req.body.mdp_repete){
+            console.log("Les mots de passe ne correspondent pas");
+            console.log("Echec d'ajout de l'utilisateur");
+    
+            res.status(401).json({
+                status: 'mdp',
+            });
+        }
+
         userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
             if (success) {
                 console.log("Utilisateur ajoute correctement. - (/users/addUser)");
@@ -190,15 +191,15 @@ router.post('/addUser', function(req, res, next) {
 
 
 router.put('/', function(req, res, next) {
-    const email = req.body.email;
-    const nom = req.body.nom;
-    const prenom = req.body.prenom;
-    const num_telephone = req.body.telephone;
-    const mot_de_passe = req.body.mdp;
-
-    console.log('Test de modification d\'un utilisateur');
-
     try {
+        const email = req.body.email;
+        const nom = req.body.nom;
+        const prenom = req.body.prenom;
+        const num_telephone = req.body.telephone;
+        const mot_de_passe = req.body.mdp;
+
+        console.log('Test de modification d\'un utilisateur');
+
         userModel.update(email, nom, prenom, num_telephone, mot_de_passe, function(success) {
             if (success) {
                 console.log("Utilisateur modifie avec succes");
@@ -228,9 +229,10 @@ router.put('/', function(req, res, next) {
 
 // Route to make a user a recruiter
 router.put('/rendreRecruteur/:email', async (req, res) => {
-    const email = req.params.email;
-    const NEEDED_USER_TYPE = "Recruteur";
     try {
+        const email = req.params.email;
+        const NEEDED_USER_TYPE = "Recruteur";
+        
         userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
             if (success) {
                 res.status(200).send({
@@ -254,9 +256,10 @@ router.put('/rendreRecruteur/:email', async (req, res) => {
 
 // Route to make a user an admin
 router.put('/rendreAdmin/:email', async (req, res) => {
-    const email = req.params.email;
-    const NEEDED_USER_TYPE = "Administrateur";
     try {
+        const email = req.params.email;
+        const NEEDED_USER_TYPE = "Administrateur";
+
         userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
             if (success) {
                 res.status(200).send({
@@ -280,10 +283,10 @@ router.put('/rendreAdmin/:email', async (req, res) => {
 
 // Route to remove admin status from a user
 router.put('/enleverAdmin/:email', async (req, res) => {
-    const email = req.params.email;
-    const NEEDED_USER_TYPE = "Candidat";
-
     try {
+        const email = req.params.email;
+        const NEEDED_USER_TYPE = "Candidat";
+    
         userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
             if (success) {
                 res.status(200).send({
@@ -306,13 +309,12 @@ router.put('/enleverAdmin/:email', async (req, res) => {
 });
 
 
-
 router.delete('/', function(req, res, next) {
-    const email = req.body.email;
-
-    console.log('Test de suppression d\'un utilisateur');
-
     try {
+        const email = req.body.email;
+
+        console.log('Test de suppression d\'un utilisateur');
+    
         userModel.deleteUser(email, function(success) {
             if (success) {
                 console.log("Utilisateur supprime avec succes");
@@ -342,13 +344,13 @@ router.delete('/', function(req, res, next) {
 });
 
 router.delete('/:email', function(req, res, next) {
-    const email = req.params.email;
-    // const nom = ;
-    // const prenom = ;
-
-    console.log('Test de suppression d\'un utilisateur');
-
     try {
+        const email = req.params.email;
+        // const nom = ;
+        // const prenom = ;
+    
+        console.log('Test de suppression d\'un utilisateur');
+    
         userModel.deleteUser(email, function(success) {
             if (success) {
                 console.log("Utilisateur supprime avec succes");

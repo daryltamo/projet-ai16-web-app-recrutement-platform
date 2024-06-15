@@ -77,14 +77,15 @@
                                     <button class="btn btn-outline btn-success" onclick="deleteUser('<%= user.email %>')"> Supprimer </button>
                                     
                                     <!-- <div>Debug: <%= user.type_utilisateur %></div> -->
+                                    <% if (user.type_utilisateur === "Candidat") { %>
+                                        <button class="btn btn-outline btn-success" onclick="rendreRecruteur('<%= user.email %>')"> R. Recruteur </button>
+                                    <% } %>
                                     <% if (user.type_utilisateur !== "Administrateur") { %>
-                                        <button class="btn btn-outline btn-warning" onclick="rendreAdmin('<%= user.email %>')"> Rendre Admin </button>
+                                        <button class="btn btn-outline btn-warning" onclick="rendreAdmin('<%= user.email %>')"> R. Admin </button>
                                     <% }else { %>
                                         <button class="btn btn-outline btn-success" onclick="enleverAdmin('<%= user.email %>')"> Enlever Admin </button>
                                     <%} %>
-                                    <% if (user.type_utilisateur === "Candidat") { %>
-                                        <button class="btn btn-outline btn-success" onclick="rendreRecruteur('<%= user.email %>')"> Rendre Recruteur </button>
-                                    <% } %>
+                                    
                                 </td>
                             </tr>
                             <% }); %>
@@ -94,7 +95,11 @@
                 </div>
 
                 <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
-                    <h3>Update User Information</h3>
+
+                    <div class="titre-formulaire">
+                        <h3>Update User Information</h3>
+                    </div>
+                    
                     <form id="updateUserForm" action="/users/", method="PUT">
                         Email: <input type="text" id="update_email" name="email" required><br>
                         Nom: <input type="text" id="update_nom" name="nom" required><br>
@@ -107,6 +112,7 @@
                         <input type="submit" value="Soumettre">
                         <button type="button" onclick="hideUpdateForm()">Annuler</button>
                     </form>
+
                 </div>
 
             </div>
@@ -147,8 +153,6 @@
             document.getElementById('updateUtilisateurForm').style.display = 'none';
         }
 
-
-
         function deleteUser(email) {
             if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
                 var formData = {
@@ -157,7 +161,7 @@
 
 
                 fetch('/users/' + email, {
-                    method: 'DELETE',
+                    method: "DELETE",
                     headers: {
                         "content-Type": "application/json"
                     },
@@ -178,12 +182,10 @@
             }
         }
 
-
-
         function updateUser(email) {
             // window.location.href = "/users/" + email;
             fetch('/users/' + email, {
-                method: 'GET',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 }
@@ -220,7 +222,31 @@
             });
         }
 
+        function rendreRecruteur(email) {
+            var formData = {
+                email : email,
+            };
 
+            fetch('/users/rendreRecruteur/' + email, {
+                method: "PUT",
+                headers: {
+                    "content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
+        }
 
         function rendreAdmin(email) {
             var formData = {
@@ -228,7 +254,7 @@
             };
 
             fetch('/users/rendreAdmin/' + email, {
-                method: 'PUTT',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 },
@@ -256,7 +282,7 @@
             };
 
             fetch('/users/enleverAdmin/' + email, {
-                method: 'PUT',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 },
@@ -276,31 +302,7 @@
                 });
         }
 
-        function rendreRecruteur(email) {
-            var formData = {
-                email : email,
-            };
-
-            fetch('/users/rendreRecruteur/' + email, {
-                method: 'PUT',
-                headers: {
-                    "content-Type": "application/json"
-                },
-                body: JSON.stringify(formData)
-            })
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data);
-                    if (data.status === 'success') {
-                        alert(data.message);
-                        window.location.reload();
-                    }
-                })
-                .catch((error) => {
-                    console.log('Erreur:' + error);
-                    alert(error.message);
-                });
-        }
+        
 
         document.getElementById('updateUserForm').addEventListener('submit', (event) => {
             event.preventDefault(); // prevent default form submission
@@ -316,7 +318,7 @@
             };
 
             fetch('/users', {
-                method: 'PUT',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 },
@@ -484,8 +486,8 @@
                 };
                 
                 // Envoi des données du formulaire en utilisant fetch API
-                fetch('/users/addUser', {
-                    method: 'POST',
+                fetch('/users/', {
+                    method: "PUT",
                     headers: {
                         "content-Type": "application/json",
                     },
@@ -495,17 +497,16 @@
                 .then(data => {
                     console.log(data);
                     if (data.status === 'success') {
-                        alert('Inscription réussie. Redirection vers la page de connexion...');
-                        setTimeout(function() {
-                            window.location.href = data.redirect;
-                        }, 500); // Rediriger après 0,5 secondes vers la page de connexion
+                        alert("Mise à jour de l'utilisateur réussie.");
+                        // Recharger la page
+                        window.location.reload();
                     } else {
                         alert('Erreur lors de la soumission du formulaire');
                     }
                 })
                 .catch((error) => {
-                    console.log('Erreur lors de l\'inscription:', error);
-                    alert('Erreur lors de la soumission du formulaire');
+                    console.log("Erreur lors de la mise à jour de l'utilisateur:", error);
+                    alert("Erreur lors de la mise à jour de l'utilisateur:");
                 });
     
                 // Empecher la soumission du formulaire tantque tous les champs ne sont pas valides

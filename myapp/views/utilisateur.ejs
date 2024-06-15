@@ -120,7 +120,11 @@
                 </div>
 
                 <div id="updateUtilisateurForm"  class="formulaire" style="display: none;">
-                    <h3>Update User Information</h3>
+
+                    <div class="titre-formulaire">
+                        <h3>Update User Information</h3>
+                    </div>
+
                     <form id="updateUserForm" action="/users/", method="PUT">
                         Email: <input type="text" id="update_email" name="email" required><br>
                         Nom: <input type="text" id="update_nom" name="nom" required><br>
@@ -132,6 +136,7 @@
                         <input type="submit" value="Soumettre">
                         <button type="button" onclick="hideUpdateForm()">Annuler</button>
                     </form>
+
                 </div>
                 
             </div>
@@ -174,7 +179,7 @@
 
 
                 fetch('/users/' + email, {
-                    method: 'DELETE',
+                    method: "DELETE",
                     headers: {
                         "content-Type": "application/json"
                     },
@@ -198,7 +203,7 @@
         function updateUser(email) {
             // window.location.href = "/users/" + email;
             fetch('/users/' + email, {
-                method: 'GET',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 }
@@ -252,7 +257,7 @@
             };
 
             fetch('/users', {
-                method: 'PUT',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 },
@@ -292,7 +297,7 @@
             };
 
             fetch('/users', {
-                method: 'PUT',
+                method: "PUT",
                 headers: {
                     "content-Type": "application/json"
                 },
