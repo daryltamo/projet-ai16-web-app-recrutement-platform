@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
      
-    <title>MT Rec - Liste des demandes d'attribution d'organisation</title>
+    <title>MT Rec - Liste des demandes Devenir Recruteur En attente</title>
     <link rel="stylesheet" href="../stylesheets/accueil.css">
     
     <!--
@@ -25,7 +25,8 @@
             <nav>
                 <a href="/admin/gestionOrganisations">Gérer les organisations</a>
                 <a href="/admin/gestionUtilisateurs">Gérer les utilisateurs</a>
-                <a href="/admin/gestionRecruteurs">Gérer les recruteurs(demandes et us.)</a>
+                <a href="/admin/listeDemandesDevenirRecruteur">Demandes DevenirRecruteur</a>
+                <a href="/admin/listeDemandesDevenirAdmin">Demandes Devenir Admin</a>
                 <a href="/admin/listeDemandesRejoindreOrg">Demandes Rejoindre Org</a>
                 <a href="/admin/listeDemandesAjoutOrg">Demandes Ajout Org</a>
                 <a href="/admin/monCompteAdmin">Mon compte</a>
@@ -49,23 +50,33 @@
                     <table border="1">
                         <thead>
                             <th>ID Demande</th>
+                            <thh>ID Candidat</th>
                             <th>ID Organisation</th>
-                            <th>ID Utilisateur</th>
-                            <th>Type de Demande</th>
-                            
+                            <th>Nom Organisation</th>
+                            <th>Raison</th>
+                            <th>Date de Création</th>
+                            <th>Statut Demande</th>
+                            <th>Actions</th>
                         </thead>
 
                         <tbody>
                             <% demandes.forEach(function(demande) { %>
                             <tr>
                                 <td><%= demande.id_demande %></td>
-                                <td><%= demande.id_organisation %></td>
-                                <td><%= demande.id_utilisateur %></td>
-                                <td><%= demande.type_demande %></td>
+                                <td><%= demande.id_candidat %></td>
+                                <td><%= demande.id_organisation_cible %></td>
+                                <td><%= demande.nom_organisation_cible %></td>
+                                <td><%= demande.raison %></td>
+                                <td><%= demande.date_creation_demande %></td>
+                                <td><%= demande.statut_demande %></td>
+
+                                <% if (demande.statut_demande === 'En attente') { %>
+                                <!-- TODO: s'assurer que les boutons s'affichent seulement pour les demande qui sont un statut 'En attente' -->
                                 <td>
                                     <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>')"> Accepter </button>
-                                    <button class="btn btn-outline btn-success" onclick="supprimerDemande('<%= demande.id_demande %>')"> Supprimer </button>
+                                    <button class="btn btn-outline btn-success" onclick="refuserDemande('<%= demande.id_demande %>')"> Refuser </button>
                                 </td>
+                                <% } %>
                             </tr>
                             <% }); %>
                         </tbody>
@@ -106,36 +117,55 @@
 
     <script>
         function accepterDemande(id_demande) {
-            window.location.href = "/admin/accepterDemandeAjoutOrg/" + id_demande;
+            // window.location.href = "/demande/demandeDevenirAdmin/accept/" + id_demande;
+            fetch("/demande/demandeDevenirRecruteur/accept/" + id_demande, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.status === 'success') {
+                    alert(data.message);
+                    window.location.reload();
+                } else {
+                    alert(data.error);
+                    window.location.reload();
+                }
+            })
+            .catch((error) => {
+                console.error('Error: ', error);
+                alert("Erreur lors de l'acceptation de la demande");
+            });
         }
 
-        function supprimerDemande(id_demande) {
-            if (confirm('Êtes-vous sûr de vouloir supprimer cette demande ?')) {
-                fetch("/demande/" + id_demande, {
-                    method: "DELETE",
-                    headers: {
-                        "Content-Type": "application/json"
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data);
-                    if (data.status === 'success') {
-                        alert(data.message);
-                        window.location.reload();
-                    }
-                })
-                .catch((error) => {
-                    console.log('Error:', error);
-                    alert("Erreur lors de la suppression de la demande");
-                });
-            }
+        function refuserDemande(id_demande) {
+            // window.location.href = "demandesDevenirAdmin/refuse/" + id_demande;
+            fetch("/demande/demandeDevenirRecruteur/refuse/" + id_demande, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.status === 'success') {
+                    alert(data.message);
+                    window.location.reload();
+                } else {
+                    alert(data.error);
+                    window.location.reload();
+                }
+            })
+            .catch((error) => {
+                console.error('Error: ', error);
+                alert("Erreur lors du refus de la demande");
+            });
+            
         }
-
-        function accepterDemande(id_demande) {
-            // TODO: implementer la logique pour accepter une demande
-        }
-
 
     </script>
 

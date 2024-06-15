@@ -6,12 +6,12 @@ var demandeModel =require("../model/demande");
 
 // Demandes d'ajout d'une organisation
 
-// GET route for /demande/demandesAjoutOrg
-router.get('/demandesAjoutOrg', function(req, res) {
+// GET route for /demandedemandeAjoutOrg
+router.get('/demandeAjoutOrg', function(req, res) {
     try {
         demandeModel.readallDemandeAjoutOrg(function(result) {
             if (result) {
-                console.log("Lecture des demandes d'ajout d'organisation effectuee. " + result + " - (GET /demande/demandesAjoutOrg)");
+                console.log("Lecture des demandes d'ajout d'organisation effectuee. " + result + " - (GET /demande/demandeAjoutOrg)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -19,7 +19,7 @@ router.get('/demandesAjoutOrg', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation. - (GET /demande/demandesAjoutOrg)");
+                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation. - (GET /demande/demandeAjoutOrg)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -28,7 +28,7 @@ router.get('/demandesAjoutOrg', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes d\'ajout d\'organisation: " + error + ". - (GET /demande/demandesAjoutOrg)");
+        console.log("Echec de la lecture des demandes d\'ajout d\'organisation: " + error + ". - (GET /demande/demandeAjoutOrg)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes d\'ajout d\'organisation.',
@@ -37,14 +37,14 @@ router.get('/demandesAjoutOrg', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesAjoutOrg/:id
-router.get('/demandesAjoutOrg/:id', function(req, res) {
+// GET route for /demandedemandeAjoutOrg/:id
+router.get('/demandeAjoutOrg/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.readDemandeAjoutOrg(id_demande, function(result) {
             if (result) {
-                console.log("Lecture de la demande d'ajout d'organisation effectuee. " + result + " - (GET /demande/demandesAjoutOrg/:id)");
+                console.log("Lecture de la demande d'ajout d'organisation effectuee. " + result + " - (GET /demande/demandeAjoutOrg/:id)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -52,7 +52,7 @@ router.get('/demandesAjoutOrg/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture de la demande d'ajout d'organisation. - (GET /demande/demandesAjoutOrg/:id)");
+                console.log("Erreur lors de la lecture de la demande d'ajout d'organisation. - (GET /demande/demandeAjoutOrg/:id)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -61,7 +61,7 @@ router.get('/demandesAjoutOrg/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture de la demande d\'ajout d\'organisation: " + error + " - (GET /demande/demandesAjoutOrg/:id)");
+        console.log("Echec de la lecture de la demande d\'ajout d\'organisation: " + error + " - (GET /demande/demandeAjoutOrg/:id)");
         
         res.status(500).json({
             error: 'Echec de la lecture de la demande d\'ajout d\'organisation.',
@@ -70,14 +70,12 @@ router.get('/demandesAjoutOrg/:id', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesAjoutOrg/utilisateur/:id
-router.get('/demandesAjoutOrg/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
+// GET route for /demande/demandeAjoutOrg/pending
+router.get('/demandeAjoutOrg/pending', function(req, res) {
     try {
-        demandeModel.readallDemandeAjoutOrgForUtilisateur(id_utilisateur, function(result) {
+        demandeModel.readallDemandeAjoutOrgPending(function(result) {
             if (result) {
-                console.log("Lecture des demandes d'ajout d'organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandesAjoutOrg/utilisateur/:id)");
+                console.log("Lecture des demandes d'ajout d'organisation en attente effectuee. " + result + " - (GET /demande/demandeAjoutOrg/pending)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -85,7 +83,39 @@ router.get('/demandesAjoutOrg/utilisateur/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation pour un utilisateur. - (GET /demande/demandesAjoutOrg/utilisateur/:id)");
+                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation en attente. - (GET /demande/demandeAjoutOrg/pending)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+
+    } catch (error) {
+        console.log("Echec de la lecture des demandes d'ajout d'organisation en attente: " + error + ". - (GET /demande/demandeAjoutOrg/pending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes d\'ajout d\'organisation en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demandedemandeAjoutOrg/notpending
+router.get('/demandeAjoutOrg/notpending', function(req, res) {
+    try {
+        demandeModel.readallDemandeAjoutOrgNotPending(function(result) {
+            if (result) {
+                console.log("Lecture des demandes d'ajout d'organisation non en attente effectuee. " + result + " - (GET /demande/demandeAjoutOrg/notpending)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation non en attente. - (GET /demande/demandeAjoutOrg/notpending)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -94,7 +124,40 @@ router.get('/demandesAjoutOrg/utilisateur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes d'ajout d'organisation pour un utilisateur: " + error + " - (GET /demande/demandesAjoutOrg/utilisateur/:id)");
+        console.log("Echec de la lecture des demandes d'ajout d'organisation non en attente: " + error + ". - (GET /demande/demandeAjoutOrg/notpending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes d\'ajout d\'organisation non en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demandedemandeAjoutOrg/utilisateur/:id
+router.get('/demandeAjoutOrg/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeAjoutOrgForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes d'ajout d'organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandeAjoutOrg/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes d'ajout d'organisation pour un utilisateur. - (GET /demande/demandeAjoutOrg/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes d'ajout d'organisation pour un utilisateur: " + error + " - (GET /demande/demandeAjoutOrg/utilisateur/:id)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes d\'ajout d\'organisation pour un utilisateur.',
@@ -105,20 +168,20 @@ router.get('/demandesAjoutOrg/utilisateur/:id', function(req, res) {
 
 
 // Accepter une demande d'ajout d'organisation
-router.get('/demandesAjoutOrg/accept/:id', function(req, res) {
+router.get('/demandeAjoutOrg/accept/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.acceptDemandeAjoutOrg(id_demande, function(success) {
             if (success) {
-                console.log("Acceptation de la demande d'ajout d'organisation effectuee. - (GET /demande/demandesAjoutOrg/accepter/:id)");
+                console.log("Acceptation de la demande d'ajout d'organisation effectuee. - (GET /demande/demandeAjoutOrg/accepter/:id)");
 
                 res.status(200).json({
                     message: "Demande acceptee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'acceptation de la demande d'ajout d'organisation. - (GET /demande/demandesAjoutOrg/accepter/:id)");
+                console.log("Echec de l'acceptation de la demande d'ajout d'organisation. - (GET /demande/demandeoutOrg/accepter/:id)");
 
                 res.status(500).json({
                     error: "Echec de l'acceptation de la demande.",
@@ -127,7 +190,7 @@ router.get('/demandesAjoutOrg/accept/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'acceptation de la demande d'ajout d'organisation: " + error + ". - (GET /demande/demandesAjoutOrg/accepter/:id)");
+        console.log("Echec de l'acceptation de la demande d'ajout d'organisation: " + error + ". - (GET /demande/demandeAjoutOrg/accepter/:id)");
 
         res.status(500).json({
             error: "Echec de l'acceptation de la demande.",
@@ -137,20 +200,20 @@ router.get('/demandesAjoutOrg/accept/:id', function(req, res) {
 });
 
 // Refuser une demande d'ajout d'organisation
-router.get('/demandesAjoutOrg/refuse/:id', function(req, res) {
+router.get('/demandeAjoutOrg/refuse/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.refuseDemandeAjoutOrg(id_demande, function(success) {
             if (success) {
-                console.log("Refus de la demande d'ajout d'organisation effectuee. - (GET /demande/demandesAjoutOrg/refuser/:id)");
+                console.log("Refus de la demande d'ajout d'organisation effectuee. - (GET /demande/demandeAjoutOrg/refuser/:id)");
 
                 res.status(200).json({
                     message: "Demande refusee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec du refus de la demande d'ajout d'organisation. - (GET /demande/demandesAjoutOrg/refuser/:id)");
+                console.log("Echec du refus de la demande d'ajout d'organisation. - (GET /demande/demandeAjoutOrg/refuser/:id)");
 
                 res.status(500).json({
                     error: "Echec du refus de la demande.",
@@ -159,7 +222,7 @@ router.get('/demandesAjoutOrg/refuse/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec du refus de la demande d'ajout d'organisation: " + error + ". - (GET /demande/demandesAjoutOrg/refuser/:id)");
+        console.log("Echec du refus de la demande d'ajout d'organisation: " + error + ". - (GET /demande/demandeAjoutOrg/refuser/:id)");
 
         res.status(500).json({
             error: "Echec du refus de la demande.",
@@ -171,8 +234,8 @@ router.get('/demandesAjoutOrg/refuse/:id', function(req, res) {
 
 
 
-// POST route for /demande/demandesAjoutOrg
-router.post('/demandesAjoutOrg', function(req, res) {
+// POST route for /demande/demandeAjoutOrg
+router.post('/demandeOrg', function(req, res) {
     const id_utilisateur = req.session.user.id;
     const id_organisation = req.body.id_organisation;
     const nom_org = req.body.nom_org;
@@ -182,23 +245,23 @@ router.post('/demandesAjoutOrg', function(req, res) {
     try {
         demandeModel.createDemandeAjoutOrg(id_utilisateur, id_organisation, nom_org, siege_social, type_assos, function(success) {
             if (success) {
-                console.log("Demande d'ajout d'organisation ajoutee avec succes. - (POST /demande/demandesAjoutOrg)");
+                console.log("Demande d'ajout d'organisation ajoutee avec succes. - (POST /demande/demandeAjoutOrg)");
 
                 res.status(201).json({
                     message: "Demande ajoutee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'ajout de la demande d'ajout d'organisation. - (POST /demande/demandesAjoutOrg)");
+                console.log("Echec de l'ajout de la demande d'ajout d'organisation. - (POST /demande/demandeAjoutOrg)");
 
                 res.status(500).json({
-                    error: "Echec de l'ajout de la demande.- (POST /demande/demandesAjoutOrg)",
+                    error: "Echec de l'ajout de la demande.- (POST /demande/demandeAjoutOrg)",
                     status: 'error',
                 });
             }
         });
     } catch (error) {
-        console.log("Echec de l'ajout de la demande: " + error + ". - (POST /demande/demandesAjoutOrg)");
+        console.log("Echec de l'ajout de la demande: " + error + ". - (POST /demande/demandeAjoutOrg)");
 
         res.status(500).json({
             error: "Echec de l'ajout de la demande.",
@@ -207,8 +270,8 @@ router.post('/demandesAjoutOrg', function(req, res) {
     }
 });
 
-// PUT route for /demande/demandesAjoutOrg/:id
-router.put('/demandesAjoutOrg/:id', function(req, res) {
+// PUT route for /demande/demandeAjoutOrg/:id
+router.put('/demandeAjoutOrg/:id', function(req, res) {
     const id_demande = req.params.id;
     const id_utilisateur = req.session.user.id;
     const id_organisation = req.body.id_organisation;
@@ -219,14 +282,14 @@ router.put('/demandesAjoutOrg/:id', function(req, res) {
     try {
         demandeModel.updateDemandeAjoutOrg(id_demande, id_utilisateur, id_organisation, nom_org, siege_social, type_assos, function(success) {
             if (success) {
-                console.log("Modification de la demande d'ajout d'organisation effectuee. - (PUT /demande/demandesAjoutOrg/:id)");
+                console.log("Modification de la demande d'ajout d'organisation effectuee. - (PUT /demande/demandeAjoutOrg/:id)");
 
                 res.status(200).json({
                     message: "Demande modifiee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la modification de la demande d'ajout d'organisation. - (PUT /demande/demandesAjoutOrg/:id)");
+                console.log("Echec de la modification de la demande d'ajout d'organisation. - (PUT /demande/demandeAjoutOrg/:id)");
 
                 res.status(500).json({
                     error: "Echec de la modification de la demande.",
@@ -235,7 +298,7 @@ router.put('/demandesAjoutOrg/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la modification de la demande: " + error + ". - (PUT /demande/demandesAjoutOrg/:id)");
+        console.log("Echec de la modification de la demande: " + error + ". - (PUT /demande/demandeAjoutOrg/:id)");
 
         res.status(500).json({
             error: "Echec de la modification de la demande.",
@@ -245,21 +308,21 @@ router.put('/demandesAjoutOrg/:id', function(req, res) {
 });
 
 
-// DELETE route for /demande/demandesAjoutOrg/:id
-router.delete('/demandesAjoutOrg/:id', function(req, res) {
+// DELETE route for /demande/demandeAjoutOrg/:id
+router.delete('/demandeAjoutOrg/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.deleteDemandeAjoutOrg(id_demande, function(success) {
             if (success) {
-                console.log("Suppression de la demande d'ajout d'organisation effectuee. - (DELETE /demande/demandesAjoutOrg/:id)");
+                console.log("Suppression de la demande d'ajout d'organisation effectuee. - (DELETE /demande/demandeAjoutOrg/:id)");
 
                 res.status(200).json({
                     message: "Demande supprimee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la suppression de la demande d'ajout d'organisation. - (DELETE /demande/demandesAjoutOrg/:id)");
+                console.log("Echec de la suppression de la demande d'ajout d'organisation. - (DELETE /demande/demandeAjoutOrg/:id)");
 
                 res.status(500).json({
                     error: "Echec de la suppression de la demande.",
@@ -268,7 +331,7 @@ router.delete('/demandesAjoutOrg/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la suppression de la demande d'ajout d'organisation: " + error + ". - (DELETE /demande/demandesAjoutOrg/:id)");
+        console.log("Echec de la suppression de la demande d'ajout d'organisation: " + error + ". - (DELETE /demande/demandeoutOrg/:id)");
 
         res.status(500).json({
             error: "Echec de la suppression de la demande.",
@@ -281,12 +344,12 @@ router.delete('/demandesAjoutOrg/:id', function(req, res) {
 
 // Demandes de rejoindre une organisation
 
-// GET route for /demande/demandesRejoindreOrg
-router.get('/demandesRejoindreOrg', function(req, res) {
+// GET route for /demande/demandeRejoindreOrg
+router.get('/demandejoindreOrg', function(req, res) {
     try {
         demandeModel.readallDemandeJoindreOrg(function(result) {
             if (result) {
-                console.log("Lecture des demandes de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandesRejoindreOrg)");
+                console.log("Lecture des demandes de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandeRejoindreOrg)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -295,7 +358,7 @@ router.get('/demandesRejoindreOrg', function(req, res) {
                 });
             }
             else {
-                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation. - (GET /demande/demandesRejoindreOrg)");
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation. - (GET /demande/demandeeOrg)");
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
                     status: 'error',
@@ -303,7 +366,7 @@ router.get('/demandesRejoindreOrg', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes de rejoindre une organisation: " + error + " - (GET /demande/demandesRejoindreOrg)");
+        console.log("Echec de la lecture des demandes de rejoindre une organisation: " + error + " - (GET /demande/demandeRejoindreOrg)");
         
         res.status(500).json({
             error: 'Echec de la lecture des demandes de rejoindre une organisation.',
@@ -312,14 +375,14 @@ router.get('/demandesRejoindreOrg', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesRejoindreOrg/:id
-router.get('/demandesRejoindreOrg/:id', function(req, res) {
+// GET route for /demande/demandeRejoindreOrg/:id
+router.get('/demandeRejoindreOrg/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.readDemandeJoindreOrg(id_demande, function(result) {
             if (result) {
-                console.log("Lecture de la demande de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandesRejoindreOrg/:id)");
+                console.log("Lecture de la demande de rejoindre une organisation effectuee. " + result + " - (GET /demande/demandeRejoindreOrg/:id)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -327,7 +390,7 @@ router.get('/demandesRejoindreOrg/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture de la demande de rejoindre une organisation. - (GET /demande/demandesRejoindreOrg/:id)");
+                console.log("Erreur lors de la lecture de la demande de rejoindre une organisation. - (GET /demande/demandeRejoindreOrg/:id)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -336,7 +399,7 @@ router.get('/demandesRejoindreOrg/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture de la demande de rejoindre une organisation: " + error + " - (GET /demande/demandesRejoindreOrg/:id)");
+        console.log("Echec de la lecture de la demande de rejoindre une organisation: " + error + " - (GET /demande/demandeRejoindreOrg/:id)");
 
         res.status(500).json({
             error: 'Echec de la lecture de la demande de rejoindre une organisation.',
@@ -345,14 +408,12 @@ router.get('/demandesRejoindreOrg/:id', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesRejoindreOrg/utilisateur/:id
-router.get('/demandesRejoindreOrg/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
+// GET route for /demande/demandeRejoindreOrg/pending
+router.get('/demandeRejoindreOrg/pending', function(req, res) {
     try {
-        demandeModel.readallDemandeJoindreOrgForUtilisateur(id_utilisateur, function(result) {
+        demandeModel.readallDemandeJoindreOrgPending(function(result) {
             if (result) {
-                console.log("Lecture des demandes de rejoindre une organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandesRejoindreOrg/utilisateur/:id)");
+                console.log("Lecture des demandes de rejoindre une organisation en attente effectuee. " + result + " - (GET /demande/demandeRejoindreOrg/pending)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -360,7 +421,39 @@ router.get('/demandesRejoindreOrg/utilisateur/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation pour un utilisateur. - (GET /demande/demandesRejoindreOrg/utilisateur/:id)");
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation en attente. - (GET /demande/demandeRejoindreOrg/pending)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    }catch (error) {
+        console.log("Echec de la lecture des demandes de rejoindre une organisation en attente: " + error + ". - (GET /demande/demandeRejoindreOrg/pending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de rejoindre une organisation en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandeRejoindreOrg/notpending
+router.get('/demandeRejoindreOrg/notpending', function(req, res) {
+    try {
+        demandeModel.readallDemandeJoindreOrgNotPending(function(result) {
+            if (result) {
+                console.log("Lecture des demandes de rejoindre une organisation non en attente effectuee. " + result + " - (GET /demande/demandeRejoindreOrg/notpending)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            }
+            else {
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation non en attente. - (GET /demande/demandeRejoindreOrg/notpending)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -369,7 +462,40 @@ router.get('/demandesRejoindreOrg/utilisateur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes de rejoindre une organisation pour un utilisateur: " + error + " - (GET /demande/demandesRejoindreOrg/utilisateur/:id)");
+        console.log("Echec de la lecture des demandes de rejoindre une organisation non en attente: " + error + ". - (GET /demande/demandeRejoindreOrg/notpending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de rejoindre une organisation non en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandeRejoindreOrg/utilisateur/:id
+router.get('/demandeRejoindreOrg/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeJoindreOrgForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes de rejoindre une organisation pour un utilisateur effectuee. " + result + " - (GET /demande/demandeRejoindreOrg/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation pour un utilisateur. - (GET /demande/demandeRejoindreOrg/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de rejoindre une organisation pour un utilisateur: " + error + " - (GET /demande/demandeRejoindreOrg/utilisateur/:id)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes de rejoindre une organisation pour un utilisateur.',
@@ -380,20 +506,20 @@ router.get('/demandesRejoindreOrg/utilisateur/:id', function(req, res) {
 
 
 // Accepter une demande de rejoindre une organisation
-router.get('/demandesRejoindreOrg/accept/:id', function(req, res) {
+router.get('/demandeRejoindreOrg/accept/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.acceptDemandeJoindreOrg(id_demande, function(success) {
             if (success) {
-                console.log("Acceptation de la demande de rejoindre une organisation effectuee. - (GET /demande/demandesRejoindreOrg/accept/:id)");
+                console.log("Acceptation de la demande de rejoindre une organisation effectuee. - (GET /demande/demandeRejoindreOrg/accept/:id)");
 
                 res.status(200).json({
                     message: "Demande acceptee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'acceptation de la demande de rejoindre une organisation. - (GET /demande/demandesRejoindreOrg/accept/:id)");
+                console.log("Echec de l'acceptation de la demande de rejoindre une organisation. - (GET /demande/demandeRejoindreOrg/accept/:id)");
 
                 res.status(500).json({
                     error: "Echec de l'acceptation de la demande.",
@@ -402,7 +528,7 @@ router.get('/demandesRejoindreOrg/accept/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'acceptation de la demande de rejoindre une organisation: " + error + ". - (GET /demande/demandesRejoindreOrg/accept/:id)");
+        console.log("Echec de l'acceptation de la demande de rejoindre une organisation: " + error + ". - (GET /demande/demandeRejoindreOrg/accept/:id)");
 
         res.status(500).json({
             error: "Echec de l'acceptation de la demande.",
@@ -412,20 +538,20 @@ router.get('/demandesRejoindreOrg/accept/:id', function(req, res) {
 });
 
 // Refuser une demande de rejoindre une organisation
-router.get('/demandesRejoindreOrg/refuse/:id', function(req, res) {
+router.get('/demandeRejoindreOrg/refuse/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.refuseDemandeJoindreOrg(id_demande, function(success) {
             if (success) {
-                console.log("Refus de la demande de rejoindre une organisation effectuee. - (GET /demande/demandesRejoindreOrg/refuse/:id)");
+                console.log("Refus de la demande de rejoindre une organisation effectuee. - (GET /demande/demandeefuse/:id)");
 
                 res.status(200).json({
                     message: "Demande refusee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec du refus de la demande de rejoindre une organisation. - (GET /demande/demandesRejoindreOrg/refuse/:id)");
+                console.log("Echec du refus de la demande de rejoindre une organisation. - (GET /demande/demandeRejoindreOrg/refuse/:id)");
 
                 res.status(500).json({
                     error: "Echec du refus de la demande.",
@@ -434,7 +560,7 @@ router.get('/demandesRejoindreOrg/refuse/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec du refus de la demande de rejoindre une organisation: " + error + ". - (GET /demande/demandesRejoindreOrg/refuse/:id)");
+        console.log("Echec du refus de la demande de rejoindre une organisation: " + error + ". - (GET /demande/demandeRejoindreOrg/refuse/:id)");
 
         res.status(500).json({
             error: "Echec du refus de la demande.",
@@ -444,8 +570,8 @@ router.get('/demandesRejoindreOrg/refuse/:id', function(req, res) {
 });
 
 
-// POST route for /demande/demandesRejoindreOrg
-router.post('/demandesRejoindreOrg', function(req, res) {
+// POST route for /demande/demandeRejoindreOrg
+router.post('/demandeRejoindreOrg', function(req, res) {
     const id_utilisateur = req.session.user.id;
     const id_organisation = req.body.id_organisation;
     const nom_org = req.body.nom_org;
@@ -454,14 +580,14 @@ router.post('/demandesRejoindreOrg', function(req, res) {
     try {
         demandeModel.createDemandeJoindreOrg(id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
-                console.log("Demande de rejoindre une organisation ajoutee avec succes. - (POST /demande/demandesRejoindreOrg)");
+                console.log("Demande de rejoindre une organisation ajoutee avec succes. - (POST /demande/demandeRejoindreOrg)");
 
                 res.status(201).json({
                     message: "Demande ajoutee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'ajout de la demande de rejoindre une organisation. - (POST /demande/demandesRejoindreOrg)");
+                console.log("Echec de l'ajout de la demande de rejoindre une organisation. - (POST /demande/demandeRejoindreOrg)");
 
                 res.status(500).json({
                     error: "Echec de l'ajout de la demande de rejoindre une organisation.",
@@ -470,7 +596,7 @@ router.post('/demandesRejoindreOrg', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'ajout de la demande de rejoindre une organisation: " + error + ". - (POST /demande/demandesRejoindreOrg)");
+        console.log("Echec de l'ajout de la demande de rejoindre une organisation: " + error + ". - (POST /demande/demandeRejoindreOrg)");
 
         res.status(500).json({
             error: "Echec de l'ajout de la demande de rejoindre une organisation.",
@@ -481,8 +607,8 @@ router.post('/demandesRejoindreOrg', function(req, res) {
 
 
 
-// PUT route for /demande/demandesRejoindreOrg/:id
-router.put('/demandesRejoindreOrg/:id', function(req, res) {
+// PUT route for /demande/demandeRejoindreOrg/:id
+router.put('/demandeRejoindreOrg/:id', function(req, res) {
     const id_demande = req.params.id;
     const id_utilisateur = req.session.user.id;
     const id_organisation = req.body.id_organisation;
@@ -492,7 +618,7 @@ router.put('/demandesRejoindreOrg/:id', function(req, res) {
     try {
 
     } catch (error) {
-        console.log("Echec de la modification de la demande de rejoindre une organisation: " + error + ". - (PUT /demande/demandesRejoindreOrg/:id)");
+        console.log("Echec de la modification de la demande de rejoindre une organisation: " + error + ". - (PUT /demande/demandeRejoindreOrg/:id)");
 
         res.status(500).json({
             error: "Echec de la modification de la demande de rejoindre une organisation.",
@@ -502,21 +628,21 @@ router.put('/demandesRejoindreOrg/:id', function(req, res) {
     }
 });
 
-// DELETE route for /demande/demandesRejoindreOrg/:id
-router.delete('/demandesRejoindreOrg/:id', function(req, res) {
+// DELETE route for /demande/demandeRejoindreOrg/:id
+router.delete('/demandeRejoindreOrg/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try{
         demandeModel.deleteDemandeJoindreOrg(id_demande, function(success) {
             if (success) {
-                console.log("Suppression de la demande de rejoindre une organisation effectuee. - (DELETE /demande/demandesRejoindreOrg/:id)");
+                console.log("Suppression de la demande de rejoindre une organisation effectuee. - (DELETE /demande/demandeRejoindreOrg/:id)");
 
                 res.status(200).json({
                     message: "Demande supprimee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la suppression de la demande de rejoindre une organisation. - (DELETE /demande/demandesRejoindreOrg/:id)");
+                console.log("Echec de la suppression de la demande de rejoindre une organisation. - (DELETE /demande/demandeRejoindreOrg/:id)");
 
                 res.status(500).json({
                     error: "Echec de la suppression de la demande de rejoindre une organisation.",
@@ -525,7 +651,7 @@ router.delete('/demandesRejoindreOrg/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la suppression de la demande de rejoindre une organisation: " + error + ". - (DELETE /demande/demandesRejoindreOrg/:id)");
+        console.log("Echec de la suppression de la demande de rejoindre une organisation: " + error + ". - (DELETE /demande/demandeRejoindreOrg/:id)");
 
         res.status(500).json({
             error: "Echec de la suppression de la demande de rejoindre une organisation.",
@@ -539,13 +665,13 @@ router.delete('/demandesRejoindreOrg/:id', function(req, res) {
 
 // Demande Devenir Recruteur
 
-// GET route for /demande/demandesDevenirRecruteur
-router.get('/demandesDevenirRecruteur', function(req, res) {
+// GET route for /demande/demandeDevenirRecruteur
+router.get('/demandeDevenirRecruteur', function(req, res) {
 
     try {
         demandeModel.readallDemandeDevenirRecruteur(function(result) {
             if (result) {
-                console.log("Lecture des demandes de devenir recruteur effectuee. " + result + " - (GET /demande/demandesDevenirRecruteur)");
+                console.log("Lecture des demandes de devenir recruteur effectuee. " + result + " - (GET /demande/demandeDevenirRecruteur)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -553,7 +679,7 @@ router.get('/demandesDevenirRecruteur', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de devenir recruteur. - (GET /demande/demandesDevenirRecruteur)");
+                console.log("Erreur lors de la lecture des demandes de devenir recruteur. - (GET /demande/demandeDevenirRecruteur)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -562,7 +688,7 @@ router.get('/demandesDevenirRecruteur', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes de devenir recruteur: " + error + " - (GET /demande/demandesDevenirRecruteur)");
+        console.log("Echec de la lecture des demandes de devenir recruteur: " + error + " - (GET /demande/demandeDevenirRecruteur)");
         
         res.status(500).json({
             error: 'Echec de la lecture des demandes de devenir recruteur.',
@@ -571,14 +697,14 @@ router.get('/demandesDevenirRecruteur', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesDevenirRecruteur/:id
-router.get('/demandesDevenirRecruteur/:id', function(req, res) {
+// GET route for /demande/demandeDevenirRecruteur/:id
+router.get('/demandeDevenirRecruteur/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.readDemandeDevenirRecruteur(id_demande, function(result) {
             if (result) {
-                console.log("Lecture de la demande de devenir recruteur effectuee. " + result + " - (GET /demande/demandesDevenirRecruteur/:id)");
+                console.log("Lecture de la demande de devenir recruteur effectuee. " + result + " - (GET /demande/demandeenirRecruteur/:id)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -586,7 +712,7 @@ router.get('/demandesDevenirRecruteur/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture de la demande de devenir recruteur. - (GET /demande/demandesDevenirRecruteur/:id)");
+                console.log("Erreur lors de la lecture de la demande de devenir recruteur. - (GET /demande/demandeDevenirRecruteur/:id)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -595,7 +721,7 @@ router.get('/demandesDevenirRecruteur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture de la demande de devenir recruteur: " + error + " - (GET /demande/demandesDevenirRecruteur/:id)");
+        console.log("Echec de la lecture de la demande de devenir recruteur: " + error + " - (GET /demande/demandeDevenirRecruteur/:id)");
         
         res.status(500).json({
             error: 'Echec de la lecture de la demande de devenir recruteur.',
@@ -605,14 +731,12 @@ router.get('/demandesDevenirRecruteur/:id', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesDevenirRecruteur/utilisateur/:id
-router.get('/demandesDevenirRecruteur/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
+// GET route for /demande/demandeDevenirRecruteur/pending
+router.get('/demandeDevenirRecruteur/pending', function(req, res) {
     try {
-        demandeModel.readallDemandeDevenirRecruteurForUtilisateur(id_utilisateur, function(result) {
+        demandeModel.readallDemandeDevenirRecruteurPending(function(result) {
             if (result) {
-                console.log("Lecture des demandes de devenir recruteur pour un utilisateur effectuee. " + result + " - (GET /demande/demandesDevenirRecruteur/utilisateur/:id)");
+                console.log("Lecture des demandes de devenir recruteur en attente effectuee. " + result + " - (GET /demande/demandeDevenirRecruteur/pending)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -620,7 +744,39 @@ router.get('/demandesDevenirRecruteur/utilisateur/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de devenir recruteur pour un utilisateur. - (GET /demande/demandesDevenirRecruteur/utilisateur/:id)");
+                console.log("Erreur lors de la lecture des demandes de devenir recruteur en attente. - (GET /demande/demandeDevenirRecruteur/pending)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de devenir recruteur en attente: " + error + ". - (GET /demande/demandeDevenirRecruteur/pending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de devenir recruteur en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandeDevenirRecruteur/notpending
+router.get('/demandeDevenirRecruteur/notpending', function(req, res) {
+    try {
+        demandeModel.readallDemandeDevenirRecruteurNotPending(function(result) {
+            if (result) {
+                console.log("Lecture des demandes de devenir recruteur non en attente effectuee. " + result + " - (GET /demande/demandeDevenirRecruteur/notpending)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de devenir recruteur non en attente. - (GET /demande/demandeDevenirRecruteur/notpending)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -629,7 +785,40 @@ router.get('/demandesDevenirRecruteur/utilisateur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes de devenir recruteur pour un utilisateur: " + error + " - (GET /demande/demandesDevenirRecruteur/utilisateur/:id)");
+        console.log("Echec de la lecture des demandes de devenir recruteur non en attente: " + error + ". - (GET /demande/demandeDevenirRecruteur/notpending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de devenir recruteur non en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandeDevenirRecruteur/utilisateur/:id
+router.get('/demandeDevenirRecruteur/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeDevenirRecruteurForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes de devenir recruteur pour un utilisateur effectuee. " + result + " - (GET /demande/demandeDevenirRecruteur/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de devenir recruteur pour un utilisateur. - (GET /demande/demandeDevenirRecruteur/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de devenir recruteur pour un utilisateur: " + error + " - (GET /demande/demandeDevenirRecruteur/utilisateur/:id)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes de devenir recruteur pour un utilisateur.',
@@ -640,20 +829,20 @@ router.get('/demandesDevenirRecruteur/utilisateur/:id', function(req, res) {
 
 
 // Accepter une demande de devenir recruteur
-router.get('/demandesDevenirRecruteur/accept/:id', function(req, res) {
+router.get('/demandeDevenirRecruteur/accept/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.acceptDemandeDevenirRecruteur(id_demande, function(success) {
             if (success) {
-                console.log("Acceptation de la demande de devenir recruteur effectuee. - (GET /demande/demandesDevenirRecruteur/accept/:id)");
+                console.log("Acceptation de la demande de devenir recruteur effectuee. - (GET /demande/demandeDevenirRecruteur/accept/:id)");
 
                 res.status(200).json({
                     message: "Demande acceptee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'acceptation de la demande de devenir recruteur. - (GET /demande/demandesDevenirRecruteur/accept/:id)");
+                console.log("Echec de l'acceptation de la demande de devenir recruteur. - (GET /demande/demandeevenirRecruteur/accept/:id)");
 
                 res.status(500).json({
                     error: "Echec de l'acceptation de la demande.",
@@ -662,7 +851,7 @@ router.get('/demandesDevenirRecruteur/accept/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'acceptation de la demande de devenir recruteur: " + error + ". - (GET /demande/demandesDevenirRecruteur/accept/:id)");
+        console.log("Echec de l'acceptation de la demande de devenir recruteur: " + error + ". - (GET /demande/demandeDevenirRecruteur/accept/:id)");
 
         res.status(500).json({
             error: "Echec de l'acceptation de la demande.",
@@ -672,20 +861,20 @@ router.get('/demandesDevenirRecruteur/accept/:id', function(req, res) {
 });
 
 // Refuser une demande de devenir recruteur
-router.get('/demandesDevenirRecruteur/refuse/:id', function(req, res) {
+router.get('/demandeDevenirRecruteur/refuse/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.refuseDemandeDevenirRecruteur(id_demande, function(success) {
             if (success) {
-                console.log("Refus de la demande de devenir recruteur effectuee. - (GET /demande/demandesDevenirRecruteur/refuse/:id)");
+                console.log("Refus de la demande de devenir recruteur effectuee. - (GET /demande/demandeDevenirRecruteur/refuse/:id)");
 
                 res.status(200).json({
                     message: "Demande refusee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec du refus de la demande de devenir recruteur. - (GET /demande/demandesDevenirRecruteur/refuse/:id)");
+                console.log("Echec du refus de la demande de devenir recruteur. - (GET /demande/demandeirRecruteur/refuse/:id)");
 
                 res.status(500).json({
                     error: "Echec du refus de la demande.",
@@ -694,7 +883,7 @@ router.get('/demandesDevenirRecruteur/refuse/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec du refus de la demande de devenir recruteur: " + error + ". - (GET /demande/demandesDevenirRecruteur/refuse/:id)");
+        console.log("Echec du refus de la demande de devenir recruteur: " + error + ". - (GET /demande/demandeDevenirRecruteur/refuse/:id)");
 
         res.status(500).json({
             error: "Echec du refus de la demande.",
@@ -703,8 +892,8 @@ router.get('/demandesDevenirRecruteur/refuse/:id', function(req, res) {
     }
 });
 
-// POST route for /demande/demandesDevenirRecruteur
-router.post('/demandesDevenirRecruteur', function(req, res) {
+// POST route for /demande/demandeDevenirRecruteur
+router.post('/demandeDevenirRecruteur', function(req, res) {
     const id_utilisateur = req.session.user.id;
     const id_organisation = req.body.id_organisation;
     const nom_org = req.body.nom_org;
@@ -713,14 +902,14 @@ router.post('/demandesDevenirRecruteur', function(req, res) {
     try {
         demandeModel.createDemandeDevenirRecruteur(id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
-                console.log("Demande de devenir recruteur ajoutee avec succes. - (POST /demande/demandesDevenirRecruteur)");
+                console.log("Demande de devenir recruteur ajoutee avec succes. - (POST /demande/demandeDevenirRecruteur)");
 
                 res.status(201).json({
                     message: "Demande ajoutee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'ajout de la demande de devenir recruteur. - (POST /demande/demandesDevenirRecruteur)");
+                console.log("Echec de l'ajout de la demande de devenir recruteur. - (POST /demande/demandeDevenirRecruteur)");
 
                 res.status(500).json({
                     error: "Echec de l'ajout de la demande de devenir recruteur.",
@@ -729,7 +918,7 @@ router.post('/demandesDevenirRecruteur', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'ajout de la demande de devenir recruteur: " + error + ". - (POST /demande/demandesDevenirRecruteur)");
+        console.log("Echec de l'ajout de la demande de devenir recruteur: " + error + ". - (POST /demande/demandeDevenirRecruteur)");
 
         res.status(500).json({
             error: "Echec de l'ajout de la demande de devenir recruteur.",
@@ -738,8 +927,8 @@ router.post('/demandesDevenirRecruteur', function(req, res) {
     }
 });
 
-// PUT route for /demande/demandesDevenirRecruteur/:id
-router.put('/demandesDevenirRecruteur/:id', function(req, res) {
+// PUT route for /demande/demandeDevenirRecruteur/:id
+router.put('/demandeDevenirRecruteur/:id', function(req, res) {
     const id_demande = req.params.id;
     const id_utilisateur = req.session.user.id;
     const id_organisation = req.body.id_organisation;
@@ -749,14 +938,14 @@ router.put('/demandesDevenirRecruteur/:id', function(req, res) {
     try {
         demandeModel.updateDemandeDevenirRecruteur(id_demande, id_utilisateur, id_organisation, nom_org, raison, function(success) {
             if (success) {
-                console.log("Modification de la demande de devenir recruteur effectuee. - (PUT /demande/demandesDevenirRecruteur/:id)");
+                console.log("Modification de la demande de devenir recruteur effectuee. - (PUT /demande/demandeDevenirRecruteur/:id)");
 
                 res.status(200).json({
                     message: "Demande modifiee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la modification de la demande de devenir recruteur. - (PUT /demande/demandesDevenirRecruteur/:id)");
+                console.log("Echec de la modification de la demande de devenir recruteur. - (PUT /demande/demandeDevenirRecruteur/:id)");
 
                 res.status(500).json({
                     error: "Echec de la modification de la demande.",
@@ -765,7 +954,7 @@ router.put('/demandesDevenirRecruteur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la modification de la demande de devenir recruteur: " + error + ". - (PUT /demande/demandesDevenirRecruteur/:id)");
+        console.log("Echec de la modification de la demande de devenir recruteur: " + error + ". - (PUT /demande/demandeDevenirRecruteur/:id)");
 
         res.status(500).json({
             error: "Echec de la modification de la demande.",
@@ -774,21 +963,21 @@ router.put('/demandesDevenirRecruteur/:id', function(req, res) {
     }
 });
 
-// DELETE route for /demande/demandesDevenirRecruteur/:id
-router.delete('/demandesDevenirRecruteur/:id', function(req, res) {
+// DELETE route for /demande/demandeDevenirRecruteur/:id
+router.delete('/demandeDevenirRecruteur/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.deleteDemandeDevenirRecruteur(id_demande, function(success) {
             if (success) {
-                console.log("Suppression de la demande de devenir recruteur effectuee. - (DELETE /demande/demandesDevenirRecruteur/:id)");
+                console.log("Suppression de la demande de devenir recruteur effectuee. - (DELETE /demande/demandeDevenirRecruteur/:id)");
 
                 res.status(200).json({
                     message: "Demande supprimee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la suppression de la demande de devenir recruteur. - (DELETE /demande/demandesDevenirRecruteur/:id)");
+                console.log("Echec de la suppression de la demande de devenir recruteur. - (DELETE /demande/demandeDevenirRecruteur/:id)");
 
                 res.status(500).json({
                     error: "Echec de la suppression de la demande.",
@@ -797,7 +986,7 @@ router.delete('/demandesDevenirRecruteur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la suppression de la demande de devenir recruteur: " + error + ". - (DELETE /demande/demandesDevenirRecruteur/:id)");
+        console.log("Echec de la suppression de la demande de devenir recruteur: " + error + ". - (DELETE /demande/demandeDevenirRecruteur/:id)");
 
         res.status(500).json({
             error: "Echec de la suppression de la demande.",
@@ -811,13 +1000,13 @@ router.delete('/demandesDevenirRecruteur/:id', function(req, res) {
 
 // Demandes Devenir Admin
 
-// GET route for /demande/demandesDevenirAdmin
-router.get('/demandesDevenirAdmin', function(req, res) {
+// GET route for /demande/demandeDevenirAdmin
+router.get('/demandeDevenirAdmin', function(req, res) {
 
     try {
         demandeModel.readallDemandeDevenirAdmin(function(result) {
             if (result) {
-                console.log("Lecture des demandes de devenir admin effectuee. " + result + " - (GET /demande/demandesDevenirAdmin)");
+                console.log("Lecture des demandes de devenir admin effectuee. " + result + " - (GET /demande/demandeDevenirAdmin)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -825,7 +1014,7 @@ router.get('/demandesDevenirAdmin', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de devenir admin. - (GET /demande/demandesDevenirAdmin)");
+                console.log("Erreur lors de la lecture des demandes de devenir admin. - (GET /demande/demandeDevenirAdmin)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -834,7 +1023,7 @@ router.get('/demandesDevenirAdmin', function(req, res) {
             }
         }); 
     } catch (error) {
-        console.log("Echec de la lecture des demandes de devenir admin: " + error + " - (GET /demande/demandesDevenirAdmin)");
+        console.log("Echec de la lecture des demandes de devenir admin: " + error + " - (GET /demande/demandeDevenirAdmin)");
         
         res.status(500).json({
             error: 'Echec de la lecture des demandes de devenir admin.',
@@ -843,14 +1032,14 @@ router.get('/demandesDevenirAdmin', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesDevenirAdmin/:id
-router.get('/demandesDevenirAdmin/:id', function(req, res) {
+// GET route for /demande/demandeDevenirAdmin/:id
+router.get('/demandeDevenirAdmin/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.readDemandeDevenirAdmin(id_demande, function(result) {
             if (result) {
-                console.log("Lecture de la demande de devenir admin effectuee. " + result + " - (GET /demande/demandesDevenirAdmin/:id)");
+                console.log("Lecture de la demande de devenir admin effectuee. " + result + " - (GET /demande/demandeDevenirAdmin/:id)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -858,7 +1047,7 @@ router.get('/demandesDevenirAdmin/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture de la demande de devenir admin. - (GET /demande/demandesDevenirAdmin/:id)");
+                console.log("Erreur lors de la lecture de la demande de devenir admin. - (GET /demande/demandeDevenirAdmin/:id)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -867,7 +1056,7 @@ router.get('/demandesDevenirAdmin/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture de la demande de devenir admin: " + error + " - (GET /demande/demandesDevenirAdmin/:id)");
+        console.log("Echec de la lecture de la demande de devenir admin: " + error + " - (GET /demande/demandeDevenirAdmin/:id)");
         
         res.status(500).json({
             error: 'Echec de la lecture de la demande de devenir admin.',
@@ -876,14 +1065,12 @@ router.get('/demandesDevenirAdmin/:id', function(req, res) {
     }
 });
 
-// GET route for /demande/demandesDevenirAdmin/utilisateur/:id
-router.get('/demandesDevenirAdmin/utilisateur/:id', function(req, res) {
-    const id_utilisateur = req.params.id;
-
+// GET route for /demande/demandeDevenirAdmin/pending
+router.get('/demandeDevenirAdmin/pending', function(req, res) {
     try {
-        demandeModel.readallDemandeDevenirAdminForUtilisateur(id_utilisateur, function(result) {
+        demandeModel.readallDemandeDevenirAdminPending(function(result) {
             if (result) {
-                console.log("Lecture des demandes de devenir admin pour un utilisateur effectuee. " + result + " - (GET /demande/demandesDevenirAdmin/utilisateur/:id)");
+                console.log("Lecture des demandes de devenir admin en attente effectuee. " + result + " - (GET /demande/demandeDevenirAdmin/pending)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -891,7 +1078,7 @@ router.get('/demandesDevenirAdmin/utilisateur/:id', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de devenir admin pour un utilisateur. - (GET /demande/demandesDevenirAdmin/utilisateur/:id)");
+                console.log("Erreur lors de la lecture des demandes de devenir admin en attente. - (GET /demande/demandeDevenirAdmin/pending)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -900,7 +1087,71 @@ router.get('/demandesDevenirAdmin/utilisateur/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes de devenir admin pour un utilisateur: " + error + " - (GET /demande/demandesDevenirAdmin/utilisateur/:id)");
+        console.log("Echec de la lecture des demandes de devenir admin en attente: " + error + ". - (GET /demande/demandeDevenirAdmin/pending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de devenir admin en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandeDevenirAdmin/notpending
+router.get('/demandeDevenirAdmin/notpending', function(req, res) {
+    try {
+        demandeModel.readallDemandeDevenirAdminNotPending(function(result) {
+            if (result) {
+                console.log("Lecture des demandes de devenir admin non en attente effectuee. " + result + " - (GET /demande/demandeDevenirAdmin/notpending)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de devenir admin non en attente. - (GET /demande/demandeDevenirAdmin/notpending)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de devenir admin non en attente: " + error + ". - (GET /demande/demandeDevenirAdmin/notpending)");
+
+        res.status(500).json({
+            error: 'Echec de la lecture des demandes de devenir admin non en attente.',
+            status: 'error',
+        });
+    }
+});
+
+// GET route for /demande/demandeDevenirAdmin/utilisateur/:id
+router.get('/demandeDevenirAdmin/utilisateur/:id', function(req, res) {
+    const id_utilisateur = req.params.id;
+
+    try {
+        demandeModel.readallDemandeDevenirAdminForUtilisateur(id_utilisateur, function(result) {
+            if (result) {
+                console.log("Lecture des demandes de devenir admin pour un utilisateur effectuee. " + result + " - (GET /demande/demandeDevenirAdmin/utilisateur/:id)");
+
+                res.render('demande', { // TODO: setup the right view
+                    title: 'Liste des demandes',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Erreur lors de la lecture des demandes de devenir admin pour un utilisateur. - (GET /demande/demandeDevenirAdmin/utilisateur/:id)");
+
+                res.status(404).json({
+                    error: 'Aucune demande trouvee.',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes de devenir admin pour un utilisateur: " + error + " - (GET /demande/demandeDevenirAdmin/utilisateur/:id)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes de devenir admin pour un utilisateur.',
@@ -910,20 +1161,20 @@ router.get('/demandesDevenirAdmin/utilisateur/:id', function(req, res) {
 });
 
 // Accepter une demande de devenir admin
-router.get('/demandesDevenirAdmin/accept/:id', function(req, res) {
+router.get('/demandeDevenirAdmin/accept/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.acceptDemandeDevenirAdmin(id_demande, function(success) {
             if (success) {
-                console.log("Acceptation de la demande de devenir admin effectuee. - (GET /demande/demandesDevenirAdmin/accept/:id)");
+                console.log("Acceptation de la demande de devenir admin effectuee. - (GET /demande/demandeDevenirAdmin/accept/:id)");
 
                 res.status(200).json({
                     message: "Demande acceptee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'acceptation de la demande de devenir admin. - (GET /demande/demandesDevenirAdmin/accept/:id)");
+                console.log("Echec de l'acceptation de la demande de devenir admin. - (GET /demande/demandeDevenirAdmin/accept/:id)");
 
                 res.status(500).json({
                     error: "Echec de l'acceptation de la demande.",
@@ -932,7 +1183,7 @@ router.get('/demandesDevenirAdmin/accept/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'acceptation de la demande de devenir admin: " + error + ". - (GET /demande/demandesDevenirAdmin/accept/:id)");
+        console.log("Echec de l'acceptation de la demande de devenir admin: " + error + ". - (GET /demande/demandeDevenirAdmin/accept/:id)");
 
         res.status(500).json({
             error: "Echec de l'acceptation de la demande.",
@@ -943,20 +1194,20 @@ router.get('/demandesDevenirAdmin/accept/:id', function(req, res) {
 
 
 // Refuser une demande de devenir admin
-router.get('/demandesDevenirAdmin/refuse/:id', function(req, res) {
+router.get('/demandeDevenirAdmin/refuse/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.refuseDemandeDevenirAdmin(id_demande, function(success) {
             if (success) {
-                console.log("Refus de la demande de devenir admin effectuee. - (GET /demande/demandesDevenirAdmin/refuse/:id)");
+                console.log("Refus de la demande de devenir admin effectuee. - (GET /demande/demandeDevenirAdmin/refuse/:id)");
 
                 res.status(200).json({
                     message: "Demande refusee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec du refus de la demande de devenir admin. - (GET /demande/demandesDevenirAdmin/refuse/:id)");
+                console.log("Echec du refus de la demande de devenir admin. - (GET /demande/demandeDevenirAdmin/refuse/:id)");
 
                 res.status(500).json({
                     error: "Echec du refus de la demande.",
@@ -965,7 +1216,7 @@ router.get('/demandesDevenirAdmin/refuse/:id', function(req, res) {
             }
         });
     } catch (error) { 
-        console.log("Echec du refus de la demande de devenir admin: " + error + ". - (GET /demande/demandesDevenirAdmin/refuse/:id)");
+        console.log("Echec du refus de la demande de devenir admin: " + error + ". - (GET /demande/demandeDevenirAdmin/refuse/:id)");
 
         res.status(500).json({
             error: "Echec du refus de la demande.",
@@ -974,22 +1225,22 @@ router.get('/demandesDevenirAdmin/refuse/:id', function(req, res) {
     }
 });
 
-// POST route for /demande/demandesDevenirAdmin
-router.post('/demandesDevenirAdmin', function(req, res) {
+// POST route for /demande/demandeDevenirAdmin
+router.post('/demandeDevenirAdmin', function(req, res) {
     const id_utilisateur = req.session.user.id;
     const raison = req.body.raison;
 
     try {
         demandeModel.createDemandeDevenirAdmin(id_utilisateur, raison, function(success) {
             if (success) {
-                console.log("Demande de devenir admin ajoutee avec succes. - (POST /demande/demandesDevenirAdmin)");
+                console.log("Demande de devenir admin ajoutee avec succes. - (POST /demande/demandeDevenirAdmin)");
 
                 res.status(201).json({
                     message: "Demande ajoutee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de l'ajout de la demande de devenir admin. - (POST /demande/demandesDevenirAdmin)");
+                console.log("Echec de l'ajout de la demande de devenir admin. - (POST /demande/demandeDevenirAdmin)");
 
                 res.status(500).json({
                     error: "Echec de l'ajout de la demande de devenir admin.",
@@ -998,7 +1249,7 @@ router.post('/demandesDevenirAdmin', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de l'ajout de la demande de devenir admin: " + error + ". - (POST /demande/demandesDevenirAdmin)");
+        console.log("Echec de l'ajout de la demande de devenir admin: " + error + ". - (POST /demande/demandeDevenirAdmin)");
 
         res.status(500).json({
             error: "Echec de l'ajout de la demande de devenir admin.",
@@ -1007,8 +1258,8 @@ router.post('/demandesDevenirAdmin', function(req, res) {
     }
 });
 
-// PUT route for /demande/demandesDevenirAdmin/:id
-router.put('/demandesDevenirAdmin/:id', function(req, res) {
+// PUT route for /demande/demandeDevenirAdmin/:id
+router.put('/demandeDevenirAdmin/:id', function(req, res) {
     const id_demande = req.params.id;
     const id_utilisateur = req.session.user.id;
     const raison = req.body.raison;
@@ -1016,14 +1267,14 @@ router.put('/demandesDevenirAdmin/:id', function(req, res) {
     try {
         demandeModel.updateDemandeDevenirAdmin(id_demande, id_utilisateur, raison, function(success) {
             if (success) {
-                console.log("Modification de la demande de devenir admin effectuee. - (PUT /demande/demandesDevenirAdmin/:id)");
+                console.log("Modification de la demande de devenir admin effectuee. - (PUT /demande/demandeDevenirAdmin/:id)");
 
                 res.status(200).json({
                     message: "Demande modifiee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la modification de la demande de devenir admin. - (PUT /demande/demandesDevenirAdmin/:id)");
+                console.log("Echec de la modification de la demande de devenir admin. - (PUT /demande/demandeDevenirAdmin/:id)");
 
                 res.status(500).json({
                     error: "Echec de la modification de la demande.",
@@ -1033,7 +1284,7 @@ router.put('/demandesDevenirAdmin/:id', function(req, res) {
         });
         
     } catch (error) {
-        console.log("Echec de la modification de la demande de devenir admin: " + error + ". - (PUT /demande/demandesDevenirAdmin/:id)");
+        console.log("Echec de la modification de la demande de devenir admin: " + error + ". - (PUT /demande/demandeDevenirAdmin/:id)");
 
         res.status(500).json({
             error: "Echec de la modification de la demande.",
@@ -1042,21 +1293,21 @@ router.put('/demandesDevenirAdmin/:id', function(req, res) {
     }
 });
 
-// DELETE route for /demande/demandesDevenirAdmin/:id
-router.delete('/demandesDevenirAdmin/:id', function(req, res) {
+// DELETE route for /demande/demandeDevenirAdmin/:id
+router.delete('/demandeDevenirAdmin/:id', function(req, res) {
     const id_demande = req.params.id;
 
     try {
         demandeModel.deleteDemandeDevenirAdmin(id_demande, function(success) {
             if (success) {
-                console.log("Suppression de la demande de devenir admin effectuee. - (DELETE /demande/demandesDevenirAdmin/:id)");
+                console.log("Suppression de la demande de devenir admin effectuee. - (DELETE /demande/demandeDevenirAdmin/:id)");
 
                 res.status(200).json({
                     message: "Demande supprimee avec succes.",
                     status: 'success',
                 });
             } else {
-                console.log("Echec de la suppression de la demande de devenir admin. - (DELETE /demande/demandesDevenirAdmin/:id)");
+                console.log("Echec de la suppression de la demande de devenir admin. - (DELETE /demande/demandeDevenirAdmin/:id)");
 
                 res.status(500).json({
                     error: "Echec de la suppression de la demande.",
@@ -1065,7 +1316,7 @@ router.delete('/demandesDevenirAdmin/:id', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la suppression de la demande de devenir admin: " + error + ". - (DELETE /demande/demandesDevenirAdmin/:id)");
+        console.log("Echec de la suppression de la demande de devenir admin: " + error + ". - (DELETE /demande/demandeDevenirAdmin/:id)");
 
         res.status(500).json({
             error: "Echec de la suppression de la demande.",

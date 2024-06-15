@@ -253,6 +253,48 @@ module.exports = {
         });
     },
 
+    readallDemandeAjoutOrgPending: function (callback) {
+        // recuperer toutes les demandes d'ajout d'organisations en attente depuis la BD
+        const DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_ajout_org WHERE statut_demande= ?";
+
+        db.query(sql_query, [DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeAjoutOrgPending) de demande d'ajout d'organisation en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes d'ajout d'organisations en attente trouvees. - (readallDemandeAjoutOrgPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande d'ajout d'organisation en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeAjoutOrgPending)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandeAjoutOrgNotPending: function (callback) {
+        // recuperer toutes les demandes d'ajout d'organisations non en attente depuis la BD
+        const NOT_DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_ajout_org WHERE statut_demande != ?";
+
+        db.query(sql_query, [NOT_DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeAjoutOrgNotPending) de demande d'ajout d'organisation non en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes d'ajout d'organisations non en attente trouvees. - (readallDemandeAjoutOrgNotPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande d'ajout d'organisation non en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeAjoutOrgNotPending)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
     readallDemandeAjoutOrgForUtilisateur: function(id_utilisateur, callback) {
         // recuperer toutes les demandes d'ajout d'organisations pour un utilisateur depuis la BD
         let sql_query = "SELECT * FROM demande_ajout_org WHERE id_utilisateur= ?";
@@ -455,6 +497,48 @@ module.exports = {
                     callback(result);
                 } else {
                     console.log("Erreur lors de la lecture de demande de joindre une organisation: aucune demande trouvee / echec de la requete SQL. - (readallDemandeJoindreOrg)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandeJoindreOrgPending: function (callback) {
+        // recuperer toutes les demandes de joindre une organisation en attente depuis la BD
+        const DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_joindre_org WHERE statut_demande= ?";
+
+        db.query(sql_query, [DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeJoindreOrgPending) de demande de joindre une organisation en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes de joindre une organisation en attente trouvees. - (readallDemandeJoindreOrgPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande de joindre une organisation en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeJoindreOrgPending)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandeJoindreOrgNotPending: function (callback) {
+        // recuperer toutes les demandes de joindre une organisation non en attente depuis la BD
+        const NOT_DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_joindre_org WHERE statut_demande != ?";
+
+        db.query(sql_query, [NOT_DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeJoindreOrgNotPending) de demande de joindre une organisation non en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes de joindre une organisation non en attente trouvees. - (readallDemandeJoindreOrgNotPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande de joindre une organisation non en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeJoindreOrgNotPending)");
                     callback(null);
                 }
             }
@@ -671,6 +755,48 @@ module.exports = {
         });
     },
 
+    readallDemandeDevenirAdminPending: function (callback) {
+        // recuperer toutes les demandes de devenir admin en attente depuis la BD
+        const DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_devenir_admin WHERE statut_demande= ?";
+
+        db.query(sql_query, [DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeDevenirAdminPending) de demande de devenir admin en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes de devenir admin en attente trouvees. - (readallDemandeDevenirAdminPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande de devenir admin en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirAdminPending)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandeDevenirAdminNotPending: function (callback) {
+        // recuperer toutes les demandes de devenir admin non en attente depuis la BD
+        const NOT_DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_devenir_admin WHERE statut_demande != ?";
+
+        db.query(sql_query, [NOT_DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeDevenirAdminNotPending) de demande de devenir admin non en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes de devenir admin non en attente trouvees. - (readallDemandeDevenirAdminNotPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande de devenir admin non en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirAdminNotPending)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
     readallDemandeDevenirAdminForUtilisateur: function(id_utilisateur, callback) {
         // recuperer toutes les demandes de devenir admin pour un utilisateur depuis la BD
         let sql_query = "SELECT * FROM demande_devenir_admin WHERE id_utilisateur= ?";
@@ -876,6 +1002,48 @@ module.exports = {
                     callback(result);
                 } else {
                     console.log("Erreur lors de la lecture de demande de devenir recruteur: aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirRecruteur)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandeDevenirRecruteurPending: function (callback) {
+        // recuperer toutes les demandes de devenir recruteur en attente depuis la BD
+        const DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_devenir_recruteur WHERE statut_demande= ?";
+
+        db.query(sql_query, [DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeDevenirRecruteurPending) de demande de devenir recruteur en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes de devenir recruteur en attente trouvees. - (readallDemandeDevenirRecruteurPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande de devenir recruteur en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirRecruteurPending)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
+    readallDemandeDevenirRecruteurNotPending: function (callback) {
+        // recuperer toutes les demandes de devenir recruteur non en attente depuis la BD
+        const NOT_DESIRED_STATUT_DEMANDE = "En attente";
+        let sql_query = "SELECT * FROM demande_devenir_recruteur WHERE statut_demande != ?";
+
+        db.query(sql_query, [NOT_DESIRED_STATUT_DEMANDE], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallDemandeDevenirRecruteurNotPending) de demande de devenir recruteur non en attente." + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("demandes de devenir recruteur non en attente trouvees. - (readallDemandeDevenirRecruteurNotPending)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture de demande de devenir recruteur non en attente: aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirRecruteurNotPending)");
                     callback(null);
                 }
             }
