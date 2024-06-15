@@ -62,6 +62,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+// Gestion de la session
+const session_expiration_time = 1000 * 60 * 60 * 24; // 24 heures
+app.use(sessionFonctions.init());
+app.use(flash());
+
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
