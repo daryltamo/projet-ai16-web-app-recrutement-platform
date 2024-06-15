@@ -86,9 +86,9 @@ app.use(sessions({
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
   const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
-  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat"]; //list des urls candidat
-  const recruteurPaths = ["/recruteur/accueilRecruteur"]; //list des urls recruteur
-  const administrateurPaths = ["/admin/accueilAdmin"]; //list des urls recruteur
+  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirRecruteur", "/candidat/listeOffres"]; //list des urls candidat
+  const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste"]; //list des urls recruteur
+  const administrateurPaths = ["/admin/accueilAdmin", "/admin/monCompteAdmin", "/admin/gestionOrganisations", "/admin/gestionRecruteurs", "/admin/gestionUtilisateurs", "/admin/listeDemandesAjoutOrg", "/admin/listeDemandesRejoindreOrg", "/admin/listeOrganisations"]; //list des urls recruteur
 
 
   console.log(req.path)
