@@ -161,29 +161,29 @@ router.post('/addUser', function(req, res, next) {
 		});
 	}
 
-	// try {
-    userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
-        if (success) {
-            console.log("Utilisateur ajoute correctement. - (/users/addUser)");
+	try {
+        userModel.create(email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, function(success) {
+            if (success) {
+                console.log("Utilisateur ajoute correctement. - (/users/addUser)");
 
-            res.status(200).json({
-                status: 'success',
-            });
-        } else {
-            console.log("Echec d'ajout de l'utilisateur");
+                res.status(200).json({
+                    status: 'success',
+                });
+            } else {
+                console.log("Echec d'ajout de l'utilisateur");
 
-            res.status(401).json({
-                status: 'email',
-            });
-        }
-    });
-	// } catch (error) {
-	// 	console.log("Echec d'ajout de l'utilisateur: " + error+  ". - (/users/addUser)");
+                res.status(401).json({
+                    status: 'email',
+                });
+            }
+        });
+	} catch (error) {
+		console.log("Echec d'ajout de l'utilisateur: " + error+  ". - (/users/addUser)");
 
-    //     res.status(500).json({
-	// 		status: 'error',
-	// 	});
-	// }
+        res.status(500).json({
+			status: 'error',
+		});
+	}
 
 });
 
@@ -226,15 +226,15 @@ router.put('/', function(req, res, next) {
     }
 });
 
-// Route to make a user an admin
-router.put('/rendreAdmin/:email', async (req, res) => {
+// Route to make a user a recruiter
+router.put('/rendreRecruteur/:email', async (req, res) => {
     const email = req.params.email;
-    const NEEDED_USER_TYPE = "Administrateur";
+    const NEEDED_USER_TYPE = "Recruteur";
     try {
         userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
             if (success) {
                 res.status(200).send({
-                    message: "Utilisateur promu admin avec succès.",
+                    message: "Utilisateur promu recruteur avec succès.",
                     status: 'success'
                 });
             } else {
@@ -252,15 +252,15 @@ router.put('/rendreAdmin/:email', async (req, res) => {
     }
 });
 
-// Route to make a user a recruiter
-router.put('/rendreRecruteur/:email', async (req, res) => {
+// Route to make a user an admin
+router.put('/rendreAdmin/:email', async (req, res) => {
     const email = req.params.email;
-    const NEEDED_USER_TYPE = "Recruteur";
+    const NEEDED_USER_TYPE = "Administrateur";
     try {
         userModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
             if (success) {
                 res.status(200).send({
-                    message: "Utilisateur promu recruteur avec succès.",
+                    message: "Utilisateur promu admin avec succès.",
                     status: 'success'
                 });
             } else {
