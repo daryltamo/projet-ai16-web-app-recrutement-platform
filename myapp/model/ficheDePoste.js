@@ -1,10 +1,10 @@
 var db = require("./db.js");
 module.exports = {
-    create: function (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, callback) {
-        console.log(intitule, " ",id_organisation, " ",statut_poste, " ",resp_hierarch, " ",type_metier, " ",lieu_mission, " ",rythme, " ",fourchette_salariale, " ",description)
-        let sql_query = "INSERT INTO ficheDePoste (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salaire, description) VALUES (?,?,?,?,?,?,?,?,?)";
+    create: function (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, callback) {
+        console.log(intitule, " ",id_organisation, " ",statut_poste, " ",resp_hierarch, " ",type_metier, " ",lieu_mission, " ",rythme, " ",salaire, " ",description)
+        let sql_query = "INSERT INTO ficheDePoste (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description) VALUES (?,?,?,?,?,?,?,?,?)";
         
-        db.query(sql_query, [intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description], function(err, result) {
+        db.query(sql_query, [intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la creation de ficheDePoste(intitule=" + intitule + ", organisation=" + id_organisation + "): " + err);
                 callback(false);
@@ -78,7 +78,7 @@ module.exports = {
     },
 
     update: function (intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, callback) {
-        let sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, fourchette_salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";
+        let sql_query = "UPDATE ficheDePoste SET statut_poste= ?, resp_hierarch= ?, type_metier= ?, lieu_mission= ?, rythme= ?, salaire= ?, description= ? WHERE intitule= ? AND organisation= ?";
         
         db.query(sql_query, [statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, fourchette_salariale, description, intitule, id_organisation], function(err, result) {
             if (err) {

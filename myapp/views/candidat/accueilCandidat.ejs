@@ -41,7 +41,7 @@
                 <% offres.forEach(function(i) { %>
                     <div class="offre">
                         <div class="titreoffre">Intitulé de l'offre : <%= i.intitule %></div>
-                        <div class="salaireoffre">Salaire : <%= i.salaire %></div>
+                        <div class="salaireoffre">Salaire (brut) : <%= i.salaire %></div>
                         <div class="dateoffre">Date : <%= i.date_validite.toLocaleDateString('fr-FR') %></div>
                         <div class="lieuoffre">Lieu : <%= i.lieu_mission %></div>
                         <a class="lienoffre" href="/candidat/detailOffreCandidat/<%= i.id_fichedeposte %>" class="postuler">Accéder à l'offre</a>
