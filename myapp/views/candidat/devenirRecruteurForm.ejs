@@ -6,9 +6,10 @@
      
     <title>MT Rec - Devenir Recruteur</title>
     <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+
     <!--
     <link rel="stylesheet" href="/stylesheets/connexion.css">
-    <link rel="stylesheet" href="/stylesheets/formulaires.css">
     <link rel="stylesheet" href="/stylesheets/general.css">
     -->
 </head>
@@ -22,9 +23,10 @@
             </div>
             
             <nav>
-                <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
-                <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
                 <a href="/candidat/listeOffres">Liste des offres</a>
+                <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
+                <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
+                <a href="/candidat/devenirAdmin">DevenirAdmin</a>
                 <a href="/candidat/monCompteCandidat">Mon compte</a>
                 <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
             </nav>
@@ -46,14 +48,14 @@
                     <label for="siren_org">SIREN Org:</label>
                     <input id="siren_org" type="text" name="siren_org" required>
                     
-                    <label for="nom_org">LM:</label>
+                    <label for="nom_org">Nom Org:</label>
                     <input id="nom_org" type="text" name="nom_org" required>
 
                     <label for="raison">Raison:</label>
                     <input id="raison" type="text" name="raison" required>
 
                     <input id="submit" type="submit"  name="submit" value="Soumettre">
-                    <input id="reset" type="reset" name="reset" value="Annuler">
+                    <input id="reset" type="reset" name="reset" value="Effacer">
                 </form>
 
             </div>
@@ -87,7 +89,9 @@
     </footer>
 
     <script>
-        document.getElementById("devenirRecruteurForm").onsubmit = function() {
+        document.getElementById("devenirRecruteurForm").addEventListener('submit', function(event) {
+            event.preventDefault();
+
             if (document.getElementById("siren_org").value == "" || document.getElementById("nom_org").value == "" ||document.getElementById("raison").value == "") {
                 alert("Veuillez remplir tous les champs");
                 return false;
@@ -120,7 +124,7 @@
                 console.log(data);
                 alert("Erreur lors de l'envoi de la demande");
             })
-        }
+        });
     </script>
 
 </body>
