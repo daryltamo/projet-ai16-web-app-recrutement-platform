@@ -133,23 +133,33 @@ router.put('/upload', upload.fields([
 
 
 router.delete('/:id_offre_demploi', function(req, res) {
-    const id_offre_demploi = req.params.id_offre_demploi;
-    // const id_candidat = req.session.id_utilisateur;
-    const id_candidat = req.body.id_candidat;
-    
-    candidatureModel.delete(id_candidat, id_offre_demploi, function(result) {
-        if (result) {
-            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
-                title: 'MT Rec - Gestion des candidatures',
-                message: 'Candidature supprimee'
-            });
-        } else {
-            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
-                title: 'MT Rec - Gestion des candidatures',
-                message: 'Echec de la suppression de la candidature'
-            });
-        }
-    });
+    try {
+        const id_offre_demploi = req.params.id_offre_demploi;
+        // const id_candidat = req.session.id_utilisateur;
+        const id_candidat = req.body.id_candidat;
+        
+        candidatureModel.delete(id_candidat, id_offre_demploi, function(result) {
+            if (result) {
+                res.status(200).json({
+                    message: 'Candidature supprimee',
+                    status: error,
+                });
+            } else {
+                res.status(500).json( {
+                    error: 'Echec de la suppression de la candidature',
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Erreur lors de la suppression de la candidature" + error + ". - (DELETE /candidat/gestionDesCandidaturesCandidat/:id_offre_demploi)");
+        
+        res.status(500).json({
+            error: 'Erreur lors de la suppression de la candidature',
+            status: 'error'
+        });
+    }
+
 });
 
 
