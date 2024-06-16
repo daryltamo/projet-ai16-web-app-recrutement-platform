@@ -3,8 +3,9 @@ var db = require("./db.js");
 
 module.exports = {
     create: function (id_candidat, id_offre_demploi, callback) {
+        const date_candidature = new Date();
         let sql_query = "INSERT INTO candidature (id_candidat, id_offre_demploi, date_candidature) VALUES (?,?,?)";
-            db.query(sql_query, [id_candidat, id_offre_demploi, Date.now()], function(err, result) {
+            db.query(sql_query, [id_candidat, id_offre_demploi, date_candidature], function(err, result) {
                 if (err) {
                     console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): " + err);
                     callback(false);
@@ -61,7 +62,7 @@ module.exports = {
 
     readallforOffer: function (id_offre_demploi, callback) {
         // recuper toutes les candidatures à une offre d"emploi
-        let sql_query = "SELECT id_candidat, date_candidature FROM candidature WHERE id_offre_demploi = ?";
+        let sql_query = "SELECT * FROM candidature WHERE id_offre_demploi = ?";
         
         db.query(sql_query, [id_offre_demploi], function(err, result) {
             if (err) {
@@ -81,7 +82,7 @@ module.exports = {
 
     readallforCandidat: function (id_candidat, callback) {
         // recuper toutes les candidatures d'un candidat
-        let sql_query = "SELECT id_offre_demploi, date_candidature FROM candidature WHERE id_candidat = ?";
+        let sql_query = "SELECT * FROM candidature WHERE id_candidat = ?";
         
         db.query(sql_query, [id_candidat], function(err, result) {
             if (err) {
