@@ -1,8 +1,8 @@
 create table demande_joindre_org (
     id_demande INT(11) PRIMARY KEY,
     id_utilisateur INT(11),
-    siren_organi_cible INT(11),
-    nom_organ_cible VARCHAR(255),
+    siren_organi_cible INT(11), -- devient siren_organisation_cible
+    nom_organ_cible VARCHAR(255), -- devient nom_organisation_cible
     raison TEXT,
     date_creation_demande DATE DEFAULT current_timestamp,
     statut_demande VARCHAR(255) DEFAULT 'En attente',
@@ -63,6 +63,9 @@ ALTER TABLE demande_devenir_recruteur
 ALTER TABLE demande_devenir_admin
     MODIFY id_demande INT(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
+ALTER TABLE demande_joindre_org CHANGE COLUMN siren_organi_cible siren_organisation_cible INT(11);
+
+ALTER TABLE demande_joindre_org CHANGE COLUMN nom_organ_cible nom_organisation_cible VARCHAR(255)
 
 
 
