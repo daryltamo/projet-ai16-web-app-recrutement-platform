@@ -56,28 +56,7 @@ router.get('/:num_offre', function(req, res) {
     });
 });
 
-router.post('/:num_offre', function(req, res) {
-    const id_offre_demploi = req.params.num_offre;
-    id_candidat = req.session.id_utilisateur;
 
-    candidatureModel.create(id_candidat, id_offre_demploi, function(result) {
-        if (result) {
-            console.log("Candidature envoyee avec succes. - (POST /candidat/candidatureAUneOffre/:num_offre)");
-
-            res.status(200).json({
-                message: 'Candidature envoyee',
-                status: 'success'
-            });
-        } else {
-            console.log("Echec de la candidature. - (POST /candidat/candidatureAUneOffre/:num_offre)");
-
-            res.status(500).json({
-                message: 'Echec de la candidature',
-                status: 'error'
-            });
-        }
-    });
-});
 
 // Route pour charger plusieurs fichiers distincts
 // TODO: Enregistrer les PIECES_JOINTE dans la base de données
@@ -90,6 +69,7 @@ router.post('/upload', upload.fields([
         // if (!req.files || Object.keys(req.files).length === 0) {});
         //Réccupération du numéro de l'offre et id de l'utilisateur
         if (!req.session.id_utilisateur) {
+            console.log("Utilsataur(id_utilisateur" + req.session.id_utilisateur + ") non connecté. - (POST /candidat/candidatureAUneOffre/upload)")
             const redirectUrl = `/connexion?message=${encodeURIComponent('Vous devez vous connecter pour voir les offres')}`;
             res.redirect(redirectUrl);
         } else {
@@ -135,6 +115,28 @@ router.post('/upload', upload.fields([
     }
 });
 
+// router.post('/:num_offre', function(req, res) {
+//     const id_offre_demploi = req.params.num_offre;
+//     id_candidat = req.session.id_utilisateur;
+
+//     candidatureModel.create(id_candidat, id_offre_demploi, function(result) {
+//         if (result) {
+//             console.log("Candidature envoyee avec succes. - (POST /candidat/candidatureAUneOffre/:num_offre)");
+
+//             res.status(200).json({
+//                 message: 'Candidature envoyee',
+//                 status: 'success'
+//             });
+//         } else {
+//             console.log("Echec de la candidature. - (POST /candidat/candidatureAUneOffre/:num_offre)");
+
+//             res.status(500).json({
+//                 message: 'Echec de la candidature',
+//                 status: 'error'
+//             });
+//         }
+//     });
+// });
 
 
 
