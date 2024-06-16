@@ -11,10 +11,49 @@ var usersRouter = require('./routes/users');
 var organisationRouter = require('./routes/organisation');
 var offreDemploiRouter = require('./routes/offreDemploi');
 var ficheDePosteRouter = require('./routes/ficheDePoste');
-var candidatureRouter = require('./routes/candidature')
-var demandeRouter = require('./routes/demande')
-var session = require('./sessions');
+var candidatureRouter = require('./routes/candidature');
+var demandeRouter = require('./routes/demande');
+var sessions = require("express-session");
+var sessionFonctions = require('./sessions');
 
+
+
+var adminmonCompteAdminRouter = require('./routes/admin/monCompteAdmin');
+var adminaccueilAdminRouter = require('./routes/admin/accueilAdmin');
+var admingestionOrganisationsRouter = require('./routes/admin/gestionOrganisations');
+var admingestionUtilisateursRouter = require('./routes/admin/gestionUtilisateurs');
+var admingestionRecruteursRouter = require('./routes/admin/gestionRecruteurs');
+var adminlisteDemandesAjoutOrgRouter = require('./routes/admin/listeDemandesAjoutOrg');
+var adminlisteDemandesDevenirAdminRouter = require('./routes/admin/listeDemandesDevenirAdmin');
+var adminlisteDemandesDevenirRecruteurRouter = require('./routes/admin/listeDemandesDevenirRecruteur');
+var adminlisteDemandesRejoindreOrgRouter = require('./routes/admin/listeDemandesRejoindreOrg');
+var adminlisteOrganisationsRouter = require('./routes/admin/listeOrganisations');
+
+
+var candidatmonCompteCandidatRouter = require('./routes/candidat/monCompteCandidat');
+var candidataccueilCandidatRouter = require('./routes/candidat/accueilCandidat');
+var candidatcandidatureAUneOffreRouter = require('./routes/candidat/candidatureAUneOffre');
+var candidatdemandeRejoindreOrgRouter = require('./routes/candidat/demandeRejoindreOrg');
+var candidatdetailOffreCandidatRouter = require('./routes/candidat/detailOffreCandidat');
+var candidatdevenirRecruteurRouter = require('./routes/candidat/devenirRecruteur');
+var candidatgestionDesCandidaturesCandidatRouter = require('./routes/candidat/gestionDesCandidaturesCandidat');
+var candidatlisteOffresRouter = require('./routes/candidat/listeOffres');
+
+
+var recruteurmonCompteRecruteurRouter = require('./routes/recruteur/monCompteRecruteur');
+var recruteuraccueilRecruteurRouter = require('./routes/recruteur/accueilRecruteur');
+var recruteurcreationFicheDePosteRouter = require('./routes/recruteur/creationFicheDePoste');
+var recruteurCreationOffreRouter = require('./routes/recruteur/creationOffre');
+var recruteurdemandeRejoindreOrgRouter = require('./routes/recruteur/demandeRejoindreOrg');
+var recruteurdetailCandidatureRecruteurRouter = require('./routes/recruteur/detailCandidatureRecruteur');
+var recruteurdetailOffreRecruteurRouter = require('./routes/recruteur/detailOffreRecruteur');
+var recruteurgestionCandAUneOffreRouter = require('./routes/recruteur/gestionCandAUneOffre');
+var recruteurgestionOffresRecruteurRouter = require('./routes/recruteur/gestionOffresRecruteur');
+var recruteurgestionFichesDePosteRouter = require('./routes/recruteur/gestionFichesDePoste');
+var recruteurconsulterPieceJointeRouter = require('./routes/recruteur/consulterPieceJointe');
+var recruteurdetailFicheDePosteRouter = require('./routes/recruteur/detailFicheDePoste');
+
+// var recruteurconsulterPieceJointeRouter = require('./routes/recruteur/consulterPieceJointe');
 
 var app = express();
 
@@ -27,7 +66,7 @@ app.set('view engine', 'ejs');
 
 // Gestion de la session
 const session_expiration_time = 1000 * 60 * 60 * 24; // 24 heures
-app.use(session.init());
+app.use(sessionFonctions.init());
 app.use(flash());
 
 
@@ -38,15 +77,28 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static('./views'));
 
+app.use(sessions({
+  secret: "3B3sX*Gmzq7ub//MINK.PFjx",
+  saveUninitialized: true,
+  cookie: { maxAge: 3600 * 1000 }, // 60 minutes
+  resave: false
+ }));
+ 
+
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
-  const nonSecurePaths = ["/connexion", "/inscription"];
-  const candidatPaths = ["/users"]; //list des urls candidat
+  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
+  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirRecruteur", "/candidat/listeOffres"]; //list des urls candidat
+  const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste"]; //list des urls recruteur
+  const administrateurPaths = ["/admin/accueilAdmin", "/admin/monCompteAdmin", "/admin/gestionOrganisations", "/admin/gestionRecruteurs", "/admin/gestionUtilisateurs", "/admin/listeDemandesAjoutOrg", "/admin/listeDemandesRejoindreOrg", "/admin/listeOrganisations"]; //list des urls recruteur
+
+
+  console.log(req.path)
   if (nonSecurePaths.includes(req.path)) return next();
   //authenticate user
 
   if (candidatPaths.includes(req.path)) {
-    if (session.isConnected(req.session, "Candidat")) 
+    if (sessionFonctions.isConnected(req.session, "Candidat")) 
     {
       return next();
     }  
@@ -56,10 +108,43 @@ app.all("*", function (req, res, next) {
         .status(403)
         .render("error", { message: " Unauthorized access", error: {} });
     }
-  } else {
-    if (session.isConnected(req.session)) return next();
+  } 
+  else if(recruteurPaths.includes(req.path)){
+    if (sessionFonctions.isConnected(req.session, "Recruteur")) 
+      {
+        console.log(req.session.nom_candidat)
+        return next();
+      }  
+      else 
+      {
+        console.log("Role : ", req.session.role);
+        console.log("Id : ", req.session.id_utilisateur);
+        res
+          .status(403)
+          .render("error", { message: " Unauthorized access", error: {} });
+      }
+  }
+  else if(administrateurPaths.includes(req.path)){
+    if (sessionFonctions.isConnected(req.session, "Administrateur")) 
+      {
+        return next();
+      }  
+      else 
+      {
+        res
+          .status(403)
+          .render("error", { message: " Unauthorized access", error: {} });
+      }
+  }
+  else {
+    if (sessionFonctions.isConnected(req.session)) return next();
     // not authenticated
-    else res.redirect("/connexion");
+    else 
+    {
+      res
+      .status(404)
+      .redirect("/connexion");
+    }
   }
 });
 
@@ -74,6 +159,42 @@ app.use('/offreDemploi', offreDemploiRouter);
 app.use('/ficheDePoste', ficheDePosteRouter);
 app.use('/candidature', candidatureRouter);
 app.use('/demande', demandeRouter);
+
+app.use('/admin/monCompteAdmin', adminmonCompteAdminRouter);
+app.use('/admin/accueilAdmin', adminaccueilAdminRouter);
+app.use('/admin/gestionOrganisations', admingestionOrganisationsRouter);
+app.use('/admin/gestionUtilisateurs', admingestionUtilisateursRouter);
+app.use('/admin/gestionRecruteurs', admingestionRecruteursRouter);
+app.use('/admin/listeDemandesAjoutOrg', adminlisteDemandesAjoutOrgRouter);
+app.use('/admin/listeDemandesDevenirAdmin', adminlisteDemandesDevenirAdminRouter);
+app.use('/admin/listeDemandesDevenirRecruteur', adminlisteDemandesDevenirRecruteurRouter);
+app.use('/admin/listeDemandesRejoindreOrg', adminlisteDemandesRejoindreOrgRouter);
+app.use('/admin/listeOrganisations', adminlisteOrganisationsRouter);
+
+
+app.use('/candidat/monCompteCandidat', candidatmonCompteCandidatRouter);
+app.use('/candidat/accueilCandidat', candidataccueilCandidatRouter);
+app.use('/candidat/candidatureAUneOffre', candidatcandidatureAUneOffreRouter);
+app.use('/candidat/demandeRejoindreOrg', candidatdemandeRejoindreOrgRouter);
+app.use('/candidat/detailOffreCandidat', candidatdetailOffreCandidatRouter);
+app.use('/candidat/devenirRecruteur', candidatdevenirRecruteurRouter);
+app.use('/candidat/gestionDesCandidaturesCandidat', candidatgestionDesCandidaturesCandidatRouter);
+app.use('/candidat/listeOffres', candidatlisteOffresRouter);
+
+
+app.use('/recruteur/monCompteRecruteur', recruteurmonCompteRecruteurRouter);
+app.use('/recruteur/accueilRecruteur', recruteuraccueilRecruteurRouter);
+app.use('/recruteur/creationFicheDePoste', recruteurcreationFicheDePosteRouter);
+app.use('/recruteur/creationOffre', recruteurCreationOffreRouter);
+app.use('/recruteur/demandeRejoindreOrg', recruteurdemandeRejoindreOrgRouter);
+app.use('/recruteur/detailCandidatureRecruteur', recruteurdetailCandidatureRecruteurRouter);
+app.use('/recruteur/detailOffreRecruteur', recruteurdetailOffreRecruteurRouter);
+app.use('/recruteur/gestionCandAUneOffre', recruteurgestionCandAUneOffreRouter);
+app.use('/recruteur/gestionOffresRecruteur', recruteurgestionOffresRecruteurRouter);
+app.use('/recruteur/gestionFichesDePoste', recruteurgestionFichesDePosteRouter);
+app.use('/recruteur/detailFicheDePoste', recruteurdetailFicheDePosteRouter);
+app.use('/recruteur/consulterPieceJointe', recruteurconsulterPieceJointeRouter);
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

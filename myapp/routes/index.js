@@ -37,36 +37,37 @@ router.get('/inscription', function(req, res, next) {
 });
 
 router.get('/users', function(req, res, next) {
-  try {
-    userModel.readall(function(result){
-      if (result) {
-        session=req.session;
-
-        if(session.id_candidat){
-          nom_candidat = req.session.nom_candidat;
-        }
-        else{
-          console.log('Erreur, Id introuvable : ', session.id_candidat);
-        }
-
-        res.render('utilisateur', {
-          user_name: nom_candidat,
-          title: 'Liste des utilisateurs',
-          users: result,
+    try {
+        userModel.readall(function(result){
+            if (result) {
+                
+                session=req.session;
+        
+                if(session.id_candidat){
+                    nom_candidat = req.session.nom_candidat;
+                }
+                else{
+                    console.log('Erreur, Id introuvable : ', session.id_candidat);
+                }
+        
+                res.render('utilisateur', {
+                    user_name: nom_candidat,
+                    title: 'Liste des utilisateurs',
+                    users: result,
+                });
+              } else {
+                res.status(404).json({
+                    error: 'Echec de la lecture des utilisateurs.',
+                });
+                console.log('Echec de la lecture des utilisateurs.');
+            }
         });
-      } else {
-        res.status(404).json({
-          error: 'Echec de la lecture des utilisateurs.',
+    } catch (error) {
+        res.status(500).json({
+            error: 'Echec de la lecture des utilisateurs.',
         });
-        console.log('Echec de la lecture des utilisateurs.');
-      }
-    });
-  } catch (error) {
-    res.status(500).json({
-      error: 'Echec de la lecture des utilisateurs.',
-    });
-    console.log('Echec de la lecture des utilisateurs: ' + error);
-  }
+        console.log('Echec de la lecture des utilisateurs: ' + error);
+    }
 });
 
 module.exports = router;

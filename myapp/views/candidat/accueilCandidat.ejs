@@ -3,47 +3,79 @@
 
 <head>
     <meta charset="utf-8">
-    <!-- <meta http-equiv="refresh" content="5;url=/"> -->
-    <title>MT Rec - Erreur</title>
-    <link rel="stylesheet" href="stylesheets/accueil.css">
-    <link rel="stylesheet" href="stylesheets/connexion.css">
-    <link rel="stylesheet" href="stylesheets/formulaires.css">
+     
+    <title>MT Rec - Accueil Candidat </title>
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
+
+    <!--
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
+    TODO: use relative paths for stylesheets
+    -->
 </head>
 
 <body>
 
     <header>
-    
-        <img src="images/mt-logo.png" alt="Logo" class="logo">
-    
-        <nav>
-            <a href="#">Link 1</a>
-            <a href="#">link 2</a>
-            <a href="#">link 3</a>
-            <a href="#">link 4</a>
-            <a href="#" class="deconnexion">Deconnexion</a>
-        </nav>
-    
+        <div class="container">
+            <div class="logo">
+                <a href="/candidat/accueilCandidat"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
+            </div>
+            
+            <nav>
+                <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
+                <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
+                <a href="/candidat/listeOffres">Liste des offres</a>
+                <a href="/candidat/monCompteCandidat">Mon compte</a>
+                <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
+            </nav>
+        </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
+    
 
-    <main>
+    <main class="content">
         <div>
+            <div class="offreList">
+                <% offres.forEach(function(i) { %>
+                    <div class="offre">
+                        <div class="titreoffre">Intitulé de l'offre : <%= i.intitule %></div>
+                        <div class="salaireoffre">Salaire (brut) : <%= i.salaire %></div>
+                        <div class="dateoffre">Date : <%= i.date_validite.toLocaleDateString('fr-FR') %></div>
+                        <div class="lieuoffre">Lieu : <%= i.lieu_mission %></div>
+                        <a class="lienoffre" href="/candidat/detailOffreCandidat/<%= i.id_fichedeposte %>" class="postuler">Accéder à l'offre</a>
+                    </div>
+                <% }) %>
+
+        </div>
+
+        </div>
 
         </div>
     </main>
 
 
     <footer>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+            </div>
 
-        <img src="images/mt-logo.png" alt="Logo" class="logo">
-    
-        <div>
-            <a href="#">A propos de nous</a>
-            <a href="#">Nous contacter</a>
+            <div class="disposition_verticale">
+                
+                <div class="disposition_horizontale">
+                    <a href="#">A propos de nous</a>
+                    <a href="#">Nous contacter</a>
+                </div>
+
+                <div class="copyright">
+                    <p>Copyright - MT Rec 2024©</p>
+                </div>
+
+            </div>
+            
         </div>
-    
-        <p>© MT Rec 2024</p>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>

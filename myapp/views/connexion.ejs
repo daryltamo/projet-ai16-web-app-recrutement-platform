@@ -3,90 +3,123 @@
 <head>
     <meta charset="utf-8">
     <title>MT Rec - Connexion</title>
-    <link rel="stylesheet" href="stylesheets/accueil.css">
-    <link rel="stylesheet" href="stylesheets/connexion.css">
-    <link rel="stylesheet" href="stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+
+    <!--
+    <link rel="stylesheet" href="/stylesheets/general.css">
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    -->
 </head>
 
 <body>
-
-    <main>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+            </div>
         
-        <div class="disposition_horizontale">
+        </div>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    </header>
 
-            <div class="formulaire">
 
-                <h2>Connexion</h2>
+    <main class="content">
+        <div>
+        
+            <div class="disposition_horizontale">
 
-                <form action="/connexion" method="post" id="connexionForm">
-                    <label for="email">E-mail</label>
-                    <input type="text" id="email" name="email" required>
+                <div class="formulaire">
 
-                    <label for="mdp">Mot de passe</label>
-                    <input type="password"  id="mdp" name="mdp" required>
-            
-                    <input type="submit" value="Se connecter">
-                    <input type="reset" value="Effacer">
-                </form>
+                    <div class="titre-formulaire">
+                        <h3>Connexion</h3>
+                    </div>
 
-                <!--<script>
-                    document.getElementById('connexionForm').addEventListener('submit', function (event) {
-                        event.preventDefault();  // Empêcher la soumission normale du formulaire
+                    <form action="/connexion/connectUser" method="post" id="connexionForm">
+                        <label for="email">E-mail</label>
+                        <input type="text" id="email" name="email" required>
 
-                        // Récupérer les valeurs du formulaire
-                        var formData = {
-                            email: document.getElementById('email').value,
-                            mdp: document.getElementById('mdp').value
-                        };
+                        <label for="mdp">Mot de passe</label>
+                        <input type="password"  id="mdp" name="mdp" required>
+                
+                        <input type="submit" value="Se connecter">
+                        <input type="reset" value="Effacer">
+                    </form>
 
-                        // Envoi des données du formulaire en utilisant fetch API
-                        fetch('/connexion', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify(formData)
-                        })
-                            .then(response => response.json())
-                            .then(data => {
-                                console.log('Success:', data);
-                                alert('Connexion réussie!');
-                                window.location.href = '/users/';
-                                // Promise to create a session
-                                fetch('/sessions', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify(formData)
-                                })
-                                .then(response => response.json())
-                                .then(data => {
-                                    console.log('Success:', data);
-                                    alert('Enregistrement du profil réussie réussie!');
-                                })
-                                .catch((error) => {
-                                    console.error('Error:', error);
-                                    alert('Erreur lors de l initialisation de la session.');
-                                });
-                                // TODO: faire la redirection depuis le controleur (routes/connexion.js)
-                            })
-                            .catch((error) => {
-                                console.log('Error:', error);
-                                alert('Erreur lors de la connexion.');
-                            });
-                    });
-                </script>-->
+                    <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
+                    
+                </div>
+
+                <div class="img_presentation">
+                    <img src="/images/clock-concept-illustration-freepik.jpg" alt="ConnexionImage" class="img_presentation">
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+            </div>
+
+            <div class="disposition_verticale">
+                
+                <div class="disposition_horizontale">
+                    <a href="#">A propos de nous</a>
+                    <a href="#">Nous contacter</a>
+                </div>
+
+                <div class="copyright">
+                    <p>Copyright - MT Rec 2024©</p>
+                </div>
 
             </div>
             
-            <img src="images/mt-logo.png" alt="ConnexionImage" class="image_presentation">
-
         </div>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    
+    </footer>
 
-        <a href="/inscription"> Tu es nouveau ici ? Rejoins-nous en cliquant sur ce lien !</a>
+    
+    <!--
+    <script>
+        document.getElementById('connexionForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            
+            var formData = {
+                email: document.getElementById('email').value,
+                mdp: document.getElementById('mdp').value
+            };
 
-    </main>
+            fetch('/connexion/connectUser', {
+                method: "POST",
+                headers: {
+                    "content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') { 
+                        alert(data.message);
+                        setTimeout(function() {
+                            window.location.href = data.redirect;
+                        }, 1000);
+                    } else {
+                        alert('Erreur de connexion');
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur lors de la connexion: ', error);
+                    alert('Erreur de connexion');
+                });
+            
+        });
+    </script>
+    -->
 
 </body>
 

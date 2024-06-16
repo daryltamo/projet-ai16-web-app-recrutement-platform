@@ -3,64 +3,75 @@
 
 <head>
     <meta charset="utf-8">
-    <!-- <meta http-equiv="refresh" content="5;url=/"> -->
-    <title>MT Rec - Erreur</title>
-    <link rel="stylesheet" href="stylesheets/accueil.css">
-    <link rel="stylesheet" href="stylesheets/connexion.css">
-    <link rel="stylesheet" href="stylesheets/formulaires.css">
+    <title>MT Rec - Erreur <%= error.status %></title>
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
+    
+    <!--
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
+    -->
+    
 </head>
 
 <body>
 
     <header>
-    
-        <img src="images/mt-logo.png" alt="Logo" class="logo">
-    
-        <nav>
-            <a href="#">Link 1</a>
-            <a href="#">link 2</a>
-            <a href="#">link 3</a>
-            <a href="#">link 4</a>
-            <a href="#" class="deconnexion">Deconnexion</a>
-        </nav>
-    
+        <div class="container">
+            <div class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+            </div>
+        
+        </div>
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     </header>
 
-    <main>
-        <div class="disposition_horizontale">
+
+    <main class="content">
+        <div class="disposition_verticale">
+            <div class = "image_erreur">
+                <img src="/images/cute-cat-sleeping-cartoon-icon-illustration-freepik.jpg" alt="Erreur">
+            </div>
             <div class="message_erreur">
-                <h2>Erreur</h2>
-                <p><%= message %></p>
-                <p><%= error.status %></p>
+                <h2>Erreur <%= error.status %></h2>
+                <h3><%= message %></h3>
                 <pre><%= error.stack %></pre>
             </div>
         </div>
     </main>
+    
+
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+            </div>
+
+            <div class="disposition_verticale">
+                
+                <div class="disposition_horizontale">
+                    <a href="#">A propos de nous</a>
+                    <a href="#">Nous contacter</a>
+                </div>
+
+                <div class="copyright">
+                    <p>Copyright - MT Rec 2024©</p>
+                </div>
+
+            </div>
+            
+        </div>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    
+    </footer>
+
     <script>
         setTimeout(function() {
             window.location.href = "/";
         }, 10000);
     </script>
 
-
-    <footer>
-
-        <img src="images/mt-logo.png" alt="Logo" class="logo">
-    
-        <div>
-            <a href="#">A propos de nous</a>
-            <a href="#">Nous contacter</a>
-        </div>
-    
-        <p>© MT Rec 2024</p>
-        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
-    
-    </footer>
-
 </body>
-
-
 
 </html>
 

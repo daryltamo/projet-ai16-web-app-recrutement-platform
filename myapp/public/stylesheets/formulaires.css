@@ -11,9 +11,17 @@
     margin-top: 0; 
 }
 
-.formulaire,
-a {
+.formulaire {
     margin-bottom: 10px;
+}
+
+.formulaire a {
+    text-decoration: none;
+    font-family: Kanit-Regular;
+    color: black;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
 }
 
 .formulaire label {
@@ -53,6 +61,12 @@ a {
     background-color: #00008B; 
 }
 
+input[type="submit"]:disabled {
+    background-color: black;
+    color: white; 
+    border: 1px solid #444;
+}
+
 .formulaire input[type="reset"] {
     background-color: #ff0000; 
     color: white; 
@@ -71,3 +85,13 @@ a {
     background-color: #990000;
 }
 
+.disposition_verticale_formulaire {
+    display: flex;
+    flex-direction: column;
+    margin-right: 50px;
+}
+
+.stylePoste {
+    display: flex;
+    flex-direction: column;
+}

@@ -9,7 +9,7 @@ router.get('/', function(req, res, next) {
             if (result) {
                 res.render('offreDemploi', {
                     title: "Liste des offres d'emploi",
-                    offresDemploi: result,
+                    offresDemploi: result
                 });
             }
             else {

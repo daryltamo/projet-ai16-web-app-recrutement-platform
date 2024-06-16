@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+     
+    <title>MT Rec - Gestion des utilisateurs</title>
+    <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    
+    <!--
+    <link rel="stylesheet" href="/stylesheets/connexion.css">
+    <link rel="stylesheet" href="/stylesheets/general.css">
+    -->
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="/admin/accueilAdmin"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
+            </div>
+        
+            <nav>
+                <a href="/admin/gestionOrganisations">Gérer les organisations</a>
+                <a href="/admin/gestionUtilisateurs">Gérer les utilisateurs</a>
+                <a href="/admin/listeDemandesDevenirRecruteur">Demandes DevenirRecruteur</a>
+                <a href="/admin/listeDemandesDevenirAdmin">Demandes Devenir Admin</a>
+                <a href="/admin/listeDemandesRejoindreOrg">Demandes Rejoindre Org</a>
+                <a href="/admin/listeDemandesAjoutOrg">Demandes Ajout Org</a>
+                <a href="/admin/monCompteAdmin">Mon compte</a>
+                <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
+            </nav>
+        </div>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    </header>
+
+
+    <main class="content">
+        <div>
+            <div class="disposition_verticale">
+
+                <div class="tableau">
+                    <div class="titre-tableau">
+                        <h3> <%= title %> </h3>
+                    </div>
+
+                    <table border="1">
+                        <thead>
+                            <th>Id</th>
+                            <th>Nom</th>
+                            <th>Prenom</th>
+                            <th>Email</th>
+                            <th>Telephone</th>
+                            <th>Type utilisateur</th>
+                            <th>Date création</th>
+                            <th>statut</th>
+                            <th>Organisation</th>
+                            <th>Actions</th>
+                        </thead>
+
+                        <tbody>
+                            <% users.forEach(function(user) { %>
+                            <tr>
+                                <td><%= user.id_utilisateur %></td>
+                                <td><%= user.nom %></td>
+                                <td><%= user.prenom %></td>
+                                <td><%= user.email %></td>
+                                <td><%= user.num_telephone %></td>
+                                <td><%= user.type_utilisateur %></td>
+                                <td><%= user.date_creation_compte %></td>
+                                <td><%= user.statut %></td>
+                                <td><%= user.id_organisation %></td>
+                                <td>
+                                    <button class="btn btn-outline btn-warning" onclick="updateUser('<%= user.email %>')"> Modifier </button>
+                                    <button class="btn btn-outline btn-success" onclick="deleteUser('<%= user.email %>')"> Supprimer </button>
+                                    
+                                    <!-- <div>Debug: <%= user.type_utilisateur %></div> -->
+                                    <% if (user.type_utilisateur === "Candidat") { %>
+                                        <button class="btn btn-outline btn-success" onclick="rendreRecruteur('<%= user.email %>')"> R. Recruteur </button>
+                                    <% } %>
+                                    <% if (user.type_utilisateur !== "Administrateur") { %>
+                                        <button class="btn btn-outline btn-warning" onclick="rendreAdmin('<%= user.email %>')"> R. Admin </button>
+                                    <% }else { %>
+                                        <button class="btn btn-outline btn-success" onclick="enleverAdmin('<%= user.email %>')"> Enlever Admin </button>
+                                    <%} %>
+                                    
+                                </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                        
+                    </table>
+                </div>
+
+                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
+
+                    <div class="titre-formulaire">
+                        <h3>Update User Information</h3>
+                    </div>
+                    
+                    <form id="updateUserForm" action="/users/", method="PUT">
+                        Email: <input type="text" id="update_email" name="email" required><br>
+                        Nom: <input type="text" id="update_nom" name="nom" required><br>
+                        Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
+                        Téléphone: <input type="tel" id="update_telephone" name="telephone" required><br>
+                        Type utilisateur: <input type="text" id="update_type_utilisateur" name="type_utilisateur" required><br>
+                        Ancien Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
+                        Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
+                        Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
+                        
+                        
+                        <input type="submit" value="Soumettre">
+                        <button type="button" onclick="hideUpdateForm()">Annuler</button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+            </div>
+
+            <div class="disposition_verticale">
+                
+                <div class="disposition_horizontale">
+                    <a href="#">A propos de nous</a>
+                    <a href="#">Nous contacter</a>
+                </div>
+
+                <div class="copyright">
+                    <p>Copyright - MT Rec 2024©</p>
+                </div>
+
+            </div>
+            
+        </div>
+        <!-- TODO: check footer and header consistency and uniformity accross all pages -->
+    
+    </footer>
+
+
+    <script>
+
+        // TODO: make a hidden form that appears when the update button is clicked
+        function hideUpdateForm() {
+            document.getElementById('updateUtilisateurForm').style.display = 'none';
+        }
+
+        function deleteUser(email) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+                var formData = {
+                    email : email,
+                };
+
+
+                fetch('/users/' + email, {
+                    method: "DELETE",
+                    headers: {
+                        "content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        if (data.status === 'success') {
+                            alert(data.message);
+                            window.location.reload();
+                        }
+                    })
+                    .catch((error) => {
+                        console.log('Erreur:' + error);
+                        alert(error.message);
+                    });
+            }
+        }
+
+        function updateUser(email) {
+            // window.location.href = "/users/" + email;
+            fetch('/users/' + email, {
+                method: "PUT",
+                headers: {
+                    "content-Type": "application/json"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if(data.status === 'success') {
+                    var old_email = data.user.email;
+                    var old_name = data.user.nom;
+                    var old_firstname = data.user.prenom;
+                    var old_phone = data.user.num_telephone;
+                    var old_password = data.user.mdp;
+                    var old_type_utilisateur = data.user.type_utilisateur;
+                    
+                    document.getElementById('update_email').value = old_email;
+                    document.getElementById('update_nom').value = old_name;
+                    document.getElementById('update_prenom').value = old_firstname;
+                    document.getElementById('update_telephone').value = old_phone;
+                    document.getElementById('update_type_utilisateur').value = old_type_utilisateur;
+                    // document.getElementById('update_mdp').value = old_password;
+
+                    // Show the update form
+                    document.getElementById('updateUtilisateurForm').style.display = 'block';
+
+                } else  {
+                    console.log('Erreur:' + data.message);
+                }
+
+            })
+            .catch((error) => {
+                console.log('Erreur:' + error);
+                alert(error.message);
+            });
+        }
+
+        function rendreRecruteur(email) {
+            var formData = {
+                email : email,
+            };
+
+            fetch('/users/rendreRecruteur/' + email, {
+                method: "PUT",
+                headers: {
+                    "content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
+        }
+
+        function rendreAdmin(email) {
+            var formData = {
+                email : email,
+            };
+
+            fetch('/users/rendreAdmin/' + email, {
+                method: "PUT",
+                headers: {
+                    "content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
+        }
+
+        
+
+        function enleverAdmin(email) {
+            var formData = {
+                email : email,
+            };
+
+            fetch('/users/enleverAdmin/' + email, {
+                method: "PUT",
+                headers: {
+                    "content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        window.location.reload();
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert(error.message);
+                });
+        }
+
+        
+
+        document.getElementById('updateUserForm').addEventListener('submit', (event) => {
+            event.preventDefault(); // prevent default form submission
+
+            // Collect form data
+            var formData = {
+                email: document.getElementById('update_email').value,
+                nom: document.getElementById('update_nom').value,
+                prenom: document.getElementById('update_prenom').value,
+                telephone: document.getElementById('update_telephone').value,
+                type_utilisateur: document.getElementById('update_type_utilisateur').value,
+                mdp: document.getElementById('update_mdp').value
+            };
+
+            fetch('/users', {
+                method: "PUT",
+                headers: {
+                    "content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if(data.status === 'success') {
+                        alert(data.message);
+                        // Cacher le formulaire de mise a jour
+                        document.getElementById('updateUtilisateurForm').style.display = 'none';
+
+                        // Recharger la page pour refléter la modification
+                        window.location.reload();
+                    } else {
+                        console.log('Erreur:' + data.message);
+                        alert(data.message);
+                    }
+                })
+                .catch((error) => {
+                    console.log('Erreur:' + error);
+                    alert('An error occurred while updating the user.');
+                });
+        });
+        
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailInput = document.getElementById('update_email');
+            const nameInput = document.getElementById('update_nom');
+            const firstNameInput = document.getElementById('update_prenom');
+            const phoneNumberInput = document.getElementById('update_telephone');
+            const passwordInput = document.getElementById('update_mdp');
+            const passwordRepeatInput = document.getElementById('repeat_update_mdp');
+            let allValid = true;
+            
+        
+            document.getElementById('updateUserForm').addEventListener('input', function(event) {
+                const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+                const email = document.getElementById('update_email').value;
+                const phoneNumber = document.getElementById('update_telephone').value;
+                const password = document.getElementById('update_mdp').value;
+                const passwordRepeat = document.getElementById('repeat_update_mdp').value;
+    
+                // Check email
+                if(emailRegex.test(document.getElementById('update_email').value)) {
+                    emailInput.style.borderColor = 'green';
+                } else {
+                    allValid = false;
+                    emailInput.style.borderColor = 'red';
+                    
+                };
+    
+                // Check name
+                if(document.getElementById('update_nom').value.length > 0) {
+                    nameInput.style.borderColor = 'green';
+                } else {
+                    allValid = false;
+                    nameInput.style.borderColor = 'red';
+                }
+    
+                // Check first name
+                if(document.getElementById('update_prenom').value.length > 0) {
+                    firstNameInput.style.borderColor = 'green';
+                } else {
+                    allValid = false;
+                    firstNameInput.style.borderColor = 'red';
+                }
+    
+                // Check phone number
+                if(phoneNumber.length === 10) {
+                    phoneNumberInput.style.borderColor = 'green';
+                } else {
+                    allValid = false;
+                    phoneNumberInput.style.borderColor = 'red';
+                }
+    
+                // Check password
+                document.getElementById('update_mdp').addEventListener('input', function() {
+                    let passwordValid = true;
+    
+                    const requirements = {
+                        length: {
+                            regex: /.{12,}/,
+                            element: document.getElementById('length')
+                        },
+                        uppercase: {
+                            regex: /[A-Z]/,
+                            element: document.getElementById('uppercase')
+                        },
+                        lowercase: {
+                            regex: /[a-z]/,
+                            element: document.getElementById('lowercase')
+                        },
+                        number: {
+                            regex: /[0-9]/,
+                            element: document.getElementById('number')
+                        },
+                        special: {
+                            regex: /[!@#$%^&*(),.?":{}|<>]/,
+                            element: document.getElementById('special')
+                        }
+                    };
+    
+                    for (const key in requirements) {
+                        if (requirements[key].regex.test(document.getElementById('update_mdp').value)) {
+                            requirements[key].element.classList.remove('invalid');
+                            requirements[key].element.classList.add('valid');
+                        } else {
+                            requirements[key].element.classList.remove('valid');
+                            requirements[key].element.classList.add('invalid');
+                            passwordValid = false;
+                        }
+                    }
+    
+                    if (document.getElementById('update_mdp').value === '') {
+                        for (const key in requirements) {
+                            requirements[key].element.classList.remove('valid');
+                            requirements[key].element.classList.remove('invalid');
+                            passwordValid = false;
+                        }
+                    }
+    
+                    if (passwordValid) {
+                        passwordInput.style.borderColor = 'green';
+                    } else {
+                        allValid = false;
+                        passwordInput.style.borderColor = 'red';
+                    }
+                });
+    
+                document.getElementById('repeat_update_mdp').addEventListener('input', function() {
+                    if (document.getElementById('update_mdp').value === document.getElementById('repeat_update_mdp').value) {
+                        passwordRepeatInput.style.borderColor = 'green'; // Highlight in green if matching
+                    } else {
+                        allValid = false;
+                        passwordRepeatInput.style.borderColor = 'red'; // Highlight in red if not matching
+                    }
+                });
+    
+            });
+    
+            document.getElementById('updateUserForm').addEventListener('submit', function(event) {
+                event.preventDefault();  // Empêcher la soumission normale du formulaire
+                // Récupérer les valeurs du formulaire
+
+                if(old_password !== '' && document.getElementById('update_mdp').value !== '' && document.getElementById('update_mdp').value !== old_password) {
+                    console.log('Old password: ' + old_password);
+                    console.log('New password: ' + document.getElementById('update_mdp').value);
+                    allValid = false;
+                }
+
+                if(document.getElementById('type_utilisateur').value !== 'Administrateur' && document.getElementById('type_utilisateur').value !== 'Recruteur' && document.getElementById('type_utilisateur').value !== 'Candidat') {
+                    allValid = false;
+                }
+
+                var formData = {
+                    email: document.getElementById('update_email').value,
+                    nom: document.getElementById('update_nom').value,
+                    prenom: document.getElementById('update_prenom').value,
+                    telephone: document.getElementById('update_telephone').value,
+                    mdp: document.getElementById('update_mdp').value,
+                    mdp_repete: document.getElementById('repeat_update_mdp').value
+                };
+                
+                // Envoi des données du formulaire en utilisant fetch API
+                fetch('/users/', {
+                    method: "PUT",
+                    headers: {
+                        "content-Type": "application/json",
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.status === 'success') {
+                        alert("Mise à jour de l'utilisateur réussie.");
+                        // Recharger la page
+                        window.location.reload();
+                    } else {
+                        alert('Erreur lors de la soumission du formulaire');
+                    }
+                })
+                .catch((error) => {
+                    console.log("Erreur lors de la mise à jour de l'utilisateur:", error);
+                    alert("Erreur lors de la mise à jour de l'utilisateur:");
+                });
+    
+                // Empecher la soumission du formulaire tantque tous les champs ne sont pas valides
+                document.querySelector('input[type="submit"]').disabled = !allValid;
+            });
+    
+        });
+    
+        
+    </script>
+
+</body>
+
+
+
+</html>
+
