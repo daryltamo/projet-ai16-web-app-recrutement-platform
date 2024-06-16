@@ -187,7 +187,7 @@
             })
                 .then(response => response.json())
                 .then(data => {
-                    console.log(data);
+                    console.log("\n\n/candidat/gestionDesCandidaturesCandidat" + data + "\n\n");
                     if (data.status === 'success') {
                         alert(data.message);
                         // window.location.reload(); //
@@ -195,7 +195,6 @@
                     } else {
                         alert(data.error);
                     }
-                    
                 })
                 .catch(error => {
                     console.error(error);

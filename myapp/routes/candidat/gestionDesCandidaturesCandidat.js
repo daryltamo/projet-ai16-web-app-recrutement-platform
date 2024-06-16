@@ -142,7 +142,7 @@ router.delete('/:id_offre_demploi', function(req, res) {
             if (result) {
                 res.status(200).json({
                     message: 'Candidature supprimee',
-                    status: error,
+                    status: "success",
                 });
             } else {
                 res.status(500).json( {
