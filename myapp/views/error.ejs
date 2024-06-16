@@ -68,7 +68,12 @@
     <script>
         setTimeout(function() {
             //window.location.href = "/";
-            window.location.href = session ? session.homepage : '/';
+            if (session) {
+                window.location.href = session.homepage;
+            } else {
+                console.log("No session found:....Redirecting to defaulthomepage.");
+                window.location.href = "/";
+            }
         }, 3000);
     </script>
 
