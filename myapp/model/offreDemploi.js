@@ -233,6 +233,26 @@ module.exports = {
         });
     },
 
+    readPublishedDetails: function (idoffer,callback) {
+        // recuperer toutes les offresDemploi publiees depuis la BD
+        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste WHERE num=?";
+
+        db.query(sql_query, [idoffer], function (err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallPublishedDetails) des offresDemploi: " + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("offresDemploi publiees trouvees. - (readallPublishedDetails)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readallPublishedDetails) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readallPublishedDetails)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
     troncateDate: function (date) {
         const new_date = date;
         const yyyy = new_date.getFullYear();
