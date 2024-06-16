@@ -2,6 +2,12 @@ var express = require("express");
 var router = express.Router();
 var offreDemploiModel = require("../../model/offreDemploi");
 
+router.get('/', function(req, res) {
+    res.render('../views/recruteur/creationOffreForm', {
+        title: "Creation d'une offre d'emploi",
+    });
+});
+
 router.post('/:num_offre', function(req, res) {
     const num_offre = req.params.num_offre;
     const intitule = req.body.intitule;

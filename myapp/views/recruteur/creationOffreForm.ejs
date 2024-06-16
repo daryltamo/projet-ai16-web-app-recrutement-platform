@@ -121,7 +121,7 @@
             };
 
             // Envoi des données du formulaire en utilisant fetch API
-            fetch('/offreDemploi/addoffer', {
+            fetch('/offreDemploi/addOffer', {
                 method: "POST",
                 headers: {
                     "content-Type": "application/json",
@@ -130,10 +130,16 @@
             })
                 .then(response => response.json())
                 .then(data => {
-                    console.log('Success:', data);
-                    alert('offre d\'emploi enregistree avec succès!');
-                    window.location.href = '/offreDemploi';
+                    console.log("\n" + data + "\n");
 
+                    if(data.status === 'success') {
+                        alert(data.message);
+                        setTimeout(function() {
+                            window.location.href = "/offreDemploi";
+                        }, 2000);
+                    } else {
+                        alert('Erreur lors de la création de l\'offre d\'emploi');
+                    }
                 })
                 .catch((error) => {
                     console.log('Error:', error);
