@@ -232,7 +232,7 @@
                         document.getElementById('updateForm').style.display = 'block';
 
                     } else  {
-                        console.log('Erreur:', data.message);
+                        console.log('Erreur:', data);
                     }
 
                 })
@@ -277,7 +277,7 @@
                         // Recharger la page pour refléter la modification
                         window.location.reload();
                     } else {
-                        console.log('Erreur:', data.message);
+                        console.log('Erreur:', data);
                         alert(data.message);
                     }
                 })

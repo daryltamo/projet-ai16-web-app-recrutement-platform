@@ -151,10 +151,14 @@
                         if(data.status === 'success') {
                             alert(data.message);
                             window.location.reload();
+                        } else {
+                            consol.log(data.error)
+                            alert("Echec de la suppression de l'organisation.");
                         }
                     })
                     .catch((error) => {
                         console.log('Error:', error);
+                        alert("Une erreur est survenue lors de la suppression de l'organisation.");
                     });
             }
         }
@@ -185,12 +189,14 @@
                     document.getElementById("updateOrganisationForm").style.display = "block";
 
                 } else {
-                    console.log('Erreur: ' + data.message);
+                    console.log('Erreur: ' + data.error);
+                    alert("Echec de la récupération des informations de l'organisation.");
+
                 }
             })
             .catch((error) => {
                 console.log('Erreur:' + error);
-                alert(error.message);
+                alert("Erreur lors de la récupération des informations de l'organisation.");
             });
         }
 
@@ -217,10 +223,14 @@
                     if(data.status === 'success') {
                         alert(data.message);
                         window.location.reload();
+                    } else {
+                        console.log(data.error);
+                        alert("Echec de la mise à jour de l'organisation.");
                     }
                 })
                 .catch((error) => {
                     console.log('Error:', error);
+                    alert("Une erreur est survenue lors de la mise à jour de l'organisation.");
                 });
 
         });
