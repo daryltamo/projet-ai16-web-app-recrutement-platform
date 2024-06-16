@@ -52,6 +52,7 @@ router.get('/:num_offre', function(req, res) {
     const num_offre = req.params.num_offre;
     res.render('../views/candidat/candidatureAUneOffreForm', {
         title: 'MT Rec - Candidature a une offre',
+        num_offre: num_offre,
     });
 });
 
