@@ -102,8 +102,9 @@ router.post('/connectUser', async function(req, res) {
 
 router.get('/disconnectUser', function(req, res) {
     try {
+        console.log("Deconnexion de l'utilisateur(id_utilisateur: " + req.session.id_utilisateur + ", email: " + req.session.mail + ")");
         session.deleteSession(req.session);
-        res.redirect("/connexion");
+        res.redirect("/"); // Rediriger vers la page d'accueil
     } catch (error) {
         console.log("Erreur lors de la deconnexion de l'utilisateur" + error + ". - (GET /connexion/disconnectUser)");
     }
