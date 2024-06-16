@@ -67,8 +67,9 @@
 
     <script>
         setTimeout(function() {
-            window.location.href = "/";
-        }, 10000);
+            //window.location.href = "/";
+            window.location.href = session ? session.homepage : '/';
+        }, 3000);
     </script>
 
 </body>
