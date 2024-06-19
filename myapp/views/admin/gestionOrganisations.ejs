@@ -160,7 +160,7 @@
 
         function updateOrganisation(siren) {
             fetch('/organisation/' + siren, {
-                method: "PUT",
+                method: "GET",
                 headers: {
                     "content-Type": "application/json"
                 }
@@ -183,6 +183,36 @@
 
                     document.getElementById("updateOrganisationForm").style.display = "block";
 
+                    document.getElementById("updateOrgForm").addEventListener("submit", function(event) {
+                        event.preventDefault();
+
+                        var formData = {
+                            siren: document.getElementById("update_siren").value,
+                            nom: document.getElementById("update_nom_org").value,
+                            siege_social: document.getElementById("update_siege_social").value,
+                            type_assos: document.getElementById("update_type_assos").value,
+                        };
+                        
+                        fetch('/organisation/' + formData['siren'], {
+                            method: "PUT",
+                            headers: {
+                                "content-Type": "application/json"
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log(data);
+                                if(data.status === 'success') {
+                                    alert(data.message);
+                                    window.location.reload();
+                                }
+                            })
+                            .catch((error) => {
+                                console.log('Error:', error);
+                            });
+                    });
+
                 } else {
                     console.log('Erreur: ' + data.message);
                 }
@@ -192,37 +222,6 @@
                 alert(error.message);
             });
         }
-
-        document.getElementById("updateOrgForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            var formData = {
-                siren: document.getElementById("update_siren").value,
-                nom: document.getElementById("update_nom_org").value,
-                siege_social: document.getElementById("update_siege_social").value,
-                type_assos: document.getElementById("update_type_assos").value,
-            };
-            
-            fetch('/organisation/' + formData['siren'], {
-                method: "PUT",
-                headers: {
-                    "content-Type": "application/json"
-                },
-                body: JSON.stringify(formData)
-            })
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data);
-                    if(data.status === 'success') {
-                        alert(data.message);
-                        window.location.reload();
-                    }
-                })
-                .catch((error) => {
-                    console.log('Error:', error);
-                });
-
-        });
 
     </script>
 
