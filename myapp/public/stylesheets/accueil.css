@@ -99,7 +99,7 @@ footer .container nav a {
 }
 
 .logo {
-    max-width: 100%;
+    max-width: 25%;
     margin-left: 10px;
     height: auto;
 }
@@ -194,6 +194,15 @@ h3 {
     align-items: center;
     justify-content: space-around;
 }
+
+.disposition_barre_recherche {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
 .disposition_verticale {
     display: flex;
     flex-direction: column;

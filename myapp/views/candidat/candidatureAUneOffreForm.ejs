@@ -25,7 +25,6 @@
             <nav>
                 <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
                 <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
-                <a href="/candidat/listeOffres">Liste des offres</a>
                 <a href="/candidat/monCompteCandidat">Mon compte</a>
                 <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
             </nav>
@@ -40,10 +39,10 @@
             <div class="formulaire">
 
                 <div id="candidatureFormDiv" class="titre-formulaire" >
-                    <h3>Candidature à une offre d'emploi <%=num_offre%> </h3>
+                    <h3>Candidature à une offre d'emploi </h3>
                 </div>
 
-                <form id="candidatureForm" action="/candidat/candidatureAUneOffre/upload?num_offre=<%=num_offre%>" method="POST" enctype="multipart/form-data">
+                <form id="candidatureForm" action="/candidat/candidatureAUneOffre/upload?id_offre=<%=id_offre%>" method="POST" enctype="multipart/form-data">
                     <label for="cv">CV:</label>
                     <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx">
                     
@@ -101,7 +100,7 @@
             var formData = new FormData(this);
 
             // Envoi des données du formulaire en utilisant fetch API
-            fetch("/candidat/candidatureAUneOffre/upload?num_offre=<%=num_offre%>", {
+            fetch("/candidat/candidatureAUneOffre/upload?id_offre=<%=id_offre%>", {
                 method: "POST",
                 body: formData
             })

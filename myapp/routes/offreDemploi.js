@@ -25,6 +25,19 @@ router.get('/', function(req, res, next) {
     }
 });
 
+router.get('/candidat/filterOffers', function(req, res, next) {
+    try {
+
+    }
+    catch (error) {
+        res.status(500).json({
+            error: "Echec du filtre des offres d'emploi.",
+        });
+        console.log("Echec du filtre des offres d'emploi: " + error);
+        next(error);
+    }
+});
+
 // GET route for /offreDemploi/:id
 router.get('/:id', function(req, res, next) {
     const num_offre = req.params.id;

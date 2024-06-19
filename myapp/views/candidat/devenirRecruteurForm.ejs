@@ -20,11 +20,10 @@
             <div class="logo">
                 <a href="/candidat/accueilCandidat"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
             </div>
-            
+
             <nav>
                 <a href="/candidat/devenirRecruteur">Devenir recruteur</a>
                 <a href="/candidat/gestionDesCandidaturesCandidat">Gérer mes candidatures</a>
-                <a href="/candidat/listeOffres">Liste des offres</a>
                 <a href="/candidat/monCompteCandidat">Mon compte</a>
                 <a href="/connexion/disconnectUser" class="deconnexion">Deconnexion</a>
             </nav>
@@ -36,9 +35,20 @@
     <main class="content">
         <div>
 
-            <div>
+            <div class="formulaire">
 
+                <div class="titre-formulaire">
+                    <h3>Devenir recruteur</h3>
+                </div>
 
+                <form action="/candidat/devenirRecruteur" method="post" id="recrutorForm">
+                    <label for="siren">SIREN : </label>
+                    <input type="text" id="siren" name="siren" required>
+                    
+                    <input type="submit" value="Demander à rejoindre une organisation">
+                    <input type="reset" value="Effacer">
+                </form>
+                
             </div>
 
         </div>

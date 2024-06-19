@@ -117,7 +117,7 @@ module.exports = {
                 console.log("Erreur lors de la lecture (readallCandidat) de tous les utilisateurs: " + err);
                 callback(null);
             } else {
-                if(results.length > 0) {
+                if(results.length >= 0) {
                     console.log("Candidats trouves avec succes. - (readallCandidat)");
                     callback(results);
                 } else {
@@ -232,6 +232,7 @@ module.exports = {
         try {
             db.query(sql_query, [email], function (err, result) { 
                 if (err) {
+                    console.log("Erreur dans areValid avec la query SQL")
                     throw err;
                 } else {
                     if (result.length >= 1 && result[0].mot_de_passe === SHA2.SHA224(password).toString("hex")) { 

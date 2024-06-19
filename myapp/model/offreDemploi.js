@@ -123,6 +123,27 @@ module.exports = {
         });
     },
 
+    readOffersWithLinkedDatas: function (callback) {
+        // recuperer toutes les offresDemploi publiees depuis la BD
+        const NEED_OFFER_STATE = "publié";
+        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste WHERE etat= ?";
+
+        db.query(sql_query, [NEED_OFFER_STATE], function (err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readallPublishedDetails) des offresDemploi: " + err);
+                callback(null);
+            } else {
+                if (result.length > 0) {
+                    console.log("offresDemploi publiees trouvees. - (readallPublishedDetails)");
+                    callback(result);
+                } else {
+                    console.log("Erreur lors de la lecture (readallPublishedDetails) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readallPublishedDetails)");
+                    callback(null);
+                }
+            }
+        });
+    },
+
     update:function (num_offre, date_validite, indication, num_docs_req, etat, recruteur, callback) {
         // mettre a jour une offreDemploi dans la BD
         let sql_query = "UPDATE offreDemploi SET date_validite= ?, indication= ?, num_docs_req= ?, etat= ?, id_recruteur= ? WHERE num= ?";
@@ -212,41 +233,41 @@ module.exports = {
         });
     },
 
-    readallPublishedDetails: function (callback) {
+    readOfferWithLinkedDatas: function (idoffer, callback) {
         // recuperer toutes les offresDemploi publiees depuis la BD
-        const NEED_OFFER_STATE = "publié";
-        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste WHERE etat= ?";
-
-        db.query(sql_query, [NEED_OFFER_STATE], function (err, result) {
+        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste WHERE num=?";
+        db.query(sql_query, [idoffer], function (err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (readallPublishedDetails) des offresDemploi: " + err);
+                console.log("Erreur lors de la lecture (readOffersWithLinkedDatas) des offresDemploi: " + err);
                 callback(null);
             } else {
                 if (result.length > 0) {
-                    console.log("offresDemploi publiees trouvees. - (readallPublishedDetails)");
+                    console.log("offresDemploi publiees trouvees. - (readOffersWithLinkedDatas)");
                     callback(result);
                 } else {
-                    console.log("Erreur lors de la lecture (readallPublishedDetails) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readallPublishedDetails)");
+                    console.log("Erreur lors de la lecture (readOffersWithLinkedDatas) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readOffersWithLinkedDatas)");
                     callback(null);
                 }
             }
         });
     },
 
-    readPublishedDetails: function (idoffer,callback) {
+    readFilteredOffersWithLinkedDatas: function (salaire, type_metier, nom_organisation, lieu_mission, intitule, callback) {
         // recuperer toutes les offresDemploi publiees depuis la BD
-        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste WHERE num=?";
+        const NEED_OFFER_STATE = "publié";
+        console.log("Salaire : ", salaire);
+        let sql_query = "SELECT * FROM offreDemploi NATURAL JOIN ficheDePoste JOIN organisation ON ficheDePoste.id_organisation = organisation.siren WHERE etat=? AND salaire >=? AND type_metier LIKE CONCAT('%',?) AND nom LIKE CONCAT('%',?) AND lieu_mission LIKE CONCAT('%',?) AND intitule LIKE CONCAT('%',CONCAT(?,'%'))";
 
-        db.query(sql_query, [idoffer], function (err, result) {
+        db.query(sql_query, [NEED_OFFER_STATE, salaire, type_metier, nom_organisation, lieu_mission, intitule], function (err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (readallPublishedDetails) des offresDemploi: " + err);
+                console.log("Erreur lors de la lecture (readOffersWithLinkedDatas) des offresDemploi: " + err);
                 callback(null);
             } else {
-                if (result.length > 0) {
-                    console.log("offresDemploi publiees trouvees. - (readallPublishedDetails)");
+                if (result.length >= 0) {
+                    console.log("offresDemploi publiees trouvees. - (readOffersWithLinkedDatas)");
                     callback(result);
                 } else {
-                    console.log("Erreur lors de la lecture (readallPublishedDetails) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readallPublishedDetails)");
+                    console.log("Erreur lors de la lecture (readOffersWithLinkedDatas) de offresDemploi: aucune offreDemploi trouvee / echec de la requete SQL. - (readOffersWithLinkedDatas)");
                     callback(null);
                 }
             }
@@ -256,7 +277,7 @@ module.exports = {
     troncateDate: function (date) {
         const new_date = date;
         const yyyy = new_date.getFullYear();
-        let mm = new_date.getMonth() + 1; // Months start at 0!
+        let mm = new_date.getMonth() + 1;
         let dd = new_date.getDate();   
 
         if (dd < 10) dd = '0' + dd;
@@ -264,6 +285,5 @@ module.exports = {
 
         return dd + '/' + mm + '/' + yyyy;
     }
-    // other functions are to be implemented here
 }
 

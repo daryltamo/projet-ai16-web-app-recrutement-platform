@@ -34,7 +34,7 @@ router.get('/', function(req, res) {
 
     candidatureModel.readallforCandidat(id_candidat, function(results){
         if (results) {
-            res.render('candidat/gestionDesCandidaturesCandidat', {
+            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
                 title: 'MT Rec - Gestion des candidatures du candidat' + id_candidat,
                 candidatures: results,
                 message: 'Candidatures trouvees'
@@ -139,15 +139,9 @@ router.delete('/:id_offre_demploi', function(req, res) {
     
     candidatureModel.delete(id_candidat, id_offre_demploi, function(result) {
         if (result) {
-            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
-                title: 'MT Rec - Gestion des candidatures',
-                message: 'Candidature supprimee'
-            });
+            res.json({'status': 'success'});
         } else {
-            res.render('../views/candidat/gestionDesCandidaturesCandidat', {
-                title: 'MT Rec - Gestion des candidatures',
-                message: 'Echec de la suppression de la candidature'
-            });
+            res.json({'status': 'error'});
         }
     });
 });
