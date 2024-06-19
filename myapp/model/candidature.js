@@ -2,26 +2,25 @@ const { DES } = require("crypto-js");
 var db = require("./db.js");
 
 module.exports = {
-    create: function (id_candidat, id_offre_demploi, callback) {
-        console.log(id_candidat, " ",id_offre_demploi)
-        let sql_query = "INSERT INTO candidature (id_candidat, id_offre_demploi, date_candidature) VALUES (?,?,CURRENT_DATE())";
-
-        db.query(sql_query, [id_candidat, id_offre_demploi], function(err, result) {
-            if (err) {
-                console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): " + err);
-                callback(false);
-            } else {
-                if (result.affectedRows === 1) {
-                    console.log("Candidature(id=" + result.insertId + ") creee avec succes. - (create)");
-                    callback(true);
-            } else {
-                console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): Echec de la requete SQL - (create)");
-                callback(false);
-            }
-        }
-        }); 
-
-        callback(true); // create pieceJointe succeeded
+    create: function (id_candidat, id_offre_demploi) {
+		return new Promise((resolve, reject) => {
+			let sql_query = "INSERT INTO candidature (id_candidat, id_offre_demploi, date_candidature) VALUES (?,?,CURRENT_DATE())";
+			db.query(sql_query, [id_candidat, id_offre_demploi], function(err, result) {
+				if (err) {
+					console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): " + err);
+					reject(false);
+				}
+				else {
+					if (result.affectedRows === 1) {
+						console.log("Candidature(id=" + result.insertId + ") creee avec succes. - (create)");
+						resolve(true);
+					}else {
+						console.log("Erreur lors de la creation de candidature(id_candidat=" + id_candidat + ", id_offre_demploi=" + id_offre_demploi + "): Echec de la requete SQL - (create)");
+						reject(false);
+					}
+				}
+			});
+		});
     },
 
     

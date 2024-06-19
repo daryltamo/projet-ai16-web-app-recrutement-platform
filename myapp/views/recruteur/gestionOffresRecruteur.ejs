@@ -44,7 +44,7 @@
 
             <div class="disposition_verticale">
                 <div>
-                    <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationOffre')"> Créer une offre </button>
+                    <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationOffreForm')"> Créer une offre </button>
                 </div>
 
                 <div class="tableau">
@@ -70,7 +70,7 @@
                                         <%= offer.num %>
                                     </td>
                                     <td>
-                                        <%= offer.id_ficheDePoste %>
+                                        <%= offer.id_fichedeposte %>
                                     </td>
                                     <td>
                                         <%= offer.num_docs_req %>
@@ -79,7 +79,7 @@
                                         <%= offer.etat %>
                                     </td>
                                     <td>
-                                        <%= offer.date_validite %>
+                                        <%= offer.date_validite.toLocaleDateString('fr-FR') %>
                                     </td>
                                     <td>
                                         <button class="btn btn-outline btn-warning" onclick="updateOffer('<%= offer.num %>')"> Modifier </button>

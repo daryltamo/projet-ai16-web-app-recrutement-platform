@@ -184,7 +184,7 @@ app.use('/candidat/listeOffres', candidatlisteOffresRouter);
 app.use('/recruteur/monCompteRecruteur', recruteurmonCompteRecruteurRouter);
 app.use('/recruteur/accueilRecruteur', recruteuraccueilRecruteurRouter);
 app.use('/recruteur/creationFicheDePoste', recruteurcreationFicheDePosteRouter);
-app.use('/recruteur/creationOffre', recruteurCreationOffreRouter);
+app.use('/recruteur/creationOffreForm', recruteurCreationOffreRouter);
 app.use('/recruteur/demandeRejoindreOrg', recruteurdemandeRejoindreOrgRouter);
 app.use('/recruteur/detailCandidatureRecruteur', recruteurdetailCandidatureRecruteurRouter);
 app.use('/recruteur/detailOffreRecruteur', recruteurdetailOffreRecruteurRouter);
