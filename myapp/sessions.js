@@ -32,6 +32,17 @@ module.exports = {
                         session.date_creation = user.date_creation_compte;
                         session.id_offre_demploi = 0;
 
+                        if(role === "Administrateur") {
+                            session.homepage = "/admin/accueilAdmin";
+                        } else if (role === "Recruteur") {
+                            session.homepage = "/recruteur/accueilRecruteur";
+                        } else if (role === "Candidat") {
+                            session.homepage = "/candidat/accueilCandidat";
+                        } else {
+                            session.homepage = "/"
+                            console.log("Unknown role: " + role); // Should never happen
+                        }
+
                         session.save(function (err) {
                             console.log(err);
                         });
