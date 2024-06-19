@@ -124,12 +124,53 @@ router.post('/addUser', function(req, res, next) {
 
 router.put('/', function(req, res, next) {
     try {
+        console.log(req.body); // DEBUG
+        const email = req.body.email; console.log(email);
+        const nom = req.body.nom;
+        const prenom = req.body.prenom;
+        const num_telephone = req.body.telephone;
+        const mot_de_passe = req.body.mdp;
+
+        console.log("Test de modification d'un utilisateur. - (PUT /users/)");
+
+        userModel.update(email, nom, prenom, num_telephone, mot_de_passe, function(success) {
+            if (success) {
+                console.log("Utilisateur modifie avec succes. - (PUT /users/)");
+
+                res.status(200).json({
+                    message: "Utilisateur modifie avec succes.",
+                    status: 'success',
+                });
+            } else {
+                console.log("Utilisateur non modifie. - (PUT /users/)");
+
+                res.status(500).json({
+                    error: "Echec de modification de l'utilisateur",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de modification de l'utilisateur: " + error + ". - (PUT /users/)");
+
+        res.status(500).json({
+            error: "Echec de modification de l'utilisateur",
+            status: 'error',
+        });
+    }
+});
+
+router.put('/updateUser', function(req, res, next) {
+    try {
+        console.log(req.body); // DEBUG
+
         const email = req.body.email;
         const nom = req.body.nom;
         const prenom = req.body.prenom;
         const num_telephone = req.body.telephone;
         const mot_de_passe = req.body.mdp;
 
+        
         console.log('Test de modification d\'un utilisateur');
 
         userModel.update(email, nom, prenom, num_telephone, mot_de_passe, function(success) {
