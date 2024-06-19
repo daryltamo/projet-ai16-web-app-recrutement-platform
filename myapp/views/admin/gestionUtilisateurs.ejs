@@ -41,7 +41,7 @@
         <div>
             <div class="disposition_verticale">
 
-                <div class="formulaire" id="updateUtilisateurFormDiv" style="display: none;">
+                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
 
                     <div class="titre-formulaire">
                         <h3>Update User Information</h3>
@@ -49,47 +49,21 @@
                     
                     <form id="updateUserForm" action="/users/", method="PUT">
                         Email: <input type="text" id="update_email" name="email" required><br>
-                        <div id="emailWarning" style="display: none;" ></div>
-
                         Nom: <input type="text" id="update_nom" name="nom" required><br>
-                        <div id="nameWarning" style="display: none;" ></div>
-
                         Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
-                        <div id="firstNameWarning" style="display: none;" ></div>
-
                         Téléphone: <input type="tel" id="update_telephone" name="telephone" required><br>
-                        <div id="phoneNumberWarning" style="display: none;" ></div>
-
                         Type utilisateur: <input type="text" id="update_type_utilisateur" name="type_utilisateur" required><br>
-                        <div id="userTypeWarning" style="display: none;" ></div>
-
                         Ancien Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
-
                         Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
-                        <div id="newPasswordWarning" style="display: none;" ></div>
-
                         Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
-                        <div id="newPasswordConfirmationWarning" style="display: none;" ></div>
                         
-                        <center>
-                            <br>
-                            <ul class="password-requirements" id="password-requirements">
-                                <li id="length" class="invalid">Le mot de passe doit contenir au moins 12 caractères</li>
-                                <li id="uppercase" class="invalid">Au moins une majuscule</li>
-                                <li id="lowercase" class="invalid">Au moins une minuscule</li>
-                                <li id="number" class="invalid">Au moins un chiffre</li>
-                                <li id="special" class="invalid">Au moins un caractère spécial</li>
-                            </ul>
-                            <br>
-                        </center>
                         
                         <input type="submit" value="Soumettre">
                         <button type="button" onclick="hideUpdateForm()">Annuler</button>
                     </form>
 
                 </div>
-
-            <% if(users.length > 0) { %>
+                
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -142,9 +116,7 @@
                         
                     </table>
                 </div>
-            <% } else { %>
-                <h3>Aucun utilisateur n'a trouvé pour le momeent !</h3>
-            <% } %>
+
 
             </div>
 
@@ -308,6 +280,7 @@
                         };
 
                         fetch('/users/', {
+
                             method: "PUT",
                             headers: {
                                 "content-Type": "application/json"
@@ -326,7 +299,9 @@
                                     window.location.reload();
                                 } else {
                                     console.log('Erreur:' + data.message);
+
                                     alert(data.error);
+
                                 }
                             })
                             .catch((error) => {
@@ -536,13 +511,8 @@
                         passwordInput.style.borderColor = 'red';
                     }
 
-                    if(document.getElementById('update_type_utilisateur').value !== 'Administrateur' && document.getElementById('update_type_utilisateur').value !== 'Recruteur' && document.getElementById('update_type_utilisateur').value !== 'Candidat') {
-                        document.getElementById('update_type_utilisateur').style.borderColor = 'red';
+                    if(document.getElementById('type_utilisateur').value !== 'Administrateur' && document.getElementById('type_utilisateur').value !== 'Recruteur' && document.getElementById('type_utilisateur').value !== 'Candidat') {
                         allValid = false;
-                        document.getElementById('userTypeWarning').style.display = 'block';
-                        document.getElementById('userTypeWarning').textContent = 'Administrateur, Recruteur ou Candidat';
-                    } else {
-                        document.getElementById('update_type_utilisateur').style.borderColor = 'green';
                     }
 
                 });
@@ -558,11 +528,11 @@
                     }
                 });
 
+                // Empecher la soumission du formulaire tantque tous les champs ne sont pas valides
+                document.querySelector('input[type="submit"]').disabled = !allValid;
+    
             });
-
-            console.log(allValid);
-             // Empecher la soumission du formulaire tantque tous les champs ne sont pas valides
-             document.querySelector('input[type="submit"]').disabled = !allValid;
+    
 
         });
        
