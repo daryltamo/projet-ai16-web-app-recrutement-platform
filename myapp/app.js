@@ -88,7 +88,7 @@ app.use(sessions({
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
   const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
-  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirRecruteur", "/candidat/listeOffres"]; //list des urls candidat
+  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirRecruteur", "/candidat/listeOffres", "/candidat/filterOffers"]; //list des urls candidat
   const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste"]; //list des urls recruteur
   const administrateurPaths = ["/admin/accueilAdmin", "/admin/monCompteAdmin", "/admin/gestionOrganisations", "/admin/gestionRecruteurs", "/admin/gestionUtilisateurs", "/admin/listeDemandesAjoutOrg", "/admin/listeDemandesRejoindreOrg", "/admin/listeOrganisations"]; //list des urls recruteur
 
@@ -96,11 +96,10 @@ app.all("*", function (req, res, next) {
   console.log(req.path)
   if (nonSecurePaths.includes(req.path)) return next();
   //authenticate user
-
   if (candidatPaths.includes(req.path)) {
     if (sessionFonctions.isConnected(req.session, "Candidat")) 
     {
-      return next();
+        return next();
     }  
     else 
     {
@@ -185,7 +184,7 @@ app.use('/candidat/listeOffres', candidatlisteOffresRouter);
 app.use('/recruteur/monCompteRecruteur', recruteurmonCompteRecruteurRouter);
 app.use('/recruteur/accueilRecruteur', recruteuraccueilRecruteurRouter);
 app.use('/recruteur/creationFicheDePoste', recruteurcreationFicheDePosteRouter);
-app.use('/recruteur/creationOffre', recruteurCreationOffreRouter);
+app.use('/recruteur/creationOffreForm', recruteurCreationOffreRouter);
 app.use('/recruteur/demandeRejoindreOrg', recruteurdemandeRejoindreOrgRouter);
 app.use('/recruteur/detailCandidatureRecruteur', recruteurdetailCandidatureRecruteurRouter);
 app.use('/recruteur/detailOffreRecruteur', recruteurdetailOffreRecruteurRouter);

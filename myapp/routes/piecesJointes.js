@@ -16,6 +16,7 @@ const storage = multer.diskStorage({
     }
 });
 
+
 // Initialize multer with the storage configuration
 const upload = multer({ storage: storage });
 
@@ -234,7 +235,7 @@ router.get('/:id/preview', function(req, res, next) {
 // Upload file (add a row in piecesJointes table and put file in uploads folder)
 router.post('/upload', function(req, res, next) {
     try {
-        piecesJointes.upload(req, function(result) {
+        piecesJointes.create(req.session.id_utilisateur, req.query.id_offre, , function(result) {
             if (result) {
                 res.status(201).json({
                     message: "Piece jointe ajoutee avec succes.",
@@ -247,6 +248,7 @@ router.post('/upload', function(req, res, next) {
                 });
             }
         });
+        
     } catch (error) {
         res.status(500).json({
             error: "Echec de l'ajout de la piece jointe.",

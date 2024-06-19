@@ -5,6 +5,9 @@ var router = express.Router();
 router.get('/', function(req, res) {
     res.render('../views/candidat/monCompteCandidat', {
         title: 'MT Rec - Mon compte Candidat',
+        nom : req.session.nom,
+        prenom : req.session.prenom,
+        role : req.session.role
     });
 });
 

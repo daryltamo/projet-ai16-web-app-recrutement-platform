@@ -30,6 +30,7 @@ module.exports = {
                         session.id_organisation = user.id_organisation;
                         session.num_telephone = user.num_telephone;
                         session.date_creation = user.date_creation_compte;
+                        session.id_offre_demploi = 0;
 
                         if(role === "Administrateur") {
                             session.homepage = "/admin/accueilAdmin";

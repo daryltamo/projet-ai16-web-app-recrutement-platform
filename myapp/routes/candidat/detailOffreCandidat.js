@@ -5,7 +5,7 @@ var candidatureModel = require("../../model/candidature");
 
 router.get('/:num_offre', function(req, res) {
     const num_offre = req.params.num_offre;
-    offreDemploiModel.readPublishedDetails(num_offre, function(result) {
+    offreDemploiModel.readOfferWithLinkedDatas(num_offre, function(result) {
         if (result) {
             res.render('../views/candidat/detailOffreCandidat', {
                 title: 'MT Rec - Detail Offre Candidat',

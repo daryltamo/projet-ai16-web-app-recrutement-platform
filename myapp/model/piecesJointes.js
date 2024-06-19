@@ -2,24 +2,29 @@
 
 var db = require("./db.js");
 module.exports = {
-    create: function (id_candidat, num_offre, chemin_fichier, callback) {
-        // ajouter une nouvelle pièce jointe dans la BD
-        let sql_query = "INSERT INTO piecesJointes (candidature_candidat, candidature_offre_demploi, chemin) VALUES (?, ?, ?)";
+    create: function (id_candidat, id_offre_demploi, uploadedFiles, callback) {
+        console.log(id_candidat)
+        for (const field in uploadedFiles) {
+            console.log(`Processing files for field: ${field}`);
+            uploadedFiles[field].forEach(chemin => {
+                sql_query = "INSERT INTO piecesJointes (id_candidature_candidat, id_candidature_offre_demploi, chemin) VALUES (?, ?, ?)";
         
-        db.query(sql_query, [id_candidat, num_offre, chemin_fichier], function (err, result) {
-            if (err) {
-                console.log("Erreur lors de la creation de la pieceJointe(chemin = " + chemin_fichier + "): " + err);
-                callback(false); // create pieceJointe failed
-            } else {
-                if (result.affectedRows === 1) {
-                    console.log("pieceJointe(id=" + result.insertId + ") creee avec succes. - (create)");
-                    callback(true); // create pieceJointe succeeded
-                } else {
-                    console.log("Erreur lors de la creation de la pieceJointe(chemin = " + chemin_fichier + "): aucne piece jointe creee / echec de la requete SQL. - (create)");
-                    callback(false); // create pieceJointe failed
-                }
-            }
-        });
+                db.query(sql_query, [id_candidat, id_offre_demploi, chemin], async function (err, result) {
+                    if (err) {
+                        console.log("Erreur lors de la creation de la pieceJointe(chemin = " + chemin + "): " + err);
+                        callback(false); // create pieceJointe failed
+                    } else {
+                        if (result.affectedRows === 1) {
+                            console.log("pieceJointe(id=" + result.insertId + ") creee avec succes. - (create)");
+                            callback(true); // create pieceJointe successed
+                        } else {
+                            console.log("Erreur lors de la creation de la pieceJointe(chemin = " + chemin + "): aucne piece jointe creee / echec de la requete SQL. - (create)");
+                            callback(false); // create pieceJointe failed
+                        }
+                    }
+                });
+            });
+        }
     },
 
     read: function (id_piece_jointe, callback) {
