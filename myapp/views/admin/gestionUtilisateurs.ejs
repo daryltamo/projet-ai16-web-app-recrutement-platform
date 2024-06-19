@@ -57,13 +57,24 @@
                         Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
                         Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
                         
+                        <center>
+                            <br>
+                            <ul class="password-requirements" id="password-requirements">
+                                <li id="length" class="invalid">Le mot de passe doit contenir au moins 12 caractères</li>
+                                <li id="uppercase" class="invalid">Au moins une majuscule</li>
+                                <li id="lowercase" class="invalid">Au moins une minuscule</li>
+                                <li id="number" class="invalid">Au moins un chiffre</li>
+                                <li id="special" class="invalid">Au moins un caractère spécial</li>
+                            </ul>
+                            <br>
+                        </center>
                         
                         <input type="submit" value="Soumettre">
                         <button type="button" onclick="hideUpdateForm()">Annuler</button>
                     </form>
 
                 </div>
-                
+
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -448,7 +459,10 @@
                     }
 
                     if(document.getElementById('type_utilisateur').value !== 'Administrateur' && document.getElementById('type_utilisateur').value !== 'Recruteur' && document.getElementById('type_utilisateur').value !== 'Candidat') {
+                        document.getElementById('type_utilisateur').style.borderColor = 'red';
                         allValid = false;
+                    } else {
+                        document.getElementById('type_utilisateur').style.borderColor = 'green';
                     }
 
                 });
