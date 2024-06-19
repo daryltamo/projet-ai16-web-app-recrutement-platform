@@ -152,7 +152,7 @@ module.exports = {
         // mettre a jour un utilisateur dans la BD
         let sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, num_telephone = ?, type_utilisateur = ?, mot_de_passe = ? WHERE email = ?";
         
-        db.query(sql_query, [nom, prenom, num_telephone, type_utilisateur, SHA2.SHA224(mot_de_passe), email], function(err, result){
+        db.query(sql_query, [nom, prenom, num_telephone, type_utilisateur, SHA2.SHA224(mot_de_passe).toString("hex"), email], function(err, result){
             if (err) {
                 console.log("Erreur lors de la mise a jour (update) de l'utilisateur (email= " + email + "): " + err);
                 callback(false);
