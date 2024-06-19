@@ -164,7 +164,7 @@
 
         function updateOrganisation(siren) {
             fetch('/organisation/' + siren, {
-                method: "PUT",
+                method: "GET",
                 headers: {
                     "content-Type": "application/json"
                 }
