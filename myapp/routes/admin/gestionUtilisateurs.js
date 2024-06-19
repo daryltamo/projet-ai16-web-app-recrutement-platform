@@ -25,11 +25,12 @@ router.get('/', function(req, res) {
 router.put('/', function(req, res, next) {
     try {
         console.log(req.body); // DEBUG
-        
+
         const email = req.body.email;
         const nom = req.body.nom;
         const prenom = req.body.prenom;
         const num_telephone = req.body.telephone;
+        const type_utilisateur = req.body.type_utilisateur;
         const mot_de_passe = req.body.mdp;
 
         console.log('Test de modification d\'un utilisateur');
