@@ -7,7 +7,7 @@ router.get('/', function(req, res) {
     try {
         organisationModel.readall(function(result) {
             if(result) {
-                console.log("Lecture des organisations effectuee. - (GET /recruteur/demandeRejoindreOrg/)");
+                console.log("Lecture des organisations effectuee avec succes. - (GET /recruteur/demandeRejoindreOrg/)");
 
                 res.render('../views/recruteur/demandeRejoindreOrgForm', {
                     title: "MT Rec - Demande de rejoindre une organisation",
