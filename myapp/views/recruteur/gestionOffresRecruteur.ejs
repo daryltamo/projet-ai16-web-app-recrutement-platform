@@ -85,7 +85,7 @@
                                         <button class="btn btn-outline btn-warning" onclick="updateOffer('<%= offer.num %>')"> Modifier </button>
                                         <button class="btn btn-outline btn-success" onclick="deleteoffer('<%= offer.num %>')"> Supprimer </button>
                                         <button class="btn btn outline" onclick="consultOffer('<%= offer.num %>')">Consulter</button>
-                                        <button class="btn btn-outline" onclick="viewApplicationsToOffer('<%= offer.num %>')">Voir les candidatures</button>
+                                        <button class="btn btn-outline" onclick="viewApplicationsToOffer('/recruteur/gestionOffresRecruteur', '<%= offer.num %>')">Voir les candidatures</button>
                                     </td>
                                 </tr>
                             <% } ) %>
@@ -133,9 +133,22 @@
             // TODO
         }
 
-        function deleteoffer(num) {
-            // window.location.href = '/recruteur/suppressionOffre/' + num;
-            // TODO
+        function deleteoffer(url, num) {
+            fetch(`/recruteur/gestionOffresRecruteur/${num}`, {
+                method: 'DELETE',
+            })
+            .then(response => {
+                if (response.ok) {
+                    window.location.href = url;
+                } else {
+                    return response.json().then(error => {
+                        throw new Error(error.message);
+                    });
+                }
+            })
+            .catch(error => {
+                alert('Erreur lors de la suppression de l\'offre: ' + error.message); //MTODO
+            });
         }
 
         function consultOffer(num) {
