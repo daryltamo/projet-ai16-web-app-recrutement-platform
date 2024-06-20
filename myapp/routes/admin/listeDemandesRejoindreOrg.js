@@ -45,15 +45,16 @@ router.post('/accept/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
         // const id_demande = req.body.id_demande;
-        const id_utilisateur = req.body.id_utilisateur;
+        const email = req.session.mail;
+        // const email_org = req.body.email;
 
         const siren_org = req.body.siren_org;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
 
-        utilisateurModel.updateUserOrgUsingId(id_utilisateur, siren_org, function(success) { 
+        utilisateurModel.updateUserOrg(email, siren_org, function(success) { 
             if (success) {
-                console.log("Changement d'organisation de l'utilisateur (id_utilisateur: " + id_utilisateur + ") effectue. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+                console.log("Changement d'organisation de l'utilisateur (email: " + email + ") effectue. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
 
                 demandeModel.acceptDemandeJoindreOrg(id_demande, function(success) {
                     if (success) {
@@ -73,7 +74,7 @@ router.post('/accept/:id', function(req, res) {
                     }
                 });
             } else {
-                console.log("Echec du changement d'organisation de l'utilisateur (id_utilisateur: " + id_utilisateur + "). - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+                console.log("Echec du changement d'organisation de l'utilisateur (email: " + email + "). - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
 
                 res.status(500).json({
                     error: "Echec du changement d'organisation de l'utilisateur.",
@@ -187,80 +188,6 @@ router.get('/notpending', function(req, res) {
         });
     }
 });
-
-// Accepter une demande de rejoindre une organisation
-router.post('/accept/:id', function(req, res) {
-    try {
-        const id_demande = req.params.id;
-        // const id_demande = req.body.id_demande;
-        const siren_org = req.body.siren_org;
-        const nom_org = req.body.nom_org;
-        const raison = req.body.raison;
-
-        
-    
-        demandeModel.acceptDemandeJoindreOrg(id_demande, function(success) {
-            if (success) {
-                console.log("Acceptation de la demande de rejoindre une organisation effectuee. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
-
-                res.status(200).json({
-                    message: "Demande acceptee avec succes.",
-                    status: 'success',
-                });
-            } else {
-                console.log("Echec de l'acceptation de la demande de rejoindre une organisation. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
-
-                res.status(500).json({
-                    error: "Echec de l'acceptation de la demande.",
-                    status: 'error',
-                });
-            }
-        });
-    } catch (error) {
-        console.log("Echec de l'acceptation de la demande de rejoindre une organisation: " + error + ". - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
-
-        res.status(500).json({
-            error: "Echec de l'acceptation de la demande.",
-            status: 'error',
-        });
-    }
-});
-
-// Refuser une demande de rejoindre une organisation
-router.post('/refuse/:id', function(req, res) {
-    try {
-        const id_demande = req.params.id;
-    
-        demandeModel.refuseDemandeJoindreOrg(id_demande, function(success) {
-            if (success) {
-                console.log("Refus de la demande de rejoindre une organisation effectuee. - (POST /admin/listeDemandesRejoindreOrg/refuse/:id)");
-
-                res.status(200).json({
-                    message: "Demande refusee avec succes.",
-                    status: 'success',
-                });
-            } else {
-                console.log("Echec du refus de la demande de rejoindre une organisation. - (POST /admin/listeDemandesRejoindreOrg/refuse/:id)");
-
-                res.status(500).json({
-                    error: "Echec du refus de la demande.",
-                    status: 'error',
-                });
-            }
-        });
-    } catch (error) {
-        console.log("Echec du refus de la demande de rejoindre une organisation: " + error + ". - (POST /admin/listeDemandesRejoindreOrg/refuse/:id)");
-
-        res.status(500).json({
-            error: "Echec du refus de la demande.",
-            status: 'error',
-        });
-    }
-});
-
-
-
-
 
 
 
