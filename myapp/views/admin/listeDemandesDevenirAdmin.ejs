@@ -69,7 +69,7 @@
                                 <% if (demande.statut_demande === 'En attente') { %>
                                 <!-- TODO: s'assurer que les boutons s'affichent seulement pour les demande qui sont un statut 'En attente' -->
                                 <td>
-                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>')"> Accepter </button>
+                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>', '<%= demande.id_utilisateur %>')"> Accepter </button>
                                     <button class="btn btn-outline btn-success" onclick="refuserDemande('<%= demande.id_demande %>')"> Refuser </button>
                                 </td>
                                 <% } %>
@@ -112,13 +112,19 @@
 
 
     <script>
-        function accepterDemande(id_demande) {
+        function accepterDemande(id_demande, id_utilisateur) {
             // window.location.href = "/demande/demandeDevenirAdmin/accept/" + id_demande;
-            fetch("/demande/demandeDevenirAdmin/accept/" + id_demande, {
-                method: "GET",
+            var formData = {
+                id_demande: id_demande,
+                id_utilisateur: id_utilisateur,
+            };
+
+            fetch("/admin/listeDemandesDevenirAdmin/accept/" + id_demande, {
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
-                }
+                },
+                body: JSON.stringify(formData)
             })
             .then(response => response.json())
             .then(data => {
@@ -162,8 +168,6 @@
             });
             
         }
-
-
 
     </script>
 

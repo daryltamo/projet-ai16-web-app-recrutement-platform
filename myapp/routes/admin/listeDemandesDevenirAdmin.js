@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 demandeModel = require("../../model/demande");
+const utilisateurModel = require("../../model/utilisateur");
 
 // GET route for /demande/demandeDevenirAdmin
 router.get('/', function(req, res) {
@@ -95,6 +96,90 @@ router.get('/notpending', function(req, res) {
         });
     }
 });
+
+// Accepter une demande de devenir admin
+router.post('/accept/:id', function(req, res) {
+    try {
+        const id_demande = req.params.id;
+        // const id_demande = req.body.id_demande;
+        const id_utilisateur = req.body.id_utilisateur;
+        const email = req.session.mail;
+        const NEEDED_USER_TYPE = "Administrateur";
+
+        utilisateurModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
+            if(success) {
+                demandeModel.acceptDemandeDevenirAdmin(id_demande, function(success) {
+                    if (success) {
+                        console.log("Acceptation de la demande de devenir admin effectuee. - (POST /admin/listeDemandesDevenirAdmin/accept/:id)");
+        
+                        res.status(200).json({
+                            message: "Demande acceptee avec succes.",
+                            status: 'success',
+                        });
+                    } else {
+                        console.log("Echec de l'acceptation de la demande de devenir admin. - (POST /admin/listeDemandesDevenirAdmin/accept/:id)");
+        
+                        res.status(500).json({
+                            error: "Echec de l'acceptation de la demande.",
+                            status: 'error',
+                        });
+                    }
+                });
+            } else {
+                console.log("Echec de l'acceptation de la demande de devenir admin. - (POST /admin/listeDemandesDevenirAdmin/accept/:id)");
+
+                res.status(500).json({
+                    error: "Echec de l'acceptation de la demande.",
+                    status: 'error',
+                });
+            }
+        
+        });
+    
+    } catch (error) {
+        console.log("Echec de l'acceptation de la demande de devenir admin: " + error + ". - (POST /admin/listeDemandesDevenirAdmin/accept/:id)");
+
+        res.status(500).json({
+            error: "Echec de l'acceptation de la demande.",
+            status: 'error',
+        });
+    }
+});
+
+
+// Refuser une demande de devenir admin
+router.post('/refuse/:id', function(req, res) {
+    try {
+        const id_demande = req.params.id;
+    
+        demandeModel.refuseDemandeDevenirAdmin(id_demande, function(success) {
+            if (success) {
+                console.log("Refus de la demande de devenir admin effectuee. - (POST /admin/listeDemandesDevenirAdmin/refuse/:id)");
+
+                res.status(200).json({
+                    message: "Demande refusee avec succes.",
+                    status: 'success',
+                });
+            } else {
+                console.log("Echec du refus de la demande de devenir admin. - (POST /admin/listeDemandesDevenirAdmin/refuse/:id)");
+
+                res.status(500).json({
+                    error: "Echec du refus de la demande.",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) { 
+        console.log("Echec du refus de la demande de devenir admin: " + error + ". - (POST /admin/listeDemandesDevenirAdmin/refuse/:id)");
+
+        res.status(500).json({
+            error: "Echec du refus de la demande.",
+            status: 'error',
+        });      
+    }
+});
+
+
 
 
 
