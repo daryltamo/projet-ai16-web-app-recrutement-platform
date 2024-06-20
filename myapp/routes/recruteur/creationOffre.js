@@ -16,7 +16,7 @@ router.post('/:num_offre', function(req, res) {
     const indication = req.body.indication;
     const num_docs_req = req.body.num_docs_req;
     const etat = req.body.etat;
-    const id_recruteur = req.body.id_recruteur;
+    const id_recruteur = req.session.id_utilisateur;
 
     offreDemploiModel.update(num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, function(success) {
         if (success) {
