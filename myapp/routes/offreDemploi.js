@@ -77,9 +77,7 @@ router.post('/addOffer',  function (req, res, next){
     try {
         offreDemploiModel.create(num_offre, date_validite, indication, num_docs_req, etat, recruteur, function (success) {
             if (success) {
-                res.json({
-                    message: "Offre d'emploi bien ajoutée",
-                });
+                res.redirect('/recruteur/creationOffre');
             } else {
                 res.status(500).json({
                     error: "Echec d'ajout de l'offre d'emploi",

@@ -39,8 +39,9 @@ router.get('/', function(req, res) {
 
 });
 
-router.delete('/:num_offre', function(req, res) {
-    const num_offre = req.params.num_offre;
+router.delete('/:num', function(req, res) {
+    const num_offre = req.params.num;
+    console.log(num_offre)
     offreDemploiModel.delete(num_offre, function(result) {
         if (result) {
             res.status(200).json({

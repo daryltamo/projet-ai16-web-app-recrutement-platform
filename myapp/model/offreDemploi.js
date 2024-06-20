@@ -1,20 +1,20 @@
 var db = require("./db.js");
 
 module.exports = {
-    create: function (num_offre, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
+    create: function (id_fichedeposte, date_validite, indication, num_docs_req, etat, id_recruteur, callback) {
         // ajouter une nouvelle offreDemploi dans la BD
-        let sql_query = "INSERT INTO offreDemploi (num, date_validite, indication, num_docs_req, etat, id_recruteur) VALUES (?, ?, ?, ?, ?, ?)";
+        let sql_query = "INSERT INTO offreDemploi (id_fichedeposte, date_validite, indication, num_docs_req, etat, id_recruteur) VALUES (?, ?, ?, ?, ?, ?)";
         
-        db.query(sql_query, [num_offre, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
+        db.query(sql_query, [id_fichedeposte, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
             if (err) {
-                console.log("Erreur lors de la creation de offreDemploi(num=", num_offre, "): " + err);
+                console.log("Erreur lors de la creation de offreDemploi(num=", id_fichedeposte, "): " + err);
                 callback(false);
             } else {
                 if (result.affectedRows === 1) {
                     console.log("offreDemploi(num=", result.insertId, ") creee avec succes. - (create)");
                     callback(true); // create offreDemploi succeeded
                 } else {
-                    console.log("Erreur lors de la creation de offreDemploi(num=", num_offre, "): aucune offreDemploi creee / echec de la requete SQL. - (create)");
+                    console.log("Erreur lors de la creation de offreDemploi(num=", id_fichedeposte, "): aucune offreDemploi creee / echec de la requete SQL. - (create)");
                     callback(false);
                 }
             }

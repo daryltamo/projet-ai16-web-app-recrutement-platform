@@ -45,10 +45,14 @@
                     <div class="titre-formulaire">
                         <h3>Création d'une offre d'emploi</h3>
                     </div>
-
-                    <form action="/offreDemploi/addOffer" method="post" id="offreDemploiForm">
-                        <label for="Numéro de l'offre">Numéro de l'offre:</label>
-                        <input type="text" id="num_offre" name="num_offre" required><br>
+                    
+                    <form action="/recruteur/creationOffreForm/addOffer" method="post" id="offreDemploiForm">
+                        <label for="Numéro de l'offre">Nom de l'offre:</label>
+                        <select id="dropdown" name="dropdown">
+                            <% fichesDePoste.forEach(fiche => { %>
+                                <option value="<%= fiche.id_fichedeposte %>"><%= fiche.intitule %></option>
+                            <% }) %>
+                        </select>
                 
                         <label for="Date de fin de validité">Date de fin de validité:</label>
                         <input type="date" id="date_validite" name="date_validite" required><br>
@@ -56,16 +60,14 @@
                         <label for="Indication">Indication:</label>
                         <input type="text" id="indication" name="indication" required><br>
                         
-                        <label for="Documents requis">Documents requis:</label>
+                        <label for="Documents requis">Nombre documents requis:</label>
                         <input type="text" id="num_docs_req" name="num_docs_req" required><br>
                         
                         <label for="Etat">Etat:</label>
                         <input type="text" id="etat" name="etat" required><br>
-                
-                        <label for="Recruteur">Recruteur:</label>
-                        <input type="text" id="recruteur" name="recruteur" required><br>
                         
-                        <button type="submit">Send</button>
+                        <input type="submit" onclick="document.getElementById('offreDemploiForm').submit();" value="Soumettre">
+                        <input type="reset" value="Effacer">
                     </form>
                     
                 </div>
