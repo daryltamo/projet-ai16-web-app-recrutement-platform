@@ -2,22 +2,42 @@ var express = require('express');
 var router = express.Router();
 var demandeModel = require("../../model/demande");
 const utilisateurModel = require("../../model/utilisateur");
+const { stat } = require('fs');
 
 router.get('/', function(req, res) {
-    demandeModel.readallDemandeAjoutOrg(function(result) {
-        if (result) {
-            res.render('../views/admin/listeDemandesAjoutOrg', {
-                title: 'MT Rec - Liste des demandes d\'ajout d\'organisations',
-                demandes: result,
-            });
-        } else {
-            res.status(404).json({
-                error: 'Aucune demande trouvee.',
-                status: 'error',
-            });
-        }
-    });
+    try {
+        demandeModel.readallDemandeAjoutOrg(function(result) {
+            if (result) {
+                console.log("Lecture des demandes d'ajout d'organisation effectuee. " + result + " - (GET /admin/listeDemandesAjoutOrg)");
+
+                res.render('../views/admin/listeDemandesAjoutOrg', {
+                    title: 'MT Rec - Liste des demandes d\'ajout d\'organisations',
+                    demandes: result,
+                    status: 'success'
+                });
+            } else {
+                console.log("Demandes d'ajout d'organisations non trouvees ou liste vide. - (GET /admin/listeDemandesAjoutOrg)");
+
+                res.render('../views/admin/listeDemandesAjoutOrg', {
+                    title: 'MT Rec - Liste des demandes d\'ajout d\'organisations',
+                    demandes: [], // renvoyer une liste vide
+                    status: 'success'
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes d'ajout d'organisation: " + error + " - (GET /admin/listeDemandesAjoutOrg)");
+        
+        res.render('../views/admin/listeDemandesAjoutOrg', {
+            title: 'MT Rec - Liste des demandes d\'ajout d\'organisations',
+            demandes: [], // renvoyer une liste vide
+            error: 'Echec de la lecture des demandes d\'ajout d\'organisation.',
+            status: 'error'
+        });
+    }
 });
+
+
 
 
 // GET route for /admin/listeDemandesAjoutOrg/pending inspired by /demande/demandeAjoutOrg/pending

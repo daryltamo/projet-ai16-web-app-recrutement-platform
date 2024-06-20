@@ -5,18 +5,36 @@ const utilisateurModel = require("../../model/utilisateur");
 const organisationModel = require("../../model/organisation");
 
 router.get('/', function(req, res) {
-    demandeModel.readallDemandeJoindreOrg(function(result) {
-        if (result) {
-            res.render('../views/admin/listeDemandesRejoindreOrg', {
-                title: 'MT Rec - Liste des demandes d\'attribution d\'organisations',
-                demandes: result,
-            });
-        } else {
-            res.status(404).json({
-                error: 'Aucune demande trouvee.',
-            });
-        }
-    });
+    try {
+        demandeModel.readallDemandeJoindreOrg(function(result) {
+            if (result) {
+                console.log("Lecture des demandes d'attribution d'organisation effectuee. " + result + " - (GET /admin/listeDemandesRejoindreOrg)");
+
+                res.render('../views/admin/listeDemandesRejoindreOrg', {
+                    title: "MT Rec - Liste des demandes d\'attribution d\'organisations",
+                    demandes: result,
+                    status: "success"
+                });
+            } else {
+                console.log("Demandes d'attribution d'organisations non trouvees ou liste vide. - (GET /admin/listeDemandesRejoindreOrg)");
+                
+                res.render('../views/admin/listeDemandesRejoindreOrg', {
+                    title: "MT Rec - Liste des demandes d\'attribution d\'organisations",
+                    demandes: [],
+                    status: "success"
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de la lecture des demandes d'attribution d'organisation: " + error + " - (GET /admin/listeDemandesRejoindreOrg)");
+        
+        res.render('../views/admin/listeDemandesRejoindreOrg', {
+            title: "MT Rec - Liste des demandes d\'attribution d\'organisations",
+            demandes: [], // renvoyer une liste vide
+            error: "Echec de la lecture des demandes d'attribution d'organisation.",
+            status: "error",
+        });
+    }
 });
 
 // GET route for /admin/listeDemandeRejoindreOrg/pending inspired by /demande/demandeRejoindreOrg/pending

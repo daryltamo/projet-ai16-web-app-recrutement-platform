@@ -13,25 +13,28 @@ router.get('/', function(req, res) {
                 console.log("Lecture des demandes de devenir recruteur effectuee. " + result + " - (GET /demande/demandeDevenirRecruteur)");
 
                 res.render('../views/admin/listeDemandesDevenirRecruteur', {
-                    title: 'Liste des demandes',
+                    title: "MT Rec - Liste des demandes Devenir Recruteur",
                     demandes: result,
-                    status: 'success'
+                    status: "success",
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de devenir recruteur. - (GET /demande/demandeDevenirRecruteur)");
+                console.log("Demandes 'Devenir Recruteur' non trouvees ou liste vide. - (GET /demande/demandeDevenirRecruteur)");
 
-                res.status(404).json({
-                    error: 'Aucune demande trouvee.',
-                    status: 'error',
+                res.render('../views/admin/listeDemandesDevenirRecruteur', {
+                    title: "MT Rec - Liste des demandes Devenir Recruteur",
+                    demandes: [], // renvoyer une liste vide
+                    status: "success",
                 });
             }
         });
     } catch (error) {
         console.log("Echec de la lecture des demandes de devenir recruteur: " + error + " - (GET /demande/demandeDevenirRecruteur)");
         
-        res.status(500).json({
-            error: 'Echec de la lecture des demandes de devenir recruteur.',
-            status: 'error',
+        res.render('../views/admin/listeDemandesDevenirRecruteur', {
+            title: "MT Rec - Liste des demandes Devenir Recruteur",
+            demandes: [], // renvoyer une liste vide
+            error: "Echec de la lecture des demandes de devenir recruteur.",
+            status: "error",
         });
     }
 });

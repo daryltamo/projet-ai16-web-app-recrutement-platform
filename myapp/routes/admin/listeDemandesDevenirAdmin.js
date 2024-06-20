@@ -12,28 +12,37 @@ router.get('/', function(req, res) {
                 console.log("Lecture des demandes de devenir admin effectuee. " + result + " - (GET /demande/demandeDevenirAdmin)");
 
                 res.render('../views/admin/listeDemandesDevenirAdmin', {
-                    title: 'Liste des demandes',
+                    title: 'MT Rec - Liste des demandes Devenir Admin',
                     demandes: result,
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de devenir admin. - (GET /demande/demandeDevenirAdmin)");
+                console.log("Demandes 'Devenir Admin' non trouvees ou liste vide. - (GET /demande/demandeDevenirAdmin)");
 
-                res.status(404).json({
-                    error: 'Aucune demande trouvee.',
-                    status: 'error',
+                res.render('../views/admin/listeDemandesDevenirAdmin', {
+                    title: 'MT Rec - Liste des demandes Devenir Admin',
+                    demandes: [], // renvoyer une liste vide
+                    status: 'success'
                 });
             }
         }); 
     } catch (error) {
         console.log("Echec de la lecture des demandes de devenir admin: " + error + " - (GET /demande/demandeDevenirAdmin)");
         
-        res.status(500).json({
+        res.render('../views/admin/listeDemandesDevenirAdmin', {
+            title: 'MT Rec - Liste des demandes Devenir Admin',
+            demandes: [], // renvoyer une liste vide
             error: 'Echec de la lecture des demandes de devenir admin.',
-            status: 'error',
+            status: 'error'
+
         });
+
     }
 });
+
+
+
+
 
 // GET route for /admin/listeDemandesDevenirAdmin/pending inspired by /demande/demandeDevenirAdmin/pending
 router.get('/pending', function(req, res) {
