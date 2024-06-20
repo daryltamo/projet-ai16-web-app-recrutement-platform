@@ -37,18 +37,24 @@
 
             <div class="formulaire">
 
-                <div class="titre-formulaire">
-                    <h3>Devenir recruteur</h3>
+                <div id="devenirRecruteurFormDiv" class="titre-formulaire" >
+                    <h3>Formulaire Devenir Recruteur</h3>
                 </div>
 
-                <form action="/candidat/devenirRecruteur" method="post" id="recrutorForm">
-                    <label for="siren">SIREN : </label>
-                    <input type="text" id="siren" name="siren" required>
+                <form id="devenirRecruteurForm" action="/candidat/devenirRecruteur" method="POST">
+                    <label for="siren_org">SIREN Org:</label>
+                    <input id="siren_org" type="text" name="siren_org" required>
                     
-                    <input type="submit" value="Demander à rejoindre une organisation">
-                    <input type="reset" value="Effacer">
+                    <label for="nom_org">Nom Org:</label>
+                    <input id="nom_org" type="text" name="nom_org" required>
+
+                    <label for="raison">Raison:</label>
+                    <input id="raison" type="text" name="raison" required>
+
+                    <input id="submit" type="submit"  name="submit" value="Soumettre">
+                    <input id="reset" type="reset" name="reset" value="Effacer">
                 </form>
-                
+
             </div>
 
         </div>
@@ -78,6 +84,45 @@
         <!-- TODO: check footer and header consistency and uniformity accross all pages -->
     
     </footer>
+
+    <script>
+        document.getElementById("devenirRecruteurForm").addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (document.getElementById("siren_org").value == "" || document.getElementById("nom_org").value == "" ||document.getElementById("raison").value == "") {
+                alert("Veuillez remplir tous les champs");
+                return false;
+            }
+
+            var formData = {
+                siren_org: document.getElementById("siren_org").value,
+                nom_org: document.getElementById("nom_org").value,
+                raison: document.getElementById("raison").value
+            }
+
+            fetch('/candidat/devenirRecruteur', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.status === 'success') {
+                    alert('Demande envoyee');
+                    window.location.href = '/candidat/accueilCandidat';
+                } else {
+                    alert(data.error);
+                }
+            })
+            .catch((error) => {
+                console.log(data);
+                alert("Erreur lors de l'envoi de la demande");
+            })
+        });
+    </script>
 
 </body>
 
