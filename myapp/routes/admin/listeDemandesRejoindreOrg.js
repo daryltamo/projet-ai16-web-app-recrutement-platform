@@ -1,6 +1,8 @@
 var express = require('express');
 var router = express.Router();
 var demandeModel = require("../../model/demande");
+const utilisateurModel = require("../../model/utilisateur");
+const organisationModel = require("../../model/organisation");
 
 router.get('/', function(req, res) {
     demandeModel.readallDemandeJoindreOrg(function(result) {
@@ -22,7 +24,7 @@ router.get('/demandeRejoindreOrg/pending', function(req, res) {
     try {
         demandeModel.readallDemandeJoindreOrgPending(function(result) {
             if (result) {
-                console.log("Lecture des demandes de rejoindre une organisation en attente effectuee. " + result + " - (GET /admin/listeDemandeRejoindreOrg/pending)");
+                console.log("Lecture des demandes de rejoindre une organisation en attente effectuee. " + result + " - (GET /admin/listeDemandesRejoindreOrg/pending)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -30,7 +32,7 @@ router.get('/demandeRejoindreOrg/pending', function(req, res) {
                     status: 'success'
                 });
             } else {
-                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation en attente. - (GET /admin/listeDemandeRejoindreOrg/pending)");
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation en attente. - (GET /admin/listeDemandesRejoindreOrg/pending)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -39,7 +41,7 @@ router.get('/demandeRejoindreOrg/pending', function(req, res) {
             }
         });
     }catch (error) {
-        console.log("Echec de la lecture des demandes de rejoindre une organisation en attente: " + error + ". - (GET /admin/listeDemandeRejoindreOrg/pending)");
+        console.log("Echec de la lecture des demandes de rejoindre une organisation en attente: " + error + ". - (GET /admin/listeDemandesRejoindreOrg/pending)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes de rejoindre une organisation en attente.',
@@ -53,7 +55,7 @@ router.get('/notpending', function(req, res) {
     try {
         demandeModel.readallDemandeJoindreOrgNotPending(function(result) {
             if (result) {
-                console.log("Lecture des demandes de rejoindre une organisation non en attente effectuee. " + result + " - (GET /admin/listeDemandeRejoindreOrg/notpending)");
+                console.log("Lecture des demandes de rejoindre une organisation non en attente effectuee. " + result + " - (GET /admin/listesDemandeRejoindreOrg/notpending)");
 
                 res.render('demande', { // TODO: setup the right view
                     title: 'Liste des demandes',
@@ -62,7 +64,7 @@ router.get('/notpending', function(req, res) {
                 });
             }
             else {
-                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation non en attente. - (GET /admin/listeDemandeRejoindreOrg/notpending)");
+                console.log("Erreur lors de la lecture des demandes de rejoindre une organisation non en attente. - (GET /admin/listeDemandesRejoindreOrg/notpending)");
 
                 res.status(404).json({
                     error: 'Aucune demande trouvee.',
@@ -71,7 +73,7 @@ router.get('/notpending', function(req, res) {
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des demandes de rejoindre une organisation non en attente: " + error + ". - (GET /admin/listeDemandeRejoindreOrg/notpending)");
+        console.log("Echec de la lecture des demandes de rejoindre une organisation non en attente: " + error + ". - (GET /admin/listeDemandesRejoindreOrg/notpending)");
 
         res.status(500).json({
             error: 'Echec de la lecture des demandes de rejoindre une organisation non en attente.',
@@ -79,6 +81,78 @@ router.get('/notpending', function(req, res) {
         });
     }
 });
+
+// Accepter une demande de rejoindre une organisation
+router.post('/accept/:id', function(req, res) {
+    try {
+        const id_demande = req.params.id;
+        // const id_demande = req.body.id_demande;
+        const siren_org = req.body.siren_org;
+        const nom_org = req.body.nom_org;
+        const raison = req.body.raison;
+
+        
+    
+        demandeModel.acceptDemandeJoindreOrg(id_demande, function(success) {
+            if (success) {
+                console.log("Acceptation de la demande de rejoindre une organisation effectuee. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+
+                res.status(200).json({
+                    message: "Demande acceptee avec succes.",
+                    status: 'success',
+                });
+            } else {
+                console.log("Echec de l'acceptation de la demande de rejoindre une organisation. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+
+                res.status(500).json({
+                    error: "Echec de l'acceptation de la demande.",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec de l'acceptation de la demande de rejoindre une organisation: " + error + ". - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+
+        res.status(500).json({
+            error: "Echec de l'acceptation de la demande.",
+            status: 'error',
+        });
+    }
+});
+
+// Refuser une demande de rejoindre une organisation
+router.post('/refuse/:id', function(req, res) {
+    try {
+        const id_demande = req.params.id;
+    
+        demandeModel.refuseDemandeJoindreOrg(id_demande, function(success) {
+            if (success) {
+                console.log("Refus de la demande de rejoindre une organisation effectuee. - (POST /admin/listeDemandesRejoindreOrg/refuse/:id)");
+
+                res.status(200).json({
+                    message: "Demande refusee avec succes.",
+                    status: 'success',
+                });
+            } else {
+                console.log("Echec du refus de la demande de rejoindre une organisation. - (POST /admin/listeDemandesRejoindreOrg/refuse/:id)");
+
+                res.status(500).json({
+                    error: "Echec du refus de la demande.",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec du refus de la demande de rejoindre une organisation: " + error + ". - (POST /admin/listeDemandesRejoindreOrg/refuse/:id)");
+
+        res.status(500).json({
+            error: "Echec du refus de la demande.",
+            status: 'error',
+        });
+    }
+});
+
+
 
 
 
