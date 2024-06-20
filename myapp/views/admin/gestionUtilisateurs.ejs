@@ -89,6 +89,7 @@
 
                 </div>
 
+            <% if(users.length > 0) { %>
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -141,7 +142,9 @@
                         
                     </table>
                 </div>
-
+            <% } else { %>
+                <h3>Aucun utilisateur n'a trouvé pour le momeent !</h3>
+            <% } %>
 
             </div>
 

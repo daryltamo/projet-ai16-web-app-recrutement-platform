@@ -60,6 +60,7 @@
 
                 </div>
                 
+            <% if (organisations.length > 0) %>
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -92,6 +93,9 @@
                     </table>
 
                 </div>
+            <% else { %>
+                <h3>Aucune organisation pour le moment !</h3>
+            <% } %>
 
             </div>
 
