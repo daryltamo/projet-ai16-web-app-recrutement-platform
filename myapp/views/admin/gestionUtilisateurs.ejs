@@ -41,6 +41,54 @@
         <div>
             <div class="disposition_verticale">
 
+                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
+
+                    <div class="titre-formulaire">
+                        <h3>Update User Information</h3>
+                    </div>
+                    
+                    <form id="updateUserForm" action="/users/", method="PUT">
+                        Email: <input type="text" id="update_email" name="email" required><br>
+                        <div id="emailWarning" style="display: none;" ></div>
+
+                        Nom: <input type="text" id="update_nom" name="nom" required><br>
+                        <div id="nameWarning" style="display: none;" ></div>
+
+                        Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
+                        <div id="firstNameWarning" style="display: none;" ></div>
+
+                        Téléphone: <input type="tel" id="update_telephone" name="telephone" required><br>
+                        <div id="phoneNumberWarning" style="display: none;" ></div>
+
+                        Type utilisateur: <input type="text" id="update_type_utilisateur" name="type_utilisateur" required><br>
+                        <div id="userTypeWarning" style="display: none;" ></div>
+
+                        Ancien Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
+
+                        Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
+                        <div id="newPasswordWarning" style="display: none;" ></div>
+
+                        Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
+                        <div id="newPasswordConfirmationWarning" style="display: none;" ></div>
+                        
+                        <center>
+                            <br>
+                            <ul class="password-requirements" id="password-requirements">
+                                <li id="length" class="invalid">Le mot de passe doit contenir au moins 12 caractères</li>
+                                <li id="uppercase" class="invalid">Au moins une majuscule</li>
+                                <li id="lowercase" class="invalid">Au moins une minuscule</li>
+                                <li id="number" class="invalid">Au moins un chiffre</li>
+                                <li id="special" class="invalid">Au moins un caractère spécial</li>
+                            </ul>
+                            <br>
+                        </center>
+                        
+                        <input type="submit" value="Soumettre">
+                        <button type="button" onclick="hideUpdateForm()">Annuler</button>
+                    </form>
+
+                </div>
+
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -94,28 +142,6 @@
                     </table>
                 </div>
 
-                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
-
-                    <div class="titre-formulaire">
-                        <h3>Update User Information</h3>
-                    </div>
-                    
-                    <form id="updateUserForm" action="/users/", method="PUT">
-                        Email: <input type="text" id="update_email" name="email" required><br>
-                        Nom: <input type="text" id="update_nom" name="nom" required><br>
-                        Prénom: <input type="text" id="update_prenom" name="prenom" required><br>
-                        Téléphone: <input type="tel" id="update_telephone" name="telephone" required><br>
-                        Type utilisateur: <input type="text" id="update_type_utilisateur" name="type_utilisateur" required><br>
-                        Ancien Mdp: <input type="password" id="old_mdp" name="old_mdp" required><br>
-                        Nouveau Mdp: <input type="password" id="update_mdp" name="mdp" required><br>
-                        Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
-                        
-                        
-                        <input type="submit" value="Soumettre">
-                        <button type="button" onclick="hideUpdateForm()">Annuler</button>
-                    </form>
-
-                </div>
 
             </div>
 
@@ -187,7 +213,7 @@
         function updateUser(email) {
             // window.location.href = "/users/" + email;
             fetch('/users/' + email, {
-                method: "PUT",
+                method: "GET",
                 headers: {
                     "content-Type": "application/json"
                 }
@@ -195,6 +221,7 @@
             .then(response => response.json())
             .then(data => {
                 console.log(data);
+
                 if(data.status === 'success') {
                     var old_email = data.user.email;
                     var old_name = data.user.nom;
@@ -212,6 +239,47 @@
 
                     // Show the update form
                     document.getElementById('updateUtilisateurForm').style.display = 'block';
+
+                    document.getElementById('updateUserForm').addEventListener('submit', (event) => {
+                        event.preventDefault(); // prevent default form submission
+
+                        // Collect form data
+                        var formData = {
+                            email: document.getElementById('update_email').value,
+                            nom: document.getElementById('update_nom').value,
+                            prenom: document.getElementById('update_prenom').value,
+                            telephone: document.getElementById('update_telephone').value,
+                            type_utilisateur: document.getElementById('update_type_utilisateur').value,
+                            mdp: document.getElementById('update_mdp').value
+                        };
+
+                        fetch('/users/', {
+                            method: "PUT",
+                            headers: {
+                                "content-Type": "application/json"
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log(data);
+                                if(data.status === 'success') {
+                                    alert(data.message);
+                                    // Cacher le formulaire de mise a jour
+                                    document.getElementById('updateUtilisateurForm').style.display = 'none';
+
+                                    // Recharger la page pour refléter la modification
+                                    window.location.reload();
+                                } else {
+                                    console.log('Erreur:' + data.message);
+                                    alert(data.error);
+                                }
+                            })
+                            .catch((error) => {
+                                console.log('Erreur:' + error);
+                                alert('An error occurred while updating the user.');
+                            });
+                    });
 
                 } else  {
                     console.log('Erreur:' + data.message);
@@ -276,8 +344,6 @@
                 });
         }
 
-        
-
         function enleverAdmin(email) {
             var formData = {
                 email : email,
@@ -304,51 +370,6 @@
                 });
         }
 
-        
-
-        document.getElementById('updateUserForm').addEventListener('submit', (event) => {
-            event.preventDefault(); // prevent default form submission
-
-            // Collect form data
-            var formData = {
-                email: document.getElementById('update_email').value,
-                nom: document.getElementById('update_nom').value,
-                prenom: document.getElementById('update_prenom').value,
-                telephone: document.getElementById('update_telephone').value,
-                type_utilisateur: document.getElementById('update_type_utilisateur').value,
-                mdp: document.getElementById('update_mdp').value
-            };
-
-            fetch('/users', {
-                method: "PUT",
-                headers: {
-                    "content-Type": "application/json"
-                },
-                body: JSON.stringify(formData)
-            })
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data);
-                    if(data.status === 'success') {
-                        alert(data.message);
-                        // Cacher le formulaire de mise a jour
-                        document.getElementById('updateUtilisateurForm').style.display = 'none';
-
-                        // Recharger la page pour refléter la modification
-                        window.location.reload();
-                    } else {
-                        console.log('Erreur:' + data.message);
-                        alert(data.message);
-                    }
-                })
-                .catch((error) => {
-                    console.log('Erreur:' + error);
-                    alert('An error occurred while updating the user.');
-                });
-        });
-        
-
-
         document.addEventListener('DOMContentLoaded', function() {
             const emailInput = document.getElementById('update_email');
             const nameInput = document.getElementById('update_nom');
@@ -357,7 +378,6 @@
             const passwordInput = document.getElementById('update_mdp');
             const passwordRepeatInput = document.getElementById('repeat_update_mdp');
             let allValid = true;
-            
         
             document.getElementById('updateUserForm').addEventListener('input', function(event) {
                 const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
@@ -372,7 +392,8 @@
                 } else {
                     allValid = false;
                     emailInput.style.borderColor = 'red';
-                    
+                    document.getElementById('emailWarning').style.display = 'block';
+                    document.getElementById('emailWarning').textContent = 'Veuillez entrer une adresse email valide. ex: user@example.org';
                 };
     
                 // Check name
@@ -381,6 +402,8 @@
                 } else {
                     allValid = false;
                     nameInput.style.borderColor = 'red';
+                    document.getElementById('nameWarning').style.display = 'block';
+                    document.getElementById('nameWarning').textContent = 'Veuillez entrer un nom valide. ex: Ibaka';
                 }
     
                 // Check first name
@@ -389,14 +412,18 @@
                 } else {
                     allValid = false;
                     firstNameInput.style.borderColor = 'red';
+                    document.getElementById('firstNameWarning').style.display = 'block';
+                    document.getElementById('firstNameWarning').textContent = 'Veuillez entrer un prénom valide. ex: Abouchou';
                 }
     
                 // Check phone number
                 if(phoneNumber.length === 10) {
                     phoneNumberInput.style.borderColor = 'green';
                 } else {
-                    allValid = false;
                     phoneNumberInput.style.borderColor = 'red';
+                    allValid = false;
+                    document.getElementById('phoneNumberWarning').style.display = 'block';
+                    document.getElementById('phoneNumberWarning').textContent = '10 chiffres';
                 }
     
                 // Check password
@@ -451,6 +478,16 @@
                         allValid = false;
                         passwordInput.style.borderColor = 'red';
                     }
+
+                    if(document.getElementById('update_type_utilisateur').value !== 'Administrateur' && document.getElementById('update_type_utilisateur').value !== 'Recruteur' && document.getElementById('update_type_utilisateur').value !== 'Candidat') {
+                        document.getElementById('update_type_utilisateur').style.borderColor = 'red';
+                        allValid = false;
+                        document.getElementById('userTypeWarning').style.display = 'block';
+                        document.getElementById('userTypeWarning').textContent = 'Administrateur, Recruteur ou Candidat';
+                    } else {
+                        document.getElementById('update_type_utilisateur').style.borderColor = 'green';
+                    }
+
                 });
     
                 document.getElementById('repeat_update_mdp').addEventListener('input', function() {
@@ -459,65 +496,19 @@
                     } else {
                         allValid = false;
                         passwordRepeatInput.style.borderColor = 'red'; // Highlight in red if not matching
+                        document.getElementById('newPasswordConfirmationWarning').style.display = 'block';
+                        document.getElementById('newPasswordConfirmationWarning').textContent = 'Les mots de passe ne correspondent pas';
                     }
                 });
-    
+
             });
-    
-            document.getElementById('updateUserForm').addEventListener('submit', function(event) {
-                event.preventDefault();  // Empêcher la soumission normale du formulaire
-                // Récupérer les valeurs du formulaire
 
-                if(old_password !== '' && document.getElementById('update_mdp').value !== '' && document.getElementById('update_mdp').value !== old_password) {
-                    console.log('Old password: ' + old_password);
-                    console.log('New password: ' + document.getElementById('update_mdp').value);
-                    allValid = false;
-                }
+            console.log(allValid);
+             // Empecher la soumission du formulaire tantque tous les champs ne sont pas valides
+             document.querySelector('input[type="submit"]').disabled = !allValid;
 
-                if(document.getElementById('type_utilisateur').value !== 'Administrateur' && document.getElementById('type_utilisateur').value !== 'Recruteur' && document.getElementById('type_utilisateur').value !== 'Candidat') {
-                    allValid = false;
-                }
-
-                var formData = {
-                    email: document.getElementById('update_email').value,
-                    nom: document.getElementById('update_nom').value,
-                    prenom: document.getElementById('update_prenom').value,
-                    telephone: document.getElementById('update_telephone').value,
-                    mdp: document.getElementById('update_mdp').value,
-                    mdp_repete: document.getElementById('repeat_update_mdp').value
-                };
-                
-                // Envoi des données du formulaire en utilisant fetch API
-                fetch('/users/', {
-                    method: "PUT",
-                    headers: {
-                        "content-Type": "application/json",
-                    },
-                    body: JSON.stringify(formData)
-                })
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data);
-                    if (data.status === 'success') {
-                        alert("Mise à jour de l'utilisateur réussie.");
-                        // Recharger la page
-                        window.location.reload();
-                    } else {
-                        alert('Erreur lors de la soumission du formulaire');
-                    }
-                })
-                .catch((error) => {
-                    console.log("Erreur lors de la mise à jour de l'utilisateur:", error);
-                    alert("Erreur lors de la mise à jour de l'utilisateur:");
-                });
-    
-                // Empecher la soumission du formulaire tantque tous les champs ne sont pas valides
-                document.querySelector('input[type="submit"]').disabled = !allValid;
-            });
-    
         });
-    
-        
+       
     </script>
 
 </body>

@@ -65,11 +65,32 @@
     
     </footer>
 
-    <script>
-        setTimeout(function() {
-            window.location.href = "/";
-        }, 10000);
-    </script>
+    <% try { %>
+        <% if (session && session.homepage) { %>
+            <script>
+                setTimeout(function() {
+                    window.location.href = "<%= session.homepage %>";
+                }, 3000);
+                
+            </script>
+        <% } else { %>
+            <script>
+                console.log("No session or homepage found: Redirecting to default homepage.");
+                setTimeout(function() {
+                    window.location.href = "/";
+                }, 3000);
+                
+            </script>
+        <% } %>
+    <% } catch(errror) { %>
+        <% console.log(error); %>
+        <script>
+            console.log("An error occured: Redirecting to default homepage.");
+            setTimeout(function() {       
+                   window.location.href = "/";
+            }, 3000);
+        </script>
+    <% } %>
 
 </body>
 

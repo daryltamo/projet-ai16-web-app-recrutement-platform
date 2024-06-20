@@ -100,8 +100,9 @@ router.post('/connectUser', async function(req, res) {
     }
 });
 
-router.post('/disconnectUser', function(req, res) {
+router.get('/disconnectUser', function(req, res) {
     try {
+        console.log("Deconnexion de l'utilisateur(id_utilisateur: " + req.session.id_utilisateur + ", email: " + req.session.mail + ")");
         session.deleteSession(req.session);
         res.redirect("/connexion");
     } catch (error) {
