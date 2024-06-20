@@ -445,7 +445,7 @@ module.exports = {
         // ajouter une nouvelle demande de joindre une organisation dans la BD
         const DEFAULT_STATUT_DEMANDE = "En attente";
         const date_creation_demande = new Date();
-        let sql_query = "INSERT INTO demande_joindre_org (id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, statut_demande, date_creation_demande) VALUES (?,?,?,?,?,?)";
+        let sql_query = "INSERT INTO demande_joindre_org (id_utilisateur, siren_organ_cible, nom_organ_cible, raison, statut_demande, date_creation_demande) VALUES (?,?,?,?,?,?)";
 
         db.query(sql_query, [id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, DEFAULT_STATUT_DEMANDE, date_creation_demande], function(err, result) {
             if (err) {
