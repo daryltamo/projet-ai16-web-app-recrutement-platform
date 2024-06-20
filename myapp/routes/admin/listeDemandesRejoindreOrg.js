@@ -45,14 +45,13 @@ router.post('/accept/:id', function(req, res) {
     try {
         const id_demande = req.params.id;
         // const id_demande = req.body.id_demande;
-        const email = req.session.mail;
-        // const email_org = req.body.email;
+        const id_utilisateur = req.body.id_utilisateur;
 
         const siren_org = req.body.siren_org;
         const nom_org = req.body.nom_org;
         const raison = req.body.raison;
 
-        utilisateurModel.updateUserOrg(email, siren_org, function(success) { 
+        utilisateurModel.updateUserOrgUsingId(id_utilisateur, siren_org, function(success) { 
             if (success) {
                 console.log("Changement d'organisation de l'utilisateur (email: " + email + ") effectue. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
 
