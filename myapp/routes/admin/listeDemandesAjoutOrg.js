@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var demandeModel = require("../../model/demande");
 const utilisateurModel = require("../../model/utilisateur");
+const { stat } = require('fs');
 
 router.get('/', function(req, res) {
     try {
@@ -36,91 +37,6 @@ router.get('/', function(req, res) {
     }
 });
 
-
-
-// Accepter une demande d'ajout d'organisation
-router.post('/accept/:id', function(req, res) {
-    try {
-        const id_demande = req.params.id;
-        // const id_demande = req.body.id_demande;
-        // const id_utilisateur = req.body.id_utilisateur;
-        const siren_org = req.body.siren_org;
-        const nom_org = req.body.nom_org;
-        const siege_social = req.body.siege_social;
-        const type_assos = req.body.type_assos;
-
-        organisationModel.create(siren_org, nom_org, siege_social, type_assos, function(success) {
-            if (success) {
-                console.log("Organisation creee avec succes. - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");
-                
-                demandeModel.acceptDemandeAjoutOrg(id_demande, function(success) {
-                    if (success) {
-                        console.log("Acceptation de la demande d'ajout d'organisation effectuee. - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");
-        
-                        res.status(200).json({
-                            message: "Demande acceptee avec succes.",
-                            status: 'success',
-                        });
-                    } else {
-                        console.log("Echec de l'acceptation de la demande d'ajout d'organisation. - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");
-        
-                        res.status(500).json({
-                            error: "Echec de l'acceptation de la demande.",
-                            status: 'error',
-                        });
-                    }
-                });
-            } else {
-                console.log("Echec de la creation de l'organisation. - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");
-
-                res.status(500).json({
-                    error: "Echec de la creation de l'organisation.",
-                    status: 'error',
-                });
-            } 
-        });
-    } catch (error) {
-        console.log("Echec de l'acceptation de la demande d'ajout d'organisation: " + error + ". - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");
-
-        res.status(500).json({
-            error: "Echec de l'acceptation de la demande.",
-            status: 'error',
-        });
-    }
-});
-
-// Refuser une demande d'ajout d'organisation
-router.post('/refuse/:id', function(req, res) {
-    try {
-        const id_demande = req.params.id;
-
-        demandeModel.refuseDemandeAjoutOrg(id_demande, function(success) {
-            if (success) {
-                console.log("Refus de la demande d'ajout d'organisation effectuee. - (POST /admin/listeDemandesAjoutOrg/refuser/:id)");
-
-                res.status(200).json({
-                    message: "Demande refusee avec succes.",
-                    status: 'success',
-                });
-            } else {
-                console.log("Echec du refus de la demande d'ajout d'organisation. - (POST /admin/listeDemandesAjoutOrg/refuser/:id)");
-
-                res.status(500).json({
-                    error: "Echec du refus de la demande.",
-                    status: 'error',
-                });
-            }
-        });
-    } catch (error) {
-        console.log("Echec du refus de la demande d'ajout d'organisation: " + error + ". - (POST /admin/listeDemandesAjoutOrg/refuser/:id)");
-
-        res.status(500).json({
-            error: "Echec du refus de la demande.",
-            status: 'error',
-        });
-
-    }
-});
 
 
 
