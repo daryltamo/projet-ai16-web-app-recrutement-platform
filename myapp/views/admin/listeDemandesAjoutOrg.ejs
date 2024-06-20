@@ -66,7 +66,7 @@
                             <% demandes.forEach(function(demande) { %>
                             <tr>
                                 <td><%= demande.id_demande %></td>
-                                <td><%= demande.id_utilisateur %></td>
+                                <td><%= demande.id_utilisateur ></td>
                                 <td><%= demande.siren_org %></td>
                                 <td><%= demande.nom_org %></td>
                                 <td><%= demande.siege_social %></td>
@@ -76,7 +76,7 @@
                                 <% if (demande.statut_demande === 'En attente') { %>
                                 <!-- TODO: s'assurer que les boutons s'affichent seulement pour les demande qui sont un statut 'En attente' -->
                                 <td>
-                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>', '<%= demande.id_utilisateur %>', '<%= demande.siren_org%>', '<%= demande.nom_org %>', '<%= demande.siege_social %>', '<%= demande.type_assos %>')"> Accepter </button>
+                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>', '<%= demande.id_utilisateur %>', '<%=demande.siren_org%>', '<%= demande.nom_org %>', '<%= demande.siege_social %>', '<%= demande.type_assos %>')"> Accepter </button>
                                     <button class="btn btn-outline btn-success" onclick="refuserDemande('<%= demande.id_demande %>')"> Refuser </button>
                                 </td>
                                 <% } %>
