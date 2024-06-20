@@ -5,12 +5,12 @@
     <meta charset="utf-8">
      
     <title>MT Rec - Liste des demandes Devenir Recruteur En attente</title>
-    <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="../stylesheets/accueil.css">
     
     <!--
-    <link rel="stylesheet" href="/stylesheets/connexion.css">
-    <link rel="stylesheet" href="/stylesheets/formulaires.css">
-    <link rel="stylesheet" href="/stylesheets/general.css">
+    <link rel="stylesheet" href="../stylesheets/connexion.css">
+    <link rel="stylesheet" href="../stylesheets/formulaires.css">
+    <link rel="stylesheet" href="../stylesheets/general.css">
     -->
 </head>
 
@@ -19,7 +19,7 @@
     <header>
         <div class="container">
             <div class="logo">
-                <a href="/admin/accueilAdmin"><img src="/images/mt-logo.png" alt="Accueil" class="logo"></a>
+                <a href="/admin/accueilAdmin"><img src="images/mt-logo.png" alt="Accueil" class="logo"></a>
             </div>
         
             <nav>
@@ -42,6 +42,7 @@
 
             <div class="disposition_verticale">
 
+            <% if (demandes.length === 0) { %>
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -73,7 +74,7 @@
                                 <% if (demande.statut_demande === 'En attente') { %>
                                 <!-- TODO: s'assurer que les boutons s'affichent seulement pour les demande qui sont un statut 'En attente' -->
                                 <td>
-                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>')"> Accepter </button>
+                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>', '<%= demande.id_candidat %>', '<%= demande.id_organisation_cible %>', '<%= demande.nom_organisation_cible %>', '<%= demande.raison %>')"> Accepter </button>
                                     <button class="btn btn-outline btn-success" onclick="refuserDemande('<%= demande.id_demande %>')"> Refuser </button>
                                 </td>
                                 <% } %>
@@ -83,6 +84,9 @@
                         
                     </table>
                 </div>
+            <% } else { %>
+                <h3>Aucune demande "Devenir Recruteur" pour le momement !</h3>
+            <% } %>
 
             </div>
 
@@ -93,7 +97,7 @@
     <footer>
         <div class="container">
             <div class="logo">
-                <img src="/images/mt-logo.png" alt="Logo" class="logo">
+                <img src="images/mt-logo.png" alt="Logo" class="logo">
             </div>
 
             <div class="disposition_verticale">
@@ -116,13 +120,22 @@
 
 
     <script>
-        function accepterDemande(id_demande) {
+        function accepterDemande(id_demande, id_candidat, id_organisation_cible, nom_organisation_cible, raison) {
             // window.location.href = "/demande/demandeDevenirAdmin/accept/" + id_demande;
-            fetch("/demande/demandeDevenirRecruteur/accept/" + id_demande, {
-                method: "GET",
+            var formData = {
+                id_demande: id_demande,
+                id_candidat: id_candidat,
+                id_organisation_cible: id_organisation_cible,
+                nom_organisation_cible: nom_organisation_cible,
+                raison: raison
+            };
+            
+            fetch("/admin/listeDemandesDevenirRecruteur/accept/" + id_demande, {
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
-                }
+                },
+                body: JSON.stringify(formData)
             })
             .then(response => response.json())
             .then(data => {
