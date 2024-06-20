@@ -48,7 +48,7 @@
                         <label for="Organisation">Organisation(Siren, Nom):</label>
                         <select id="dropdown_siren" name="dropdown">
                             <% organisations.forEach(org => { %>
-                                <option value="<%= org.siren %>#<%= org.nom %>"><%= org.nom_org %></option>
+                                <option value="<%= org.siren %>#<%= org.nom %>"><%= org.nom %></option>
                             <% }) %>
                         </select>
 
@@ -127,6 +127,7 @@
                 console.log(data);
                 if (data.status ===  'success') {
                     alert(data.message);
+                    window.location.href = "/recruteur/accueilRecruteur";
                 } else {
                     alert(data.error);
                 }
