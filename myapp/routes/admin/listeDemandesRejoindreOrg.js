@@ -53,7 +53,7 @@ router.post('/accept/:id', function(req, res) {
 
         utilisateurModel.updateUserOrgUsingId(id_utilisateur, siren_org, function(success) { 
             if (success) {
-                console.log("Changement d'organisation de l'utilisateur (email: " + email + ") effectue. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+                console.log("Changement d'organisation de l'utilisateur (id_utilisateur: " + id_utilisateur + ") effectue. - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
 
                 demandeModel.acceptDemandeJoindreOrg(id_demande, function(success) {
                     if (success) {
@@ -73,7 +73,7 @@ router.post('/accept/:id', function(req, res) {
                     }
                 });
             } else {
-                console.log("Echec du changement d'organisation de l'utilisateur (email: " + email + "). - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
+                console.log("Echec du changement d'organisation de l'utilisateur (id_utilisateur: " + id_utilisateur + "). - (POST /admin/listeDemandesRejoindreOrg/accept/:id)");
 
                 res.status(500).json({
                     error: "Echec du changement d'organisation de l'utilisateur.",
