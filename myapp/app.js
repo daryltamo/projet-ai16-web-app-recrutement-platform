@@ -41,6 +41,7 @@ var candidatdemandeRejoindreOrgRouter = require('./routes/candidat/demandeRejoin
 var candidatdetailOffreCandidatRouter = require('./routes/candidat/detailOffreCandidat');
 var candidatdevenirAdminRouter = require('./routes/candidat/devenirAdmin');
 var candidatdevenirRecruteurRouter = require('./routes/candidat/devenirRecruteur');
+var candidatdevenirRecruteurRouter = require('./routes/candidat/devenirRecruteur');
 var candidatgestionDesCandidaturesCandidatRouter = require('./routes/candidat/gestionDesCandidaturesCandidat');
 var candidatlisteOffresRouter = require('./routes/candidat/listeOffres');
 
