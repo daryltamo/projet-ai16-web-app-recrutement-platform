@@ -46,7 +46,7 @@
                         <h3>Création d'une offre d'emploi</h3>
                     </div>
                     
-                    <form action="/recruteur/creationOffreForm/addOffer" method="post" id="offreDemploiForm">
+                    <form action="/recruteur/creationOffre/addOffer" method="post" id="offreDemploiForm">
                         <label for="Numéro de l'offre">Nom de l'offre:</label>
                         <select id="dropdown" name="dropdown">
                             <% fichesDePoste.forEach(fiche => { %>
@@ -113,6 +113,7 @@
             // Récupérer les valeurs du formulaire
             var formData = {
                 num_offre: document.getElementById('num_offre').value,
+                id_fichedeposte: document.getElementById('dropdown').value,
                 date_validite: document.getElementById('date_validite').value,
                 indication: document.getElementById('indication').value,
                 num_docs_req: document.getElementById('num_docs_req').value,
@@ -121,7 +122,7 @@
             };
 
             // Envoi des données du formulaire en utilisant fetch API
-            fetch('/offreDemploi/addoffer', {
+            fetch('/offreDemploi/addOffer', {
                 method: "POST",
                 headers: {
                     "content-Type": "application/json",
