@@ -34,7 +34,35 @@
 
     <main class="content">
         <div>
+            <div class="disposition_verticale">
 
+                <div class="tableau">
+                    <div class="titre-tableau">
+                        <p> Détail de la candidature de <%= candidature.id_candidat %> </p>
+                    </div>
+
+                    <table border="1">
+                        <thead>
+                            <th>ID Offre D'emploi</th>
+                            <th>ID Candidat</th>
+                            <th>Date Candidature</th>
+                            <th>Statut Candidature</th>
+                            <th>Actions</th>
+
+                        </thead>
+
+                        <tbody>
+                            <td><%= candidature.id_offre_demploi %></td>
+                            <td><%= candidature.id_candidat %></td>
+                            <td><%= candidature.date_candidature %></td>
+                            <td><%= candidature.statut_candidature %></td>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
             
 
         </div>

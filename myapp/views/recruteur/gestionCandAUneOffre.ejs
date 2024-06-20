@@ -119,12 +119,15 @@
                 id_offre_demploi: id_offre_demploi
             }
 
-            fetch("/recruteur/consulterCandidature", {
-                method: "POST",
+            fetch("/recruteur/detailCandidatureRecruteur/" + id_candidat + "/" + id_offre_demploi, {
+                method: "GET",
                 headers: {
                     "Content-Type": "application/json"
-                },
-                body: JSON.stringify(formData)
+                }
+            })
+            .catch(error => {
+                console.log(error);
+                alert("Erreur, vous ne pouvez pas consulter la candidature");
             })
         }
 
