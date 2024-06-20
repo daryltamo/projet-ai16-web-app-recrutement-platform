@@ -48,9 +48,9 @@
                         <h3>Création d'une offre d'emploi</h3>
                     </div>
                     
-                    <form id="addOffreDemploiForm" action="/recruteur/creationOffre/addOffer" method="post">
-                        <label for="ficheDePoste">Choisissez la fiche de poste:</label>
-                        <select id="dropdown_IdFicheDePoste" name="dropdown_IdFicheDePoste" required>
+                    <form action="/recruteur/creationOffreForm/addOffer" method="post" id="offreDemploiForm">
+                        <label for="Numéro de l'offre">Nom de l'offre:</label>
+                        <select id="dropdown" name="dropdown">
                             <% fichesDePoste.forEach(fiche => { %>
                                 <option value="<%= fiche.id_fichedeposte %>"><%= fiche.intitule %></option>
                             <% }) %>
@@ -66,13 +66,10 @@
                         <input type="text" id="num_docs_req" name="num_docs_req" required><br>
                         
                         <label for="Etat">Etat:</label>
-                        <select id="dropdown_etatOffre" name="dropdown_etatOffre" required>
-                            <option value="non_publié">Non publiée</option>
-                            <option value="non_publiée">Publiée</option>
-                        </select>
+                        <input type="text" id="etat" name="etat" required><br>
                         
-                        <input type="submit" id="submit" name="submit" value="Créer">
-                        <input type="reset" id="reset" name="reset" value="Effacer">
+                        <input type="submit" onclick="document.getElementById('offreDemploiForm').submit();" value="Soumettre">
+                        <input type="reset" value="Effacer">
                     </form>
                     
                 </div>

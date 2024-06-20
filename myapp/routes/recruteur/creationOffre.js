@@ -7,45 +7,64 @@ var ficheDePosteModel = require('../../model/ficheDePoste');
 router.get('/', function(req,res){
     try {
         const id_organisation = req.session.id_organisation;
-
         ficheDePosteModel.readallInOrganisation(id_organisation, function(result) {
             if (result) {
-                console.log(result.length + "fiches de poste trouvees. - (GET /recruteur/creationOffre)");
-
                 res.render('../views/recruteur/creationOffreForm', {
-                    fichesDePoste: result,
-                    status: "success"
+                    fichesDePoste: result
                 });
             } else {
-                console.log("Aucune fiche de poste trouvee. - (GET /recruteur/creationOffre)");
-
-                res.render('../views/recruteur/creationOffreForm', {
-                    fichesDePoste: [],
-                    error: "Aucune fiche de poste trouvee.",
-                    status: "error"
+                res.status(404).json({
+                    error: 'Aucune fiche de poste trouvée.'
                 });
             }
         });
     } catch (error) {
-        console.log("Echec de la lecture des ficheDePoste: " + error + " - (GET /recruteur/creationOffre)");
-
-        res.render('../views/recruteur/creationOffreForm', {
-            fichesDePoste: [],
-            error: "Echec de la lecture des ficheDePoste.",
-            status: "error"
+        res.status(500).json({
+            error: "Echec de la lecture des fiche de postes.",
         });
+        console.log("Echec de la lecture des ficheDePoste: " + error);
     }
 })
 
-// POST route for /offreDemploi, ajoute une offre d'emploi
+// POST route for /offreDemploi
 router.post('/addOffer',  function (req, res, next){
+    const id_fichedeposte = req.body.dropdown;
+    const date_validite = req.body.date_validite;
+    const indication = req.body.indication;
+    const num_docs_req = req.body.num_docs_req;
+    const etat = req.body.etat;
+    const recruteur = req.session.id_utilisateur;
+
+    console.log(id_fichedeposte, date_validite, indication, num_docs_req, etat, recruteur);
+
     try {
-        const id_fichedeposte = req.body.id_fichedeposte;
-        const date_validite = req.body.date_validite;
-        const indication = req.body.indication;
-        const num_docs_req = req.body.num_docs_req;
-        const etat = req.body.etat;
-        const id_recruteur = req.session.id_utilisateur;
+        offreDemploiModel.create(id_fichedeposte, date_validite, indication, num_docs_req, etat, recruteur, function (success) {
+            if (success) {
+                res.redirect('/recruteur/creationOffre')
+            } else {
+                res.status(500).json({
+                    error: "Echec d'ajout d'une offre d'emploi",
+                });
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Echec de l'ajout de l'offre d'emploi",
+        });
+        console.log("Echec de l'ajout de l'offre d'emploi: " + error);
+        next(error);
+    }
+});
+
+router.post('/:num_offre', function(req, res) {
+    const num_offre = req.params.num_offre;
+    const intitule = req.body.intitule;
+    const id_organisation = req.body.id_organisation;
+    const date_validite = req.body.dat_validite;
+    const indication = req.body.indication;
+    const num_docs_req = req.body.num_docs_req;
+    const etat = req.body.etat;
+    const id_recruteur = req.body.id_recruteur;
 
         console.log(id_fichedeposte, date_validite, indication, num_docs_req, etat, id_recruteur, " - (POST /recruteur/creationOffre/addOffer)");
 

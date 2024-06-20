@@ -59,61 +59,21 @@ router.get('/', function(req, res) {
     }
 });
 
-
-router.get('/:num_offre', function(req, res) {
-    try {
-        const num_offre = req.params.num_offre;
-
-        ficheDePosteModel.readall(function(fiches) {
-            if(fiches) {
-                console.log(fiches.length + " fiches de poste recuperees pour modification de l'offre d'emploi (num_offre" + num_offre + ") par l'utilisteur " + req.session.id_utilisateur + ". - (GET /recruteur/gestionOffresRecruteur/:num_offre)");
-                
-                offreDemploiModel.read(num_offre, function(result) {
-                    if (result) { 
-                        console.log("offre d'emploi (num_offre" + num_offre + ") recuperee pour le recruteur " + req.session.id_utilisateur + " pour modification. - (GET /recruteur/gestionOffresRecruteur/:num_offre)");
-        
-                        res.status(200).json({
-                            title: "MT Rec - Gestion des offres",
-                            offre: result,
-                            fichesDePoste: fiches,
-                            status: "success"
-                        });
-                    } else {
-                        console.log("offre d'emploi (num_offre" + num_offre + ") non trouvee pour le recruteur " + req.session.id_utilisateur + ". - (GET /recruteur/gestionOffresRecruteur/:num_offre)");
-        
-                        res.status(200).json({
-                            title: "MT Rec - Gestion des offres",
-                            offre: [],
-                            fichesDePoste: fiches,
-                            error: "offre (num_offre " + num_offre + ") non trouvee !",
-                            status: "error"
-                        });
-                    }
-                });
-            } else {
-                console.log("Aucune fiche de poste recuperee pour modification de l'offre d'emploi (num_offre" + num_offre + ") par l'utilisteur " + req.session.id_utilisateur + ". - (GET /recruteur/gestionOffresRecruteur/:num_offre)");
-                
-                res.status(200).json({
-                    title: "MT Rec - Gestion des offres",
-                    offre: [],
-                    fichesDePoste: [],
-                    error: "Aucune fiche de poste trouvee!",
-                    status: "error"
-                });
-            }
-        });
-        
-    } catch (error) {
-        console.log("Echec de la lecture de offre d'emploi (num_offre" + num_offre + ") pour le recruteur : " + error + ". - (GET /recruteur/gestionOffresRecruteur/:num_offre)");
-
-        res.status(200).json({
-            title: "MT Rec - Gestion des offres",
-            offre: [],
-            fichesDePoste: [],
-            error: "Echec de la lectur de l\'offre ou des fiches de poste !",
-            status: "error"
-        });
-    }
+router.delete('/:num', function(req, res) {
+    const num_offre = req.params.num;
+    console.log(num_offre)
+    offreDemploiModel.delete(num_offre, function(result) {
+        if (result) {
+            res.status(200).json({
+                message: 'Offre supprimee',
+                redirect: '/recruteur/gestionOffresRecruteur',
+            });
+        } else {
+            res.status(404).json({
+                error: 'Echec de la suppression de l\'offre',
+            });
+        }
+    });
 });
 
 
