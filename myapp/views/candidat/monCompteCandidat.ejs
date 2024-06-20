@@ -35,21 +35,35 @@
     <main class="content">
         <div>
 
-            <div>
-                <p>
-                    Nom : <%= nom %>
-                </p>
-                <p>
-                    Prenom : <%= prenom %>
-                </p>
-                <p>
-                    Catégorie : <%= role %>
-                </p>
+            <div class="disposition_horizontale">
+
+                <div class="disposition_verticale">
+
+                    <div class="message_accueil">
+                        <h2>Bienvenue sur MT Rec, <%= prenom %> <%= nom %></h2>
+                    </div>
+
+                    <div class="image_accueil">
+                        <img src="/images/landscape-man-canoe-river-freepik.jpg" alt="Admin" class="img_presentation">
+                    </div>
+
+                    <div class="message_accueil">
+                        <h3>Vous êtes connecté en tant que : <%= role %></h3>
+                        <h3>Votre organisation: <%= organisation %> </h3>
+                    </div>
+
+                </div>
+
+                <div class="disposition_verticale">
+                    <div class="info-contact">
+                        <p>Pour plus d'informations, veuillez contacter nous contacter au mail suivant : contact@mtrecrutement.com </p>
+                    </div>
+                    
+                    
+                </div>
                 
-                <br>
-                <br>
-                <div> Pour plus d'informations (droits admin) : veuillez contacter nous contacter au mail suivant : mtrecrutment@gmail.com</div>
             </div>
+
         </div>
     </main>
 
