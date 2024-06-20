@@ -45,10 +45,23 @@
                     
                     <form id="rejoindreOrgForm" action="/recruteur/demandeRejoindreOrg" method="POST">
                         
-                        SIREN Organisation: <input type="text" id="siren_org" name="siren_org" required>
-                        Nom Organisation: <input type="text" id="nom_org" name="siren_org" required>
+                        <label for="Organisation">Organisation(Siren, Nom):</label>
+                        <select id="dropdown_siren" name="dropdown">
+                            <% organisations.forEach(org => { %>
+                                <option value="<%= org.siren %>#<%= org.nom %>"><%= org.nom_org %></option>
+                            <% }) %>
+                        </select>
+
+                        <!--
+                        <label for="Siren">Siren:</label>
+                        <input type="text" id="siren_org" name="siren_org" required>
+
+                        <label for="Nom">Nom:</label>
+                        <input type="text" id="nom_org" name="siren_org" required>
+                        -->
                         
-                        Raison: <input type="text" id="raison" name="raison" required>
+                        <label for="Raison">Raison:</label>
+                        <input type="text" id="raison" name="raison" required>
 
                         <input type="submit" id="submit" value="Envoyer la demande">
                         
@@ -56,7 +69,7 @@
 
                 </div>
                 <div class="img_presentation">
-                    <img src="images/images/landscape-man-canoe-river-freepik.jpg" alt="Onboarding Canoe" class="img_presentation">
+                    <img src="/images/images/landscape-man-canoe-river-freepik.jpg" alt="Onboarding Canoe" class="img_presentation">
                 </div>
 
             </div>
@@ -92,19 +105,22 @@
         document.getElementById('rejoindreOrgForm').addEventListener('submit', (event) => {
             event.preventDefault(); 
 
+            const selectedValue = document.getElementById("dropdown_siren").value;
+            const [siren_org, nom_org] = selectedValue.split('#');
+
             formData = {
-                siren_org: document.getElementById("siren_org").value,
-                nom_org: document.getElementById("nom_org"),
+                siren_org: siren_org,
+                nom_org: nom_org,
                 raison: document.getElementById("raison").value,
             }
             
             fetch("/recruteur/demandeRejoindreOrg/addDemande", { // ou  /demande/demandeRejoindreorg
                 method: "POST",
-                body: JSON.stringify(formData),
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                }
+                },
+                body: JSON.stringify(formData),
             })
             .then(response => response.json())
             .then(data => {
