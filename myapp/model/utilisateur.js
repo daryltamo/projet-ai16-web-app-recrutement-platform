@@ -205,6 +205,25 @@ module.exports = {
             }
         });
     },
+    
+    updateUserOrgUsingId: function(id_utilisateur, id_organisation, callback) {
+        let sql_query = "UPDATE utilisateur SET id_organisation= ? WHERE id_utilisateur = ?";
+
+        db.query(sql_query, [id_organisation, id_utilisateur], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la mise a jour (updateUserOrg) de l'utilisateur (email= " + email + "): " + err);
+                callback(false);
+            } else {
+                if(result.affectedRows === 1) {
+                    console.log("Utilisateur(id_utilisateur= " + id_utilisateur + ") mis a jour avec succes. - (updateUserOrg)");
+                    callback(true); // update utilisateur succeeded
+                } else {
+                    console.log("Erreur lors de la mise a jour de l'utilisateur (id_utilisateur= " + id_utilisateur + "): aucun utilisateur trouve / echec de la requete SQL. - (updateUserOrg)");
+                    callback(false);
+                }
+            }
+        });
+    },
 
     deleteUser: function (email, callback) {
         // supprimer un utilisateur de la BD
