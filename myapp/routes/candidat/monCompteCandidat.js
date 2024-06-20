@@ -7,7 +7,8 @@ router.get('/', function(req, res) {
         title: 'MT Rec - Mon compte Candidat',
         nom : req.session.nom,
         prenom : req.session.prenom,
-        role : req.session.role
+        role : req.session.role,
+        organisation : req.session.id_organisation,
     });
 });
 
