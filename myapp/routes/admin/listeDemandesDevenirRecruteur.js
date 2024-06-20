@@ -98,6 +98,86 @@ router.get('/notpending', function(req, res) {
     }
 });
 
+// Accepter une demande de devenir recruteur
+router.post('/accept/:id', function(req, res) {
+    try {
+        const id_demande = req.params.id;
+        // const id_demande = req.body.id_demande;
+        const email = req.session.mail;
+        const NEEDED_USER_TYPE = "Recruteur";
+
+        utilisateurModel.updateUserType(email, NEEDED_USER_TYPE, function(success) {
+            if (success) {
+
+                demandeModel.acceptDemandeDevenirRecruteur(id_demande, function(success) {
+                    if (success) {
+                        console.log("Acceptation de la demande de devenir recruteur effectuee. - (POST /admin/listeDemandesDevenirRecruteur/accept/:id)");
+        
+                        res.status(200).json({
+                            message: "Demande acceptee avec succes.",
+                            status: 'success',
+                        });
+                    } else {
+                        console.log("Echec de l'acceptation de la demande de devenir recruteur. - (POST /admin/listeDemandesDevenirRecruteur/accept/:id)");
+        
+                        res.status(500).json({
+                            error: "Echec de l'acceptation de la demande.",
+                            status: 'error',
+                        });
+                    }
+                });
+
+            } else {
+                console.log("Echec de l'acceptation de la demande de devenir recruteur. - (POST /admin/listeDemandesDevenirRecruteur/accept/:id)");
+
+                res.status(500).json({
+                    error: "Echec de l'acceptation de la demande.",
+                    status: 'error',
+                });
+            }
+        });
+    
+    } catch (error) {
+        console.log("Echec de l'acceptation de la demande de devenir recruteur: " + error + ". - (POST /admin/listeDemandesDevenirRecruteur/accept/:id)");
+
+        res.status(500).json({
+            error: "Echec de l'acceptation de la demande.",
+            status: 'error',
+        });
+    }
+});
+
+// Refuser une demande de devenir recruteur
+router.post('/refuse/:id', function(req, res) {
+    try {
+        const id_demande = req.params.id;
+    
+        demandeModel.refuseDemandeDevenirRecruteur(id_demande, function(success) {
+            if (success) {
+                console.log("Refus de la demande de devenir recruteur effectuee. - (POST /admin/listeDemandesDevenirRecruteur/refuse/:id)");
+
+                res.status(200).json({
+                    message: "Demande refusee avec succes.",
+                    status: 'success',
+                });
+            } else {
+                console.log("Echec du refus de la demande de devenir recruteur. - (POST /admin/listeDemandesDevenirRecruteur/refuse/:id)");
+
+                res.status(500).json({
+                    error: "Echec du refus de la demande.",
+                    status: 'error',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Echec du refus de la demande de devenir recruteur: " + error + ". - (POST /admin/listeDemandesDevenirRecruteur/refuse/:id)");
+
+        res.status(500).json({
+            error: "Echec du refus de la demande.",
+            status: 'error',
+        });
+    }
+});
 
 
 

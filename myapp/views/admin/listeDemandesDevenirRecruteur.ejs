@@ -73,7 +73,7 @@
                                 <% if (demande.statut_demande === 'En attente') { %>
                                 <!-- TODO: s'assurer que les boutons s'affichent seulement pour les demande qui sont un statut 'En attente' -->
                                 <td>
-                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>')"> Accepter </button>
+                                    <button class="btn btn-outline btn-warning" onclick="accepterDemande('<%= demande.id_demande %>', '<%= demande.id_candidat %>', '<%= demande.id_organisation_cible %>', '<%= demande.nom_organisation_cible %>', '<%= demande.raison %>')"> Accepter </button>
                                     <button class="btn btn-outline btn-success" onclick="refuserDemande('<%= demande.id_demande %>')"> Refuser </button>
                                 </td>
                                 <% } %>
@@ -116,13 +116,22 @@
 
 
     <script>
-        function accepterDemande(id_demande) {
+        function accepterDemande(id_demande, id_candidat, id_organisation_cible, nom_organisation_cible, raison) {
             // window.location.href = "/demande/demandeDevenirAdmin/accept/" + id_demande;
-            fetch("/demande/demandeDevenirRecruteur/accept/" + id_demande, {
-                method: "GET",
+            var formData = {
+                id_demande: id_demande,
+                id_candidat: id_candidat,
+                id_organisation_cible: id_organisation_cible,
+                nom_organisation_cible: nom_organisation_cible,
+                raison: raison
+            };
+            
+            fetch("/admin/listeDemandesDevenirRecruteur/accept/" + id_demande, {
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
-                }
+                },
+                body: JSON.stringify(formData)
             })
             .then(response => response.json())
             .then(data => {
@@ -132,6 +141,7 @@
                     window.location.reload();
                 } else {
                     alert(data.error);
+                    window.location.reload();
                 }
             })
             .catch((error) => {
@@ -156,6 +166,7 @@
                     window.location.reload();
                 } else {
                     alert(data.error);
+                    window.location.reload();
                 }
             })
             .catch((error) => {
