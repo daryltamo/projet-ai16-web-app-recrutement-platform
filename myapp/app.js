@@ -4,7 +4,10 @@ var path = require('path');
 var logger = require('morgan');
 const cookieParser = require("cookie-parser");
 var flash = require('connect-flash');
+var app = express();
 
+
+// Generic / basic routes
 var indexRouter = require('./routes/index');
 var connexionRouter = require('./routes/connexion');
 var usersRouter = require('./routes/users');
@@ -17,7 +20,7 @@ var sessions = require("express-session");
 var sessionFonctions = require('./sessions');
 
 
-
+// Admin's routes
 var adminmonCompteAdminRouter = require('./routes/admin/monCompteAdmin');
 var adminaccueilAdminRouter = require('./routes/admin/accueilAdmin');
 var admingestionOrganisationsRouter = require('./routes/admin/gestionOrganisations');
@@ -30,6 +33,7 @@ var adminlisteDemandesRejoindreOrgRouter = require('./routes/admin/listeDemandes
 var adminlisteOrganisationsRouter = require('./routes/admin/listeOrganisations');
 
 
+// Candidate's routes declarations
 var candidatmonCompteCandidatRouter = require('./routes/candidat/monCompteCandidat');
 var candidataccueilCandidatRouter = require('./routes/candidat/accueilCandidat');
 var candidatcandidatureAUneOffreRouter = require('./routes/candidat/candidatureAUneOffre');
@@ -40,6 +44,7 @@ var candidatgestionDesCandidaturesCandidatRouter = require('./routes/candidat/ge
 var candidatlisteOffresRouter = require('./routes/candidat/listeOffres');
 
 
+// Recruiter's routes declaration
 var recruteurmonCompteRecruteurRouter = require('./routes/recruteur/monCompteRecruteur');
 var recruteuraccueilRecruteurRouter = require('./routes/recruteur/accueilRecruteur');
 var recruteurcreationFicheDePosteRouter = require('./routes/recruteur/creationFicheDePoste');
@@ -55,7 +60,8 @@ var recruteurdetailFicheDePosteRouter = require('./routes/recruteur/detailFicheD
 
 // var recruteurconsulterPieceJointeRouter = require('./routes/recruteur/consulterPieceJointe');
 
-var app = express();
+
+
 
 // Serve static files from the "public" directory
 app.use(express.static(path.join(__dirname, 'public')));
@@ -147,6 +153,8 @@ app.all("*", function (req, res, next) {
   }
 });
 
+
+// Generic routes
 app.use('/', indexRouter);
 app.use('/index', indexRouter);
 app.use('/inscription', usersRouter);
@@ -159,6 +167,7 @@ app.use('/ficheDePoste', ficheDePosteRouter);
 app.use('/candidature', candidatureRouter);
 app.use('/demande', demandeRouter);
 
+// Admin's routes
 app.use('/admin/monCompteAdmin', adminmonCompteAdminRouter);
 app.use('/admin/accueilAdmin', adminaccueilAdminRouter);
 app.use('/admin/gestionOrganisations', admingestionOrganisationsRouter);
@@ -170,7 +179,7 @@ app.use('/admin/listeDemandesDevenirRecruteur', adminlisteDemandesDevenirRecrute
 app.use('/admin/listeDemandesRejoindreOrg', adminlisteDemandesRejoindreOrgRouter);
 app.use('/admin/listeOrganisations', adminlisteOrganisationsRouter);
 
-
+// Candidate's routes
 app.use('/candidat/monCompteCandidat', candidatmonCompteCandidatRouter);
 app.use('/candidat/accueilCandidat', candidataccueilCandidatRouter);
 app.use('/candidat/candidatureAUneOffre', candidatcandidatureAUneOffreRouter);
@@ -180,7 +189,7 @@ app.use('/candidat/devenirRecruteur', candidatdevenirRecruteurRouter);
 app.use('/candidat/gestionDesCandidaturesCandidat', candidatgestionDesCandidaturesCandidatRouter);
 app.use('/candidat/listeOffres', candidatlisteOffresRouter);
 
-
+// Recruiter's routes
 app.use('/recruteur/monCompteRecruteur', recruteurmonCompteRecruteurRouter);
 app.use('/recruteur/accueilRecruteur', recruteuraccueilRecruteurRouter);
 app.use('/recruteur/creationFicheDePoste', recruteurcreationFicheDePosteRouter);
