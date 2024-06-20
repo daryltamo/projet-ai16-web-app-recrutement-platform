@@ -1,28 +1,13 @@
 var express = require('express');
 var router = express.Router();
-var demande = require ('../../model/demande');
-const { render } = require('../../app');
+const demandeModel = require("../../model/demande");
 
 router.get('/', function(req, res) {
 
-    res.render('candidat/devenirRecruteurForm', {
+    res.render('../views/candidat/devenirRecruteurForm', {
         title: 'MT Rec - Formulaire Devenir Recruteur',
     });
 });
-
-router.post('/',  function (req, res, next){
-    const siren = req.body.siren;
-
-    try {
-        demande.create(siren, req.session.id_utilisateur, "demande_joindre_organisation", function (success) {
-            console.log("Demande bien ajoutée");
-            res.redirect('/candidat/accueilCandidat');
-        });
-    } catch (error) {
-        console.log("Echec de la demande");
-    }
-});
-
 
 // POST route for /candidat/devenirRecruteur inspired by /demande/demandeDevenirRecruteur
 router.post('/', function(req, res) {
@@ -58,6 +43,9 @@ router.post('/', function(req, res) {
         });
     }
 });
+
+
+
 
 
 module.exports = router;
