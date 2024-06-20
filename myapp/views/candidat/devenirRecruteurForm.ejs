@@ -44,21 +44,11 @@
                 </div>
 
                 <form id="devenirRecruteurForm" action="/candidat/devenirRecruteur" method="POST">
-                    
-                    <label for="Organisation">Organisation(Siren, Nom):</label>
-                    <select id="dropdown_siren" name="dropdown">
-                        <% organisations.forEach(org => { %>
-                            <option value="<%= org.siren %>#<%= org.nom %>"><%= org.nom %></option>
-                        <% }) %>
-                    </select>
-
-                    <!--
                     <label for="siren_org">SIREN Org:</label>
                     <input id="siren_org" type="text" name="siren_org" required>
                     
                     <label for="nom_org">Nom Org:</label>
                     <input id="nom_org" type="text" name="nom_org" required>
-                    -->
 
                     <label for="raison">Raison:</label>
                     <input id="raison" type="text" name="raison" required>
@@ -101,18 +91,14 @@
         document.getElementById("devenirRecruteurForm").addEventListener('submit', function(event) {
             event.preventDefault();
 
-            // Retrive the selected value from the dropdown
-            const selectedValue = document.getElementById("dropdown_siren").value;
-            const [siren_org, nom_org] = selectedValue.split('#');
-
-            if (siren_org == "" || nom_org == "" ||document.getElementById("raison").value == "") {
+            if (document.getElementById("siren_org").value == "" || document.getElementById("nom_org").value == "" ||document.getElementById("raison").value == "") {
                 alert("Veuillez remplir tous les champs");
                 return false;
             }
 
             var formData = {
-                siren_org: siren_org,
-                nom_org: nom_org,
+                siren_org: document.getElementById("siren_org").value,
+                nom_org: document.getElementById("nom_org").value,
                 raison: document.getElementById("raison").value
             }
 
