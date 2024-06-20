@@ -441,22 +441,22 @@ module.exports = {
 
     // TABLE DEMANDE_JOINDRE_ORG : DemandeJoindreOrg
 
-    createDemandeJoindreOrg: function (id_utilisateur, siren_organ_cible, nom_organ_cible, raison, callback) {
+    createDemandeJoindreOrg: function (id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, callback) {
         // ajouter une nouvelle demande de joindre une organisation dans la BD
         const DEFAULT_STATUT_DEMANDE = "En attente";
         const date_creation_demande = new Date();
-        let sql_query = "INSERT INTO demande_joindre_org (id_utilisateur, siren_organ_cible, nom_organ_cible, raison, statut_demande, date_creation_demande) VALUES (?,?,?,?,?,?)";
+        let sql_query = "INSERT INTO demande_joindre_org (id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, statut_demande, date_creation_demande) VALUES (?,?,?,?,?,?)";
 
-        db.query(sql_query, [id_utilisateur, siren_organ_cible, nom_organ_cible, raison, DEFAULT_STATUT_DEMANDE, date_creation_demande], function(err, result) {
+        db.query(sql_query, [id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, DEFAULT_STATUT_DEMANDE, date_creation_demande], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la creation de demande de joindre une organisation(id_utilisateur=" + id_utilisateur + ", siren_organ_cible=" + siren_organ_cible + "): " + err);
+                console.log("Erreur lors de la creation de demande de joindre une organisation(id_utilisateur=" + id_utilisateur + ", siren_organisation_cible=" + siren_organisation_cible + "): " + err);
                 callback(false);
             } else {
                 if (result.affectedRows === 1) {
                     console.log("demande de joindre une organisation(id=", result.insertId, ") creee avec succes. - (createDemandeJoindreOrg)");
                     callback(true); // create demande succeeded
                 } else {
-                    console.log("Erreur lors de la creation de demande de joindre une organisation(id_utilisateur=" + id_utilisateur + ", siren_organ_cible=" + siren_organ_cible + "): aucune demande cree /echec de la requete SQL. - (createDemandeJoindreOrg)");
+                    console.log("Erreur lors de la creation de demande de joindre une organisation(id_utilisateur=" + id_utilisateur + ", siren_organisation_cible=" + siren_organisation_cible + "): aucune demande cree /echec de la requete SQL. - (createDemandeJoindreOrg)");
                     callback(false);
                 }
             }
@@ -565,11 +565,11 @@ module.exports = {
         });
     },
 
-    updateDemandeJoindreOrg: function (id_demande, id_utilisateur, siren_organ_cible, nom_organ_cible, raison, callback) {
+    updateDemandeJoindreOrg: function (id_demande, id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, callback) {
         // mettre a jour une demande de joindre une organisation dans la BD
-        let sql_query = "UPDATE demande_joindre_org SET id_utilisateur= ?, siren_organ_cible= ?, nom_organ_cible= ?, raison= ? WHERE id_demande= ?";
+        let sql_query = "UPDATE demande_joindre_org SET id_utilisateur= ?, siren_organisation_cible= ?, nom_organisation_cible= ?, raison= ? WHERE id_demande= ?";
 
-        db.query(sql_query, [id_utilisateur, siren_organ_cible, nom_organ_cible, raison, id_demande], function(err, result) {
+        db.query(sql_query, [id_utilisateur, siren_organisation_cible, nom_organisation_cible, raison, id_demande], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la mise a jour de demande de joindre une organisation(id_demande=" + id_demande + "): " + err);
                 callback(false); // update failed
