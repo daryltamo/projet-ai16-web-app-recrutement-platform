@@ -4,10 +4,40 @@ var organisationModel = require("../../model/organisation");
 var demandeModel = require("../../model/demande");
 
 router.get('/', function(req, res) {
-    res.render('../views/recruteur/demandeRejoindreOrgForm', {
-        title: 'MT Rec - Demande de rejoindre une organisation',
-    });
+    try {
+        organisationModel.readall(function(result) {
+            if(result) {
+                console.log("Lecture des organisations effectuee. - (GET /recruteur/demandeRejoindreOrg/)");
+
+                res.render('../views/recruteur/demandeRejoindreOrgForm', {
+                    title: "MT Rec - Demande de rejoindre une organisation",
+                    organisations: result,
+                    status: "success"
+                });
+            } else {
+                console.log("Organisations non trouvees. - (GET /recruteur/demandeRejoindreOrg/)");
+                
+                res.render('../views/recruteur/demandeRejoindreOrgForm', {
+                    title: "MT Rec - Demande de rejoindre une organisation",
+                    organisations: [],
+                    error: "Aucune organisation trouvée. Vous pouvez demander à en creer une !",
+                    status: "error",
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Error occurred: " + error);
+
+        res.render('../views/recruteur/demandeRejoindreOrgForm', {
+            title: "MT Rec - Demande de rejoindre une organisation",
+            organisations: [],
+            error: "Une erreur est survenue !",
+            status: "error",
+        });
+    }
 });
+
+
 
 // POST route for /recruteur/demandeRejoindreorg/ inspired from /demande/demandeRejoindreOrg
 router.post('/', function(req, res) {
