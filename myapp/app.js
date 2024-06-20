@@ -40,6 +40,7 @@ var candidatcandidatureAUneOffreRouter = require('./routes/candidat/candidatureA
 var candidatdemandeRejoindreOrgRouter = require('./routes/candidat/demandeRejoindreOrg');
 var candidatdetailOffreCandidatRouter = require('./routes/candidat/detailOffreCandidat');
 var candidatdevenirRecruteurRouter = require('./routes/candidat/devenirRecruteur');
+var candidatdevenirRecruteurRouter = require('./routes/candidat/devenirRecruteur');
 var candidatgestionDesCandidaturesCandidatRouter = require('./routes/candidat/gestionDesCandidaturesCandidat');
 var candidatlisteOffresRouter = require('./routes/candidat/listeOffres');
 
@@ -52,6 +53,7 @@ var recruteurCreationOffreRouter = require('./routes/recruteur/creationOffre');
 var recruteurdemandeRejoindreOrgRouter = require('./routes/recruteur/demandeRejoindreOrg');
 var recruteurdetailCandidatureRecruteurRouter = require('./routes/recruteur/detailCandidatureRecruteur');
 var recruteurdetailOffreRecruteurRouter = require('./routes/recruteur/detailOffreRecruteur');
+var recruteurdevenirAdminRouter = require('./routes/recruteur/devenirAdmin.js')
 var recruteurgestionCandAUneOffreRouter = require('./routes/recruteur/gestionCandAUneOffre');
 var recruteurgestionOffresRecruteurRouter = require('./routes/recruteur/gestionOffresRecruteur');
 var recruteurgestionFichesDePosteRouter = require('./routes/recruteur/gestionFichesDePoste');
@@ -94,8 +96,8 @@ app.use(sessions({
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
   const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
-  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirRecruteur", "/candidat/listeOffres", "/candidat/filterOffers"]; //list des urls candidat
-  const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste"]; //list des urls recruteur
+  const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirAdmin", "/candidat/devenirRecruteur", "/candidat/listeOffres", "/candidat/filterOffers"]; //list des urls candidat
+  const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste", "/recruteur/devenirAdmin", "/recruteur/devenirRecruteur"]; //list des urls recruteur
   const administrateurPaths = ["/admin/accueilAdmin", "/admin/monCompteAdmin", "/admin/gestionOrganisations", "/admin/gestionRecruteurs", "/admin/gestionUtilisateurs", "/admin/listeDemandesAjoutOrg", "/admin/listeDemandesRejoindreOrg", "/admin/listeOrganisations"]; //list des urls recruteur
 
 
@@ -185,6 +187,7 @@ app.use('/candidat/accueilCandidat', candidataccueilCandidatRouter);
 app.use('/candidat/candidatureAUneOffre', candidatcandidatureAUneOffreRouter);
 app.use('/candidat/demandeRejoindreOrg', candidatdemandeRejoindreOrgRouter);
 app.use('/candidat/detailOffreCandidat', candidatdetailOffreCandidatRouter);
+app.use('/candidat/devenirAdmin', candidatdevenirAdminRouter);
 app.use('/candidat/devenirRecruteur', candidatdevenirRecruteurRouter);
 app.use('/candidat/gestionDesCandidaturesCandidat', candidatgestionDesCandidaturesCandidatRouter);
 app.use('/candidat/listeOffres', candidatlisteOffresRouter);
@@ -197,6 +200,7 @@ app.use('/recruteur/creationOffreForm', recruteurCreationOffreRouter);
 app.use('/recruteur/demandeRejoindreOrg', recruteurdemandeRejoindreOrgRouter);
 app.use('/recruteur/detailCandidatureRecruteur', recruteurdetailCandidatureRecruteurRouter);
 app.use('/recruteur/detailOffreRecruteur', recruteurdetailOffreRecruteurRouter);
+app.use('/recruteur/devenirAdmin', recruteurdevenirAdminRouter);
 app.use('/recruteur/gestionCandAUneOffre', recruteurgestionCandAUneOffreRouter);
 app.use('/recruteur/gestionOffresRecruteur', recruteurgestionOffresRecruteurRouter);
 app.use('/recruteur/gestionFichesDePoste', recruteurgestionFichesDePosteRouter);
