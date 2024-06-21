@@ -43,7 +43,7 @@ router.get('/:num_offre', function(req, res) {
             console.log("Lecture de l'offre (id_offre_demploi= " + id_offre_demploi + ") reussie. - (GET /recruteur/detailOffreRecruteur/:num_offre)");
 
             res.render("../views/recruteur/detailOffreRecruteur", {
-                title: "MT Rec - Detail de l'offre (num=" + num + ") pour Recruteur",
+                title: "MT Rec - Detail de l'offre (id_offre_demploi=" + id_offre_demploi + ") pour Recruteur",
                 offre: result,
             });
         } else {

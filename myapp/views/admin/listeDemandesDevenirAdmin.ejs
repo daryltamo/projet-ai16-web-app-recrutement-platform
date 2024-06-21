@@ -64,7 +64,7 @@
                                 <td><%= demande.id_demande %></td>
                                 <td><%= demande.id_utilisateur %></td>
                                 <td><%= demande.raison %></td>
-                                <td><%= demande.date_creation_demande %></td>
+                                <td><%= demande.date_creation_demande.toLocaleDateString('fr-FR') %></td>
                                 <td><%= demande.statut_demande %></td>
 
                                 <% if (demande.statut_demande === 'En attente') { %>

@@ -55,7 +55,7 @@
                             <tr>
                                 <td><%= candidature.id_offre_demploi %></td>
                                 <td><%= candidature.id_candidat %></td>
-                                <td><%= candidature.date_candidature %></td>
+                                <td><%= candidature.date_candidature.toLocaleDateString('fr-FR') %></td>
                                 <td>
                                     <button class="btn btn-outline btn-warning" onclick="accepterCandidature('<%= candidature.id_candidat %>', '<%= candidature.id_offre_demploi %>')"> Accepter </button>
                                     <button class="btn btn-outline btn-success" onclick="refuserCandidature('<%= candidature.id_candidat %>', '<%= candidature.id_offre_demploi %>')"> Refuser </button>

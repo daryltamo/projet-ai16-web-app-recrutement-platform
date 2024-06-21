@@ -41,7 +41,7 @@
         <div>
             <div class="disposition_verticale">
 
-                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
+                <div class="formulaire" id="updateUtilisateurFormDiv" style="display: none;">
 
                     <div class="titre-formulaire">
                         <h3>Update User Information</h3>
@@ -118,7 +118,7 @@
                                 <td><%= user.email %></td>
                                 <td><%= user.num_telephone %></td>
                                 <td><%= user.type_utilisateur %></td>
-                                <td><%= user.date_creation_compte %></td>
+                                <td><%= user.date_creation_compte.toLocaleDateString('fr-FR') %></td>
                                 <td><%= user.statut %></td>
                                 <td><%= user.id_organisation %></td>
                                 <td>
@@ -181,7 +181,7 @@
 
         // TODO: make a hidden form that appears when the update button is clicked
         function hideUpdateForm() {
-            document.getElementById('updateUtilisateurForm').style.display = 'none';
+            document.getElementById('updateUtilisateurFormDiv').style.display = 'none';
         }
 
         function deleteUser(email) {
@@ -202,8 +202,13 @@
                     .then(data => {
                         console.log(data);
                         if (data.status === 'success') {
-                            alert(data.message);
+                            alert("Utilisateur supprime !");
+                            // alert(data.message);
                             window.location.reload();
+                        } else {
+                            alert("Echec de la suppression");
+                            // alert(data.error);
+                            // window.location.reload();
                         }
                     })
                     .catch((error) => {
@@ -219,7 +224,7 @@
                 method: "GET",
                 headers: {
                     "content-Type": "application/json"
-                }
+                },
             })
             .then(response => response.json())
             .then(data => {
@@ -241,7 +246,7 @@
                     // document.getElementById('update_mdp').value = old_password;
 
                     // Show the update form
-                    document.getElementById('updateUtilisateurForm').style.display = 'block';
+                    document.getElementById('updateUtilisateurFormDiv').style.display = 'block';
 
                     document.getElementById('updateUserForm').addEventListener('submit', (event) => {
                         event.preventDefault(); // prevent default form submission
@@ -261,21 +266,26 @@
                             headers: {
                                 "content-Type": "application/json"
                             },
-                            body: JSON.stringify(formData)
+                            body: JSON.stringify(formData),
                         })
                             .then(response => response.json())
                             .then(data => {
                                 console.log(data);
+                                
                                 if(data.status === 'success') {
-                                    alert(data.message);
+                                    alert("Utilisateur mis a jour !");
+                                    //alert(data.message);
+
                                     // Cacher le formulaire de mise a jour
-                                    document.getElementById('updateUtilisateurForm').style.display = 'none';
+                                    document.getElementById('updateUtilisateurFormDiv').style.display = 'none';
 
                                     // Recharger la page pour refléter la modification
                                     window.location.reload();
                                 } else {
-                                    console.log('Erreur:' + data.message);
-                                    alert(data.error);
+                                    console.log('Erreur:' + data);
+
+                                    alert("Erreur survenue lors de la mise a jour de l'utilisateur");
+                                    //alert(data.error);
                                 }
                             })
                             .catch((error) => {
@@ -285,7 +295,10 @@
                     });
 
                 } else  {
-                    console.log('Erreur:' + data.message);
+                    console.log('Erreur:' + data);
+
+                    alert("Erreur survenue lors de la lecture de l'utilisateur");
+                    // alert(data.error);
                 }
 
             })
