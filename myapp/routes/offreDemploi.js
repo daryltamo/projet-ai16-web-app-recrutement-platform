@@ -103,6 +103,8 @@ router.post('/addOffer',  function (req, res, next){
 
         offreDemploiModel.create(num_offre, date_validite, indication, num_docs_req, etat, recruteur, function (success) {
             if (success) {
+
+
                 res.redirect('/recruteur/creationOffre');
             } else {
 

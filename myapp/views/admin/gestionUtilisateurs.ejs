@@ -41,7 +41,7 @@
         <div>
             <div class="disposition_verticale">
 
-                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
+                <div class="formulaire" id="updateUtilisateurFormDiv" style="display: none;">
 
                     <div class="titre-formulaire">
                         <h3>Update User Information</h3>
@@ -71,6 +71,17 @@
                         Confirmer Nouveau Mdp: <input type="password" id="repeat_update_mdp" name="mdp_repete" required><br>
                         <div id="newPasswordConfirmationWarning" style="display: none;" ></div>
                         
+                        <center>
+                            <br>
+                            <ul class="password-requirements" id="password-requirements">
+                                <li id="length" class="invalid">Le mot de passe doit contenir au moins 12 caractères</li>
+                                <li id="uppercase" class="invalid">Au moins une majuscule</li>
+                                <li id="lowercase" class="invalid">Au moins une minuscule</li>
+                                <li id="number" class="invalid">Au moins un chiffre</li>
+                                <li id="special" class="invalid">Au moins un caractère spécial</li>
+                            </ul>
+                            <br>
+                        </center>
                         
                         <input type="submit" value="Soumettre">
                         <button type="button" onclick="hideUpdateForm()">Annuler</button>
@@ -107,7 +118,7 @@
                                 <td><%= user.email %></td>
                                 <td><%= user.num_telephone %></td>
                                 <td><%= user.type_utilisateur %></td>
-                                <td><%= user.date_creation_compte %></td>
+                                <td><%= user.date_creation_compte.toLocaleDateString('fr-FR') %></td>
                                 <td><%= user.statut %></td>
                                 <td><%= user.id_organisation %></td>
                                 <td>
@@ -275,47 +286,6 @@
 
                                     alert("Erreur survenue lors de la mise a jour de l'utilisateur");
                                     //alert(data.error);
-                                }
-                            })
-                            .catch((error) => {
-                                console.log('Erreur:' + error);
-                                alert('An error occurred while updating the user.');
-                            });
-                    });
-
-                    document.getElementById('updateUserForm').addEventListener('submit', (event) => {
-                        event.preventDefault(); // prevent default form submission
-
-                        // Collect form data
-                        var formData = {
-                            email: document.getElementById('update_email').value,
-                            nom: document.getElementById('update_nom').value,
-                            prenom: document.getElementById('update_prenom').value,
-                            telephone: document.getElementById('update_telephone').value,
-                            type_utilisateur: document.getElementById('update_type_utilisateur').value,
-                            mdp: document.getElementById('update_mdp').value
-                        };
-
-                        fetch('/users/', {
-                            method: "PUT",
-                            headers: {
-                                "content-Type": "application/json"
-                            },
-                            body: JSON.stringify(formData)
-                        })
-                            .then(response => response.json())
-                            .then(data => {
-                                console.log(data);
-                                if(data.status === 'success') {
-                                    alert(data.message);
-                                    // Cacher le formulaire de mise a jour
-                                    document.getElementById('updateUtilisateurForm').style.display = 'none';
-
-                                    // Recharger la page pour refléter la modification
-                                    window.location.reload();
-                                } else {
-                                    console.log('Erreur:' + data.message);
-                                    alert(data.error);
                                 }
                             })
                             .catch((error) => {
