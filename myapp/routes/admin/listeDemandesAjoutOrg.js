@@ -52,6 +52,8 @@ router.post('/accept/:id', function(req, res) {
 
         organisationModel.create(siren_org, nom_org, siege_social, type_assos, function(success) {
             if (success) {
+                console.log("Organisation creee avec succes. - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");
+
                 demandeModel.acceptDemandeAjoutOrg(id_demande, function(success) {
                     if (success) {
                         console.log("Acceptation de la demande d'ajout d'organisation effectuee. - (POST /admin/listeDemandesAjoutOrg/accepter/:id)");

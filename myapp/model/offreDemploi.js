@@ -7,14 +7,14 @@ module.exports = {
         
         db.query(sql_query, [id_fichedeposte, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
             if (err) {
-                console.log("Erreur lors de la creation de offreDemploi(num=", id_fichedeposte, "): " + err);
+                console.log("Erreur lors de la creation de offreDemploi(id_fichedeposte=", id_fichedeposte, "): " + err);
                 callback(false);
             } else {
                 if (result.affectedRows === 1) {
                     console.log("offreDemploi(id_fichedeposte=", result.insertId, ") creee avec succes. - (create)");
                     callback(true); // create offreDemploi succeeded
                 } else {
-                    console.log("Erreur lors de la creation de offreDemploi(num=", id_fichedeposte, "): aucune offreDemploi creee / echec de la requete SQL. - (create)");
+                    console.log("Erreur lors de la creation de offreDemploi(id_fichedeposte=", id_fichedeposte, "): aucune offreDemploi creee / echec de la requete SQL. - (create)");
                     callback(false);
                 }
             }
