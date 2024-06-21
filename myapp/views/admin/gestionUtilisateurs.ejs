@@ -41,7 +41,7 @@
         <div>
             <div class="disposition_verticale">
 
-                <div class="formulaire" id="updateUtilisateurForm" style="display: none;">
+                <div class="formulaire" id="updateUtilisateurFormDiv" style="display: none;">
 
                     <div class="titre-formulaire">
                         <h3>Update User Information</h3>
@@ -181,7 +181,7 @@
 
         // TODO: make a hidden form that appears when the update button is clicked
         function hideUpdateForm() {
-            document.getElementById('updateUtilisateurForm').style.display = 'none';
+            document.getElementById('updateUtilisateurFormDiv').style.display = 'none';
         }
 
         function deleteUser(email) {
@@ -246,7 +246,7 @@
                     // document.getElementById('update_mdp').value = old_password;
 
                     // Show the update form
-                    document.getElementById('updateUtilisateurForm').style.display = 'block';
+                    document.getElementById('updateUtilisateurFormDiv').style.display = 'block';
 
                     document.getElementById('updateUserForm').addEventListener('submit', (event) => {
                         event.preventDefault(); // prevent default form submission
@@ -277,7 +277,7 @@
                                     //alert(data.message);
 
                                     // Cacher le formulaire de mise a jour
-                                    document.getElementById('updateUtilisateurForm').style.display = 'none';
+                                    document.getElementById('updateUtilisateurFormDiv').style.display = 'none';
 
                                     // Recharger la page pour refléter la modification
                                     window.location.reload();

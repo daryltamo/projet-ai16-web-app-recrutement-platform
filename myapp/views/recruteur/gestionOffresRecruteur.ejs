@@ -6,6 +6,8 @@
      
     <title>MT Rec - Gestion des offres recruteur</title>
     <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+
     <!--
     <link rel="stylesheet" href="/stylesheets/connexion.css">
     <link rel="stylesheet" href="/stylesheets/formulaires.css">
@@ -44,10 +46,11 @@
 
             <div class="disposition_verticale">
                 <div>
-                    <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationOffreForm')"> Créer une offre </button>
+                    <!-- <a class="btn btn-outline btn-warning" href="/recruteur/creationOffre" role="button">Créer une offre</a> -->
+                    <button class="btn btn-outline btn-warning"><a href="/recruteur/creationOffre">Créer une offre</a></button>
                 </div>
             
-                <div class="formulaire" id="updateOffreDemploiFormDiv">
+                <div class="formulaire" id="updateOffreDemploiFormDiv" style="display: none;">
 
                     <div class="titre-formulaire">
                         <h3>Mise à jour d'une offre d'emploi</h3>
@@ -321,8 +324,6 @@
             document.getElementById('popup').classList.remove('active');
             document.getElementById('overlay').classList.remove('active');
         }
-
-        document.getElementById('overlay').addEventListener('click', fermerPopup);
     </script>
     
 </script>

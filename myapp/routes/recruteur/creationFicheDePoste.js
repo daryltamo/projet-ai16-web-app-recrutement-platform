@@ -60,9 +60,15 @@ router.post('/addFicheDePoste', function(req, res) {
 
         ficheDePosteModel.create(intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, function(success) {
             if (success) {
-                res.redirect("/recruteur/gestionFichesDePoste");
-
+                console.log("Fiche de poste ajoutée avec succès. - (POST /recruteur/creationFicheDePoste/addFicheDePoste)");
+                
+                res.status(200).json({
+                    message: "Fiche de poste ajoutée avec succès",
+                    status: "success",
+                });
             } else {
+                console.log("Echec de l'ajout de la fiche de poste. - (POST /recruteur/creationFicheDePoste/addFicheDePoste)");
+
                 res.status(500).json({
                     error: "Echec de l'ajout de la fiche de poste",
                     status: "error",
@@ -70,6 +76,8 @@ router.post('/addFicheDePoste', function(req, res) {
             }
         });
     } catch(error) {
+        console.log("Erreur lors de l'ajout de la ficheDePoste: " + error + ". - (POST /recruteur/creationFicheDePoste/addFicheDePoste)");
+
         res.status(500).json({
             error: "Erreur lors de l'ajout de la ficheDePoste",
             status: "error",

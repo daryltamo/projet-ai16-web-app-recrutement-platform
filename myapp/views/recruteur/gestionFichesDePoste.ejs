@@ -6,9 +6,10 @@
      
     <title>MT Rec - Gestion des fiches de postes de l'organisation ORGANISATION_NAME </title>
     <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+    
     <!--
     <link rel="stylesheet" href="/stylesheets/connexion.css">
-    <link rel="stylesheet" href="/stylesheets/formulaires.css">
     <link rel="stylesheet" href="/stylesheets/general.css">
     -->
 </head>
@@ -38,7 +39,7 @@
                 <button class="btn btn-outline btn-warning" onclick="redirectTo('/recruteur/creationFicheDePoste')"> Créer fiche de poste </button>
             </div>
 
-            <div id="updateFicheDePosteFormDiv" class="formulaire">
+            <div id="updateFicheDePosteFormDiv" class="formulaire" style="display: none;">
 
                 <div class="titre-formulaire">
                     <h3>Mise a jour d'une fiche de poste</h3>
@@ -70,7 +71,7 @@
                     <input type="text"  id="description_update" name="description_update" required>
                     
                     <input id="submit" type="submit" name="submit" value="Soumettre">
-                    <input id="reset" type="reset" name="reset" value="Annuler">
+                    <input id="reset" type="reset" name="reset" onclick="hideUpdateForm()" value="Annuler">
                 </form> 
 
             </div>
@@ -189,11 +190,18 @@
         function updateFicheDePoste(id_fichedeposte, intitule, id_organisation) {
             const url = `/recruteur/gestionFichesDePoste/ficheDePoste?id_fichedeposte=${encodeURIComponent(id_fichedeposte)}&intitule=${encodeURIComponent(intitule)}&id_organisation=${encodeURIComponent(id_organisation)}`;
             
-            fetch("/recruteur/gestionFichesDePoste/" + num, {
-                method: "GET",
+            var formData0 = {
+                id_fichedeposte : id_fichedeposte,
+                intitule : intitule,
+                id_organisation : id_organisation,
+            };
+
+            fetch("/recruteur/gestionFichesDePoste/ficheDePoste", {
+                method: "POST",
                 headers: {
                     "content-Type": "application/json"
                 },
+                body: JSON.stringify(formData0)
             })
             .then(response => response.json())
             .then(data => {
@@ -254,6 +262,11 @@
                             if(data.status === 'success') {
                                 alert ("Fiche de poste mise a jour !");
                                 //alert(data.message);
+
+                                // Cacher le formulaire de mise a jour
+                                document.getElementById("updateFicheDePosteFormDiv").style.display = 'block';
+
+                                // Recharger la page pour refléter la modification
                                 window.location.reload();
                             } else {
                                 alert("Echec de la mise a jour de la fiche de poste !");
@@ -262,7 +275,7 @@
                             }
                         })
                         .catch((error) => {
-                            console.log("Erreur" + error);
+                            console.log(error);
 
                             alert("Erreur survenue lors de mise a  de la fiche de poste !");
                             // window.location.reload();
@@ -276,7 +289,7 @@
                 }
             })
             .catch((error) => {
-                console.log("Erreur" + error);
+                console.log(error);
 
                 alert("Erreur survenue lors de  la mise recuperation de la fiche de poste !");
                 // window.location.reload();
@@ -314,7 +327,7 @@
                 }
             })
             .catch((error) => {
-                console.log("Erreur" + error);
+                console.log(error);
 
                 alert("Erreur survenue lors de la suppression de la fiche de poste");
                 // window.location.reload();

@@ -5,6 +5,8 @@
     <meta charset="utf-8">
     <title>MT Rec - Formulaire de création d'une offre d'emploi</title>
     <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+
     <!--
     <link rel="stylesheet" href="/stylesheets/connexion.css">
     <link rel="stylesheet" href="/stylesheets/formulaires.css">
@@ -47,7 +49,7 @@
                     </div>
                     
                     <form id="addOffreDemploiForm" action="/recruteur/creationOffre/addOffer" method="post">
-                        <label for="Numéro de l'offre">Nom de l'offre:</label>
+                        <label for="ficheDePoste">Choisissez la fiche de poste:</label>
                         <select id="dropdown_IdFicheDePoste" name="dropdown_IdFicheDePoste" required>
                             <% fichesDePoste.forEach(fiche => { %>
                                 <option value="<%= fiche.id_fichedeposte %>"><%= fiche.intitule %></option>
@@ -123,7 +125,7 @@
             };
 
             // Envoi des données du formulaire en utilisant fetch API
-            fetch('/offreDemploi/addOffer', {
+            fetch('/recruteur/creationOffre/addOffer', {
                 method: "POST",
                 headers: {
                     "content-Type": "application/json",

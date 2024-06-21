@@ -3,22 +3,37 @@ var router = express.Router();
 var ficheDePosteModel = require("../../model/ficheDePoste");
 
 router.get('/', function(req, res) {
-    const siren_org = req.session.id_organisation;
-    ficheDePosteModel.readallInOrganisation(siren_org, function(results) {
-        if (results) {
-            res.render('../views/recruteur/gestionFichesDePoste', {
-                title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
-                fichesDePoste: results,
-                message: 'Fiches de poste trouvees',
-            });
-        } else {
-            res.render('../views/recruteur/gestionFichesDePoste', {
-                title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
-                fichesDePoste: [],
-                message: 'Aucune fiche de poste',
-            });
-        }
-    });
+    try {
+        const siren_org = req.session.id_organisation;
+        ficheDePosteModel.readallInOrganisation(siren_org, function(results) {
+            if (results) {
+                console.log("Lecture des fiches de poste de l'organisation " + siren_org + " REUSSIE par l'utilisateur" + req.session.id_utilisateur + ". - (GET /recruteur/gestionFichesDePoste)");
+
+                res.render('../views/recruteur/gestionFichesDePoste', {
+                    title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
+                    fichesDePoste: results,
+                    message: 'Fiches de poste trouvees',
+                });
+            } else {
+                console.log("Lecture des fiches de poste de l'organisation " + siren_org + " ECHOUEE par l'utilisateur" + req.session.id_utilisateur + ": aucune fiche de poste trouvee. - (GET /recruteur/gestionFichesDePoste)");
+
+                res.render('../views/recruteur/gestionFichesDePoste', {
+                    title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
+                    fichesDePoste: [],
+                    message: 'Aucune fiche de poste',
+                });
+            }
+        });
+    } catch (error) {
+        console.log("Erreur lors de la lecture des fiches de poste de l'organisation " + siren_org + " : " + error + ". - (GET /recruteur/gestionFichesDePoste)");
+
+        res.status(500).json({
+            title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
+            fichesDePoste: [],
+            error: "Erreur lors de la lecture des fiches de poste",
+            status: "error",
+        });
+    }
 });
 
 router.get('/:siren_org', function(req, res) {
@@ -40,23 +55,22 @@ router.get('/:siren_org', function(req, res) {
     });
 });
 
-router.get('/ficheDePoste', function(req, res) {
+router.post('/ficheDePoste', function(req, res) {
     try {
-        // const id_fichedeposte = req.params.id_fichedeposte
-        // const intitule = req.params.intitule;
-        // const id_organisation = req.params.id_organisation;
+        const id_fichedeposte = req.body.id_fichedeposte
+        const intitule = req.body.intitule;
+        const id_organisation = req.body.id_organisation;
 
-        const id_fichedeposte = req.query.id_fichedeposte;
-        const intitule = req.query.intitule;
-        const id_organisation = req.query.id_organisation;
+        // const id_fichedeposte = req.query.id_fichedeposte;
+        // const intitule = req.query.intitule;
+        // const id_organisation = req.query.id_organisation;
 
 
-        ficheDePosteModel.read(intitule, id_organisation, function(result) {
+        ficheDePosteModel.readUsingId(id_fichedeposte, function(result) {
             if (result) {
                 console.log("Lecture de la fiche de poste (id_fichedeposte= " + id_fichedeposte + ") pour modification REUSSIE par l'utilisateur" + req.session.id_utilisateur + ". - (GET /recruteur/gestionFichesDePoste//ficheDePoste/:id_fichedeposte/intitule=?&id_organisation=?)");
 
                 res.status(200).json({
-                    title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
                     ficheDePoste: result,
                     message: "Fiche de poste trouvee",
                     status: "success",
@@ -65,7 +79,6 @@ router.get('/ficheDePoste', function(req, res) {
                 console.log("Lecture de la fiche de poste (id_fichedeposte= " + id_fichedeposte + ") pour modification ECHOUEE par l'utilisateur" + req.session.id_utilisateur + ": fiche de poste non trouvee. - (GET /recruteur/gestionFichesDePoste//ficheDePoste/:id_fichedeposte/intitule=?&id_organisation=?)");
 
                 res.status(404).json({
-                    title: 'MT Rec - Liste des fiches de poste de l\'organisation ' + siren_org,
                     ficheDePoste: [],
                     message: "Fiche de poste non trouvee",
                     status: "error",
@@ -120,7 +133,7 @@ router.put('/updateFicheDePoste', function (req, res) {
         const type_metier = req.body.type_metier;
         const lieu_mission = req.body.lieu_mission;
         const rythme = req.body.rythme;
-        const salaire = req.body.rythme;
+        const salaire = req.body.salaire;
         const description = req.body.description;
 
         ficheDePosteModel.updateUsingId(id_fichedeposte, intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, function(success) {

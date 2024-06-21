@@ -57,6 +57,25 @@ module.exports = {
             }
         });
     },
+    
+    readUsingId(id_fichedeposte, callback) {
+        let sql_query = "SELECT * FROM ficheDePoste WHERE id_fichedeposte = ?";
+        
+        db.query(sql_query, [id_fichedeposte], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la lecture (readUsingId) de ficheDePoste(id_fichedeposte=" + id_fichedeposte + "): " + err);
+                callback(null);
+            } else {
+                if(result.length > 0) {
+                    console.log("ficheDePoste(id_fichedeposte=" + id_fichedeposte + ") trouvee. - (readUsingId)");
+                    callback(result[0]);
+                } else {
+                    console.log("Erreur lors de la lecture (readUsingId) de ficheDePoste(id_fichedeposte=" + id_fichedeposte + "): aucune fiche de poste trouvee / echec de la requete SQL. - (readUsingId)");
+                    callback(null);
+                }
+            }
+        });
+    },
 
     readallInOrganisation: function (siren_org, callback) {
         let sql_query = "SELECT * FROM ficheDePoste WHERE id_organisation = ?";
@@ -101,7 +120,7 @@ module.exports = {
                 
         db.query(sql_query, [intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, id_fichedeposte], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la mise a jour de ficheDePoste(id_fichedeposte=" + id_fichedeposte + "): " + err);
+                console.log("Erreur lors de la mise a jour de ficheDePoste(id_fichedeposte=" + id_fichedeposte + "): " + err + ". - (updateUsingId)");
                 callback(false); // update failed
             } else {
                 if(result.affectedRows === 1) {

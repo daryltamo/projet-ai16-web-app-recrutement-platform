@@ -40,7 +40,7 @@ router.get('/', function(req,res){
 // POST route for /offreDemploi, ajoute une offre d'emploi
 router.post('/addOffer',  function (req, res, next){
     try {
-        const id_fichedeposte = req.body.dropdown;
+        const id_fichedeposte = req.body.id_fichedeposte;
         const date_validite = req.body.date_validite;
         const indication = req.body.indication;
         const num_docs_req = req.body.num_docs_req;
