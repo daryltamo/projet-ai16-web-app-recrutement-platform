@@ -176,9 +176,9 @@ La Vue renvoye le rendu de la requête émise par le client (via le navigateur) 
 
 
 6. Sécurité
-- Hashage du mot de passe via le formulaire d'inscription.
-- Evitement des injections sql en mettant les requêtes sql des fonctions de chaque entité du modèle en pre-statement.
-- Gestion des sessions pour sécuriser l'application.
+- **Violation de gestion  d'authentification:** Le hashage du mot de passe via le formulaire d'inscription permet à ce qu'un mot de passe ne soit pas décryptable. Aussi la mésure des mots de passe suivant la norme du CNIL est respectée par notre plateforme.
+- **Injection SQL:** Evitement des injections sql en mettant les requêtes sql des fonctions de chaque entité du modèle en pre-statement.
+- **Gestion des sessions pour sécuriser l'application:** .
 
 ## Conclusion
 Ce projet utilise une architecture MVC (Modèle-Vue-Contrôleur) pour structurer le développement de l'application. Chaque partie du projet est organisée de manière à séparer les préoccupations, facilitant ainsi la maintenance et l'évolution du code.
