@@ -1,6 +1,5 @@
 const { readall } = require('./candidature.js');
 var db = require('./db.js');
-const SHA2 = require("sha2");
 
 module.exports = {
     create: function (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur, callback) {
@@ -8,7 +7,7 @@ module.exports = {
         const DEFAULT_ID_ORG = 0;
         let sql_query = "INSERT INTO utilisateur (email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur) VALUES (?,?,?,?,?,?,?,?,?)";
         
-        db.query(sql_query, [email, SHA2.SHA224(mot_de_passe).toString("hex"), nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result){
+        db.query(sql_query, [email, mot_de_passe, nom, prenom, num_telephone, date_creation_compte, statut, id_organisation, type_utilisateur], function(err, result){
             if (err) {
                 console.log("Erreur lors de la creation de l'utilisateur (email= " + email + "): " + err);
                 callback(false);
@@ -152,7 +151,7 @@ module.exports = {
         // mettre a jour un utilisateur dans la BD
         let sql_query = "UPDATE utilisateur SET nom = ?, prenom = ?, num_telephone = ?, type_utilisateur = ?, mot_de_passe = ? WHERE email = ?";
         
-        db.query(sql_query, [nom, prenom, num_telephone, type_utilisateur, SHA2.SHA224(mot_de_passe).toString("hex"), email], function(err, result){
+        db.query(sql_query, [nom, prenom, num_telephone, type_utilisateur, mot_de_passe, email], function(err, result){
             if (err) {
                 console.log("Erreur lors de la mise a jour (update) de l'utilisateur (email= " + email + "): " + err);
                 callback(false);
@@ -254,7 +253,7 @@ module.exports = {
                     console.log("Erreur dans areValid avec la query SQL")
                     throw err;
                 } else {
-                    if (result.length >= 1 && result[0].mot_de_passe === SHA2.SHA224(password).toString("hex")) { 
+                    if (result.length >= 1 && result[0].mot_de_passe === password) { 
                         console.log("Les parametres fournis par l'utilisateur(email: " + email + ", mdp=" + password + ") lors de la connexion sont corrects. - (areValid)");
                         callback(true); // utilisateur valide
                     } else { 

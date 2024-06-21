@@ -1,5 +1,11 @@
 # Projet AI16 - Développement d'une Application Web de Recrutement
 
+## Note des élèves 
+Nous avons réussis à compiler toutes nos features sauf la pagination dans une seule branche, le site est désormais bien plus propre. Nous vous remercions à pour votre gentillesse et votre patience. Bonne lecture.
+
+## Conception et maquette 
+Les croquis et schéma d'implémentation à la pre-creation du site se situent dans le dossier "Conception" du git
+
 ## Description
 Ce projet consiste en la création d'une plateforme web de recrutement qui met en relation des entreprises à la recherche de nouveaux talents et des candidats à la recherche d'opportunités professionnelles. L'application permet aux recruteurs de publier des offres d'emploi et aux candidats de postuler à ces offres. Elle comporte plusieurs types d'utilisateurs avec différents rôles et fonctionnalités.
 ## Use case
@@ -8,6 +14,7 @@ Le use case permet d'illustrer les différents cas d'utilisation qu'offre notre 
 Une fois le cahier de charge lu, la modélisation de la base de donnée fût implémenter (MCD), sa conversation en MLD et ça normalisation en 3FN réaliser. Un script SQL a été écrit par la suite pour ça création (sur phpmyadmin). Vous trouverez le MCD et le MLD (ainsi que sa normalisation) respectivement dans les dossiers mcd et mld.
 ## Structure du Projet
 1. Préparation de l'environnement de développement
+
 L'objectif de cette partie est la création d'un premier projet Express (framework Node.js). Les étapes suivantes sont nécessaires :
 - Installer le package 'express-generator':
 ```
@@ -24,13 +31,16 @@ express --view=ejs myapp
 La commande express génère un dossier nommé myapp contenant les sous-dossiers et fichiers suivants :
 
 - public : Contient les ressources statiques (HTML, CSS, JavaScript, images)
-- routes : Contient les scripts JS qui traitent les requêtes HTTP
+- routes : Contient les scripts JS qui traitent les requêtes HTTP; cela représente notre partie control
     - index.js : Gère les requêtes de l'URL home (/)
     - users.js : Gère les requêtes de l'URL (/users)
-- views : Contient les templates EJS
+- views : Contient les templates EJS 
     - error.ejs : Template pour la page d'erreur
     - index.ejs : Template pour la page d'accueil
+- model : Contient toutes les fonctions de la partie modèle, ce fonction seront appelés au niveau control (routes) ou simplement depuis le model lui-même
+- upload : c'est ici que sont enregistrés les pièces jointes que l'utilisateur a pu entrer (elles sont enregistrées côté serveur, lien dans la BDD nous lie à ce fichier)
 - app.js : Point d’entrée de l’application Express
+- session.js : contient les fonctions relatives aux sessions
 - package.json : Liste les dépendances du projet
 - bin/www : Configure et lance le serveur HTTP
 
@@ -176,9 +186,11 @@ La Vue renvoye le rendu de la requête émise par le client (via le navigateur) 
 
 
 6. Sécurité
-- **Violation de gestion  d'authentification:** Le hashage du mot de passe via le formulaire d'inscription permet à ce qu'un mot de passe ne soit pas décryptable. Aussi la mésure des mots de passe suivant la norme du CNIL est respectée par notre plateforme.
-- **Injection SQL:** Evitement des injections sql en mettant les requêtes sql des fonctions de chaque entité du modèle en pre-statement.
-- **Gestion des sessions pour sécuriser l'application:** .
+- Hashage du mot de passe (contre l'exposition des données sensibles) : Nous utilisons SHA2 qui nous permet de hasher notre mot de passe au niveau de l'inscription puis à nouveau au moment de la connexion. Nous effectuons ce hashage dès l'inscription/connexion côté client, afin de ne pas laisser passer de mot de passe en clair à tous les niveaux (du client, au serveur, à la base de données), une forte vulnérabilité. Un exemple se trouve dans le dossier "screen_demonstration_securite" ou nous montrons un mot de passe sans l'utilisation du hash puis avec utilisation au niveau de la base de données.
+
+- Evitement des injections SQL : Nous avons fait en sorte d'éviter les injections sql en concevant les requêtes des fonctions de chaque entité du modèle en pre-statement. Nous avons créé une fonction qui permet de passer à travers notre formulaire de connexion via une requete sur RESTED. On observe que l'utilisateur n'est pas trouvé. Un exemple se trouve dans le dossier "screen_demonstration_securite" ou mettons en oeuvre cette méthode de vérification. Le code de test se trouve dans model/test_injection.js
+
+- Gestion des chemins (contre la violation de contrôle d’accès): au travers des sessions, nous avons fait en sorte de vérifier que le chemin emprunté est autorisé pour le role enregistré dans la session correspondente. Un exemple se trouve dans le dossier "screen_demonstration_securite" ou nous montrons un candidat qui tente de se connecter à un chemin admin mais qui se voit refuser l'accès (erreur 403)
 
 ## Conclusion
-Ce projet utilise une architecture MVC (Modèle-Vue-Contrôleur) pour structurer le développement de l'application. Chaque partie du projet est organisée de manière à séparer les préoccupations, facilitant ainsi la maintenance et l'évolution du code.
+Ce projet utilise une architecture MVC (Modèle-Vue-Contrôleur) pour structurer le développement de l'application. Chaque partie du projet est organisée de manière à séparer les préoccupations, facilitant ainsi la maintenance et l'évolution du code. Ce projet nous a permis de découvrir et appliquer sur le terrain les concepts vu en cours, probablement une des UV les plus formatrices.

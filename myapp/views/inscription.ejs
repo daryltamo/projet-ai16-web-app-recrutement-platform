@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="stylesheets/connexion.css">
 <link rel="stylesheet" href="stylesheets/general.css">
 -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
 	</head>
 
 	<body>
@@ -32,7 +33,7 @@
 
 					<div class="formulaire">
 						<h2>Inscription</h2>
-						<form id="inscriptionForm" onsubmit="return false">
+						<form id="inscriptionForm">
 							<label for="email">E-mail</label>
 							<input type="email" id="email" name="email" required>
 
@@ -46,7 +47,7 @@
 							<input type="tel" id="telephone" name="telephone" required>
 
 							<label for="mdp">Mot de passe</label>
-							<input type="password"  id="mdp"name="mdp" required>
+							<input type="password"  id="mdp" name="mdp" required>
 
 							<label for="mdp_repete">Mot de passe à nouveau</label>
 							<input type="password" id="mdp_repete" name="mdp_repete" required>
@@ -224,6 +225,8 @@
 		// Récupérer les valeurs du formulaire
 		async function postJSON() {
 
+			const reponse = await hashPassword();
+
 			var donnees = {
 				email: document.getElementById('email').value,
 				nom: document.getElementById('nom').value,
@@ -231,8 +234,8 @@
 				telephone: document.getElementById('telephone').value,
 				mdp: document.getElementById('mdp').value,
 				mdp_repete: document.getElementById('mdp_repete').value
-
 			};
+			
 			try {
 				const reponse = await fetch("/users/adduser", {
 					method: "POST", // ou 'PUT'
@@ -255,6 +258,27 @@
 			}
 		}
 
+			async function hashPassword() {
+				return new Promise((resolve, reject) => {
+					
+					var champMdp = document.getElementById('mdp');
+					var champMdpRepete = document.getElementById('mdp_repete');
+					
+					// Vérifie que les mots de passe correspondent
+					if (champMdp.value !== champMdpRepete.value) {
+						alert("Les mots de passe ne correspondent pas.");
+						return false;
+					}
+					
+					// Hash le mot de passe
+					var hashedMdp = CryptoJS.SHA224(champMdp.value).toString();
+					
+					champMdp.value = hashedMdp;
+					champMdpRepete.value = hashedMdp;
+					
+					resolve(true);
+				});
+			}
 		</script>
 
 	</body>

@@ -16,6 +16,8 @@ var offreDemploiRouter = require('./routes/offreDemploi');
 var ficheDePosteRouter = require('./routes/ficheDePoste');
 var candidatureRouter = require('./routes/candidature');
 var demandeRouter = require('./routes/demande');
+var injectionRouter = require('./routes/test_injection_route');
+
 var sessions = require("express-session");
 var sessionFonctions = require('./sessions');
 
@@ -95,7 +97,7 @@ app.use(sessions({
 
 // check user before app.use (path, router)
 app.all("*", function (req, res, next) {
-  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser"];
+  const nonSecurePaths = ["/connexion", "/inscription", "/connexion/connectUser", "/users/adduser", "/injection"];
   const candidatPaths = ["/candidat/accueilCandidat", "/candidat/gestionDesCandidaturesCandidat", "/candidat/monCompteCandidat", "/candidat/candidatureAUneOffre", "/candidat/demandeRejoindreOrg", "/candidat/detailOffreCandidat", "/candidat/devenirAdmin", "/candidat/devenirRecruteur", "/candidat/listeOffres", "/candidat/filterOffers"]; //list des urls candidat
   const recruteurPaths = ["/recruteur/accueilRecruteur", "/recruteur/monCompteRecruteur", "/recruteur/creationFicheDePoste", "/recruteur/creationOffre", "/recruteur/demandeRejoindreOrg", "/recruteur/detailCandidatureRecruteur", "/recruteur/detailOffreRecruteur", "/recruteur/gestionCandAUneOffre", "/recruteur/gestionOffresRecruteur", "/recruteur/gestionFichesDePoste", "/recruteur/consulterPieceJointe", "/recruteur/detailFicheDePoste", "/recruteur/devenirAdmin", "/recruteur/devenirRecruteur"]; //list des urls recruteur
   const administrateurPaths = ["/admin/accueilAdmin", "/admin/monCompteAdmin", "/admin/gestionOrganisations", "/admin/gestionRecruteurs", "/admin/gestionUtilisateurs", "/admin/listeDemandesAjoutOrg", "/admin/listeDemandesRejoindreOrg", "/admin/listeOrganisations"]; //list des urls recruteur
@@ -168,6 +170,7 @@ app.use('/offreDemploi', offreDemploiRouter);
 app.use('/ficheDePoste', ficheDePosteRouter);
 app.use('/candidature', candidatureRouter);
 app.use('/demande', demandeRouter);
+app.use('/injection', injectionRouter);
 
 // Admin's routes
 app.use('/admin/monCompteAdmin', adminmonCompteAdminRouter);

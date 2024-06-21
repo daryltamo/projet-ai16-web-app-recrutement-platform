@@ -61,20 +61,17 @@
                 </div>
             </form>
         
-            <div>
-                <div class="offreList">
-                    <% offres.forEach(function(champ) { %>
-                        <div class="offre">
-                            <div class="titreoffre">Intitulé de l'offre : <%= champ.intitule %></div>
-                            <div class="salaireoffre">Salaire (brut) : <%= champ.salaire %></div>
-                            <div class="dateoffre">Date : <%= champ.date_validite.toLocaleDateString('fr-FR') %></div>
-                            <div class="lieuoffre">Lieu : <%= champ.lieu_mission %></div>
-                            <a class="lienoffre" href="/candidat/detailOffreCandidat/<%= champ.num %>" class="postuler">Accéder à l'offre</a>
-                        </div>
-                    <% }) %>
-
+            <div class="offreList">
+                <% offres.forEach(function(champ) { %>
+                    <div class="offre">
+                        <div class="titreoffre">Intitulé de l'offre : <%= champ.intitule %></div>
+                        <div class="salaireoffre">Salaire (brut) : <%= champ.salaire %></div>
+                        <div class="dateoffre">Date : <%= champ.date_validite.toLocaleDateString('fr-FR') %></div>
+                        <div class="lieuoffre">Lieu : <%= champ.lieu_mission %></div>
+                        <a class="lienoffre" href="/candidat/detailOffreCandidat/<%= champ.num %>" class="postuler">Accéder à l'offre</a>
+                    </div>
+                <% }) %>
             </div>
-        </div>
     </main>
 
 

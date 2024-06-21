@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/stylesheets/general.css">
     <link rel="stylesheet" href="/stylesheets/connexion.css">
     -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
 </head>
 
 <body>
@@ -35,7 +36,7 @@
                         <h3>Connexion</h3>
                     </div>
 
-                    <form action="/connexion/connectUser" method="post" id="connexionForm">
+                    <form action="/connexion/connectUser" method="post" id="connexionForm" onsubmit="hashPassword()">
                         <label for="email">E-mail</label>
                         <input type="text" id="email" name="email" required>
 
@@ -83,7 +84,16 @@
     
     </footer>
 
-    
+    <script>
+        function hashPassword() {
+            var champMdp = document.getElementById('mdp');
+            
+            // Hash le mot de passe
+            var hashedMdp = CryptoJS.SHA224(champMdp.value).toString();
+            
+            champMdp.value = hashedMdp;
+        }
+    </script>
     <!--
     <script>
         document.getElementById('connexionForm').addEventListener('submit', function (event) {
