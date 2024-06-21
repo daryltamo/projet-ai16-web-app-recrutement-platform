@@ -182,22 +182,128 @@
             document.getElementById("updateOffreDemploiFormDiv").style.display = 'none';
         }
 
-        function deleteoffer(url, num) {
-            fetch(`/recruteur/gestionOffresRecruteur/${num}`, {
-                method: 'DELETE',
+        function updateOffer(num) {
+            // Récupérer les valeurs des champs de l'offre d'emploi
+            fetch("/recruteur/gestionOffresRecruteur" + num, {
+                method: "GET",
+                headers: {
+                    "content-Type": "application/json"
+                },
             })
-            .then(response => {
-                if (response.ok) {
-                    window.location.href = url;
-                } else {
-                    return response.json().then(error => {
-                        throw new Error(error.message);
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+
+                if(data.status === 'success') {
+                    
+                    var old_id_fichedeposte = data.offre.id_fichedeposte ;
+                    var old_date_validite = data.offre.date_validite ;
+                    var old_indication = data.offre.indication ;
+                    var old_num_docs_required = data.offre.num_docs_required ;
+                    var old_etat = data.offre.etat;
+
+                    // Pré-remplir le formulaire de mise à jour le formulaire avec les anciennes valeurs
+                    document.getElementById("dropdown_IdFicheDePoste_update").value = old_id_fichedeposte ;
+                    document.getElementById("date_validite_update").value = old_date_validite ;
+                    document.getElementById("indication_update").value = old_indication ;
+                    document.getElementById("num_docs_req_update").value = old_num_docs_required ;
+                    document.getElementById("dropdown_etatOffre_update").value = old_etat ;
+                    
+                    // Affcher le formulaire de mise à jour
+                    document.getElementById("updateOffreDemploiFormDiv").style.display = 'block';
+
+                    // Récupérer les nouvelles valeurs du formulaire et les envoyer quand le recruteur valide
+                    document.getElementById("updateOfferForm").addEventListener('submit', (event) => {
+                        event.preventDefault(); // empecher la soumission normale du formulaire
+
+                        var formData = {
+                            id_fichedeposte : document.getElementById("dropdown_IdFicheDePoste_update").value,
+                            date_validite : document.getElementById("date_validite_update").value,
+                            indication : document.getElementById("indication_update").value,
+                            num_docs_required : document.getElementById("num_docs_req_update").value,
+                            etat : document.getElementById("dropdown_etatOffre_update").value,
+                        };
+
+                        // Envoyer les donnees du formulaires lorsque l'utilisteur soumet le formulaire
+                        fetch("/recruteur/gestionOffresRecruteur" + num, {
+                            method: "PUT",
+                            headers: {
+                                "content-Type": "application/json"
+                            },
+                            body: JSON.stringify(formData),
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log(data);
+
+                            if(data.status === 'success') {
+                                alert("Offre mise a jour");
+                                // alert(data.message);
+
+                                // Cacher le formulaire de mise a jour
+                                document.getElementById("updateOffreDemploiFormDiv").style.display = 'none';
+
+                                // Recharger la page pour refléter la modification
+                                window.location.reload();
+                            } else {
+                                alert("Erreur survenue lors de la mise a jour de l'offre");
+                                // alert(data.error);
+                                // window.location.reload();
+                            }
+                        })
+                        .catch((error) => {
+                            console.log("Erreur" + error);
+                            alert("Erreur survenue lors de ");
+                        });
                     });
+                } else {
+                    alert("Erreur survenue lors de la lecture de l'offre ou des fiches de poste");
+                    // alert(data.error);
+                    // window.location.reload();
                 }
             })
-            .catch(error => {
-                alert('Erreur lors de la suppression de l\'offre: ' + error.message); //MTODO
+            .catch((error) => {
+                console.log("Erreur" + error);
+
+                alert("Erreur survenue lors de la recuperatin de l'offre d'emploi");
+                // window.location.reload();
             });
+        }
+
+        function deleteoffer(num_offre) {
+            if (confirm("Êtes-vous sûr de vouloir supprimer cette offre ?")) {
+                var formData = {
+                    num_offre : num_offre,
+                };
+
+                fetch("/recruteur/gestionOffresRecruteur/" + num_offre, {
+                    method: 'DELETE',
+                    headers: {
+                        "content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+
+                    if(data.status === 'success') {
+                        alert("Offre d'emploi supprimee !");
+                        // alert(data.message);
+                        window.location.reload();
+                    } else {
+                        alert("Echec de la suppression de l'offre !");
+                        // alert(data.error);
+                        // window.location.reload();
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+
+                    alert('Erreur lors de la suppression de l\'offre');
+                    // window.location.reload();
+                });
+            }
         }
 
         function consultOffer(num) {

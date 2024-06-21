@@ -53,7 +53,7 @@
                             <tbody>
                                 <td><%= candidature.id_offre_demploi %></td>
                                 <td><%= candidature.id_candidat %></td>
-                                <td><%= candidature.date_candidature %></td>
+                                <td><%= candidature.date_candidature.toLocaleDateString('fr-FR') %></td>
                                 <td><%= candidature.statut_candidature %></td>
                             </tbody>
 

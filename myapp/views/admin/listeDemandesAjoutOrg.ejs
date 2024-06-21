@@ -71,7 +71,7 @@
                                 <td><%= demande.nom_org %></td>
                                 <td><%= demande.siege_social %></td>
                                 <td><%= demande.type_assos %></td>
-                                <td><%= demande.date_creation_demande %></td>
+                                <td><%= demande.date_creation_demande.toLocaleDateString('fr-FR') %></td>
                                 <td><%= demande.statut_demande %></td>
                                 <% if (demande.statut_demande === 'En attente') { %>
                                 <!-- TODO: s'assurer que les boutons s'affichent seulement pour les demande qui sont un statut 'En attente' -->
