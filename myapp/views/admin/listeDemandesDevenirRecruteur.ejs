@@ -42,7 +42,7 @@
 
             <div class="disposition_verticale">
 
-            <% if (demandes.length === 0) { %>
+            <% if (demandes.length > 0) { %>
                 <div class="tableau">
                     <div class="titre-tableau">
                         <h3> <%= title %> </h3>
@@ -51,7 +51,7 @@
                     <table border="1">
                         <thead>
                             <th>ID Demande</th>
-                            <thh>ID Candidat</th>
+                            <th>ID Candidat</th>
                             <th>ID Organisation</th>
                             <th>Nom Organisation</th>
                             <th>Raison</th>
