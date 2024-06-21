@@ -95,6 +95,25 @@ module.exports = {
             }
         });
     },
+    
+    updateUsingId: function(id_fichedeposte, intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, callback) {
+        let sql_query = "UPDATE ficheDePoste SET intitule = ?, id_organisation = ?, statut_poste = ?, resp_hierarch = ?, type_metier = ?, lieu_mission = ?, rythme = ?, salaire = ?, description = ? WHERE id_fichedeposte = ?";
+                
+        db.query(sql_query, [intitule, id_organisation, statut_poste, resp_hierarch, type_metier, lieu_mission, rythme, salaire, description, id_fichedeposte], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la mise a jour de ficheDePoste(id_fichedeposte=" + id_fichedeposte + "): " + err);
+                callback(false); // update failed
+            } else {
+                if(result.affectedRows === 1) {
+                    console.log("ficheDePoste(id_fichedeposte=" + id_fichedeposte + ") mise a jour avec succes. - (updateUsingId)");
+                    callback(true);
+                } else {
+                    console.log("Erreur lors de la mise a jour de ficheDePoste(id_fichedeposte=" + id_fichedeposte + "): aucune fiche de poste mise a jour / echec de la requete SQL. - (updateUsingId)");
+                    callback(false); // update failed
+                }
+            }
+        });
+    },
 
     delete: function (intitule, id_organisation, callback) {
         let sql_query = "DELETE FROM ficheDePoste WHERE intitule = ? and organisation = ?";
@@ -109,6 +128,25 @@ module.exports = {
                     callback(true); // delete succeeded
                 } else {
                     console.log("Erreur lors de la suppression de ficheDePoste (intitule=" + intitule + ", organisation=" + id_organisation + "): aucune fiche de poste supprimee / echec de la requete SQL. - (delete)");
+                    callback(false); // delete failed
+                }
+            }
+        });
+    },
+
+    deleteUsingId : function(id_fichedeposte, callback) {
+        let sql_query = "DELETE FROM ficheDePoste WHERE id_fichedeposte = ?";
+                
+        db.query(sql_query, [id_fichedeposte], function(err, result) {
+            if (err) {
+                console.log("Erreur lors de la suppression de ficheDePoste (id_fichedeposte=" + id_fichedeposte + "): " + err);
+                callback(false); // delete failed
+            } else {
+                if(result.affectedRows === 1) {
+                    console.log("ficheDePoste (id_fichedeposte=" + id_fichedeposte + ") supprimee avec succes. - (deleteUsingId)");
+                    callback(true); // delete succeeded
+                } else {
+                    console.log("Erreur lors de la suppression de ficheDePoste (id_fichedeposte=" + id_fichedeposte + "): aucune fiche de poste supprimee / echec de la requete SQL. - (deleteUsingId)");
                     callback(false); // delete failed
                 }
             }

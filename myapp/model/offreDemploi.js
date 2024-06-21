@@ -211,6 +211,27 @@ module.exports = {
             }
         });
     },
+
+    markOfferExpired: function(num_offre, callback) {
+        // marquer une offreDemploi comme expirée
+        const NEED_OFFER_STATE = "expiré"
+        let sql_query = "UPDATE offreDemploi SET etat= ? WHERE num= ?";
+
+        db.query(sql_query, [NEED_OFFER_STATE, num_offre], function (err, result) {
+            if (err) {
+                console.log("Erreur lors de l'expiration (markOfferExpired) de offreDemploi(num_offre=", num_offre, "): " + err);
+                callback(false); // mark offer expired failed
+            } else {
+                if (result.affectedRows === 1) {
+                    console.log("offreDemploi(num_offre=", num_offre, ") expiree avec succes. - (markOfferExpired)");
+                    callback(true); // mark offer expired succeeded
+                } else {
+                    console.log("Erreur lors de l'expiration de offreDemploi(num_offre=", num_offre, "): aucune offreDemploi trouvee / echec de la requete SQL. - (markOfferExpired)");
+                    callback(false); // mark offer expired failed
+                }
+            }
+        });
+    },
     
     publishOffer: function (num_offre, callback) {
         // publier une offreDemploi
