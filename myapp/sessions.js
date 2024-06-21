@@ -43,6 +43,17 @@ module.exports = {
                             console.log("Unknown role: " + role); // Should never happen
                         }
 
+                        if(role === "Administrateur") {
+                            session.homepage = "/admin/accueilAdmin";
+                        } else if (role === "Recruteur") {
+                            session.homepage = "/recruteur/accueilRecruteur";
+                        } else if (role === "Candidat") {
+                            session.homepage = "/candidat/accueilCandidat";
+                        } else {
+                            session.homepage = "/"
+                            console.log("Unknown role: " + role); // Should never happen
+                        }
+
                         session.save(function (err) {
                             console.log(err);
                         });
