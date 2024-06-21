@@ -7,14 +7,14 @@ module.exports = {
         
         db.query(sql_query, [id_fichedeposte, date_validite, indication, num_docs_req, etat, id_recruteur], function (err, result) {
             if (err) {
-                console.log("Erreur lors de la creation de offreDemploi(num=", id_fichedeposte, "): " + err);
+                console.log("Erreur lors de la creation de offreDemploi(id_fichedeposte=", id_fichedeposte, "): " + err);
                 callback(false);
             } else {
                 if (result.affectedRows === 1) {
-                    console.log("offreDemploi(num=", result.insertId, ") creee avec succes. - (create)");
+                    console.log("offreDemploi(id_fichedeposte=", result.insertId, ") creee avec succes. - (create)");
                     callback(true); // create offreDemploi succeeded
                 } else {
-                    console.log("Erreur lors de la creation de offreDemploi(num=", id_fichedeposte, "): aucune offreDemploi creee / echec de la requete SQL. - (create)");
+                    console.log("Erreur lors de la creation de offreDemploi(id_fichedeposte=", id_fichedeposte, "): aucune offreDemploi creee / echec de la requete SQL. - (create)");
                     callback(false);
                 }
             }
@@ -207,6 +207,27 @@ module.exports = {
                 } else {
                     console.log("Erreur lors de la verification de validite de offreDemploi(num_offre=", num_offre, "): aucune offreDemploi trouvee / echec de la requete SQL. - (isOfferValid)");
                     callback(false); // offreDemploi is invalid
+                }
+            }
+        });
+    },
+
+    markOfferExpired: function(num_offre, callback) {
+        // marquer une offreDemploi comme expirée
+        const NEED_OFFER_STATE = "expiré"
+        let sql_query = "UPDATE offreDemploi SET etat= ? WHERE num= ?";
+
+        db.query(sql_query, [NEED_OFFER_STATE, num_offre], function (err, result) {
+            if (err) {
+                console.log("Erreur lors de l'expiration (markOfferExpired) de offreDemploi(num_offre=", num_offre, "): " + err);
+                callback(false); // mark offer expired failed
+            } else {
+                if (result.affectedRows === 1) {
+                    console.log("offreDemploi(num_offre=", num_offre, ") expiree avec succes. - (markOfferExpired)");
+                    callback(true); // mark offer expired succeeded
+                } else {
+                    console.log("Erreur lors de l'expiration de offreDemploi(num_offre=", num_offre, "): aucune offreDemploi trouvee / echec de la requete SQL. - (markOfferExpired)");
+                    callback(false); // mark offer expired failed
                 }
             }
         });

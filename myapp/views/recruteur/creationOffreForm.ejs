@@ -5,6 +5,8 @@
     <meta charset="utf-8">
     <title>MT Rec - Formulaire de création d'une offre d'emploi</title>
     <link rel="stylesheet" href="/stylesheets/accueil.css">
+    <link rel="stylesheet" href="/stylesheets/formulaires.css">
+
     <!--
     <link rel="stylesheet" href="/stylesheets/connexion.css">
     <link rel="stylesheet" href="/stylesheets/formulaires.css">
@@ -46,9 +48,9 @@
                         <h3>Création d'une offre d'emploi</h3>
                     </div>
                     
-                    <form action="/recruteur/creationOffre/addOffer" method="post" id="offreDemploiForm">
-                        <label for="Numéro de l'offre">Nom de l'offre:</label>
-                        <select id="dropdown" name="dropdown">
+                    <form id="addOffreDemploiForm" action="/recruteur/creationOffre/addOffer" method="post">
+                        <label for="ficheDePoste">Choisissez la fiche de poste:</label>
+                        <select id="dropdown_IdFicheDePoste" name="dropdown_IdFicheDePoste" required>
                             <% fichesDePoste.forEach(fiche => { %>
                                 <option value="<%= fiche.id_fichedeposte %>"><%= fiche.intitule %></option>
                             <% }) %>
@@ -64,10 +66,13 @@
                         <input type="text" id="num_docs_req" name="num_docs_req" required><br>
                         
                         <label for="Etat">Etat:</label>
-                        <input type="text" id="etat" name="etat" required><br>
+                        <select id="dropdown_etatOffre" name="dropdown_etatOffre" required>
+                            <option value="non_publié">Non publiée</option>
+                            <option value="non_publiée">Publiée</option>
+                        </select>
                         
-                        <input type="submit" onclick="document.getElementById('offreDemploiForm').submit();" value="Soumettre">
-                        <input type="reset" value="Effacer">
+                        <input type="submit" id="submit" name="submit" value="Créer">
+                        <input type="reset" id="reset" name="reset" value="Effacer">
                     </form>
                     
                 </div>
@@ -107,22 +112,22 @@
     </footer>
 
     <script>
-        document.getElementById('offreDemploiForm').addEventListener('submit', function (event) {
+        document.getElementById('addOffreDemploiForm').addEventListener('submit', function (event) {
             event.preventDefault();  // Empêcher la soumission normale du formulaire
 
             // Récupérer les valeurs du formulaire
             var formData = {
-                num_offre: document.getElementById('num_offre').value,
-                id_fichedeposte: document.getElementById('dropdown').value,
+
+                id_fichedeposte: document.getElementById('dropdown_IdFicheDePoste').value,
                 date_validite: document.getElementById('date_validite').value,
                 indication: document.getElementById('indication').value,
                 num_docs_req: document.getElementById('num_docs_req').value,
-                etat: document.getElementById('etat').value,
-                recruteur: document.getElementById('recruteur').value,
+                etat: document.getElementById('dropdown_etatOffre').value,
             };
 
             // Envoi des données du formulaire en utilisant fetch API
-            fetch('/offreDemploi/addOffer', {
+
+            fetch('/recruteur/creationOffre/addOffer', {
                 method: "POST",
                 headers: {
                     "content-Type": "application/json",
@@ -131,14 +136,21 @@
             })
                 .then(response => response.json())
                 .then(data => {
-                    console.log('Success:', data);
-                    alert('offre d\'emploi enregistree avec succès!');
-                    window.location.href = '/offreDemploi';
+                    console.log(data);
 
+                    if(data.status === 'success') {
+                        alert("offre d\'emploi enregistree avec succès !");
+                        window.location.href = "/recruteur/gestionOffresRecruteur";
+                    } else {
+                        alert("Erreur survenue lors de l\'enregistrement de l\'offre d\'emploi.");
+                        // window.location.href = "/recruteur/gestionOffresRecruteur";
+                    }
                 })
                 .catch((error) => {
                     console.log('Error:', error);
-                    alert('Erreur lors de l\'enregistrement de l\'offre d\'emploi.');
+
+                    alert("Erreur lors de l\'enregistrement de l\'offre d\'emploi.");
+                    // window.location.href = "/recruteur/gestionOffresRecruteur";
                 });
         });
     </script>
