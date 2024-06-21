@@ -944,22 +944,22 @@ module.exports = {
 
     // TABLE DEMANDE_DEVENIR_RECRUTEUR : DemandeDevenirRecruteur
 
-    createDemandeDevenirRecruteur: function (id_utilisateur, id_organisation_cible, nom_organisation_cible,  raison, callback) {
+    createDemandeDevenirRecruteur: function (id_candidat, id_organisation_cible, nom_organisation_cible,  raison, callback) {
         // ajouter une nouvelle demande de devenir recruteur dans la BD
         const DEFAULT_STATUT_DEMANDE = "En attente";
         const date_creation_demande = new Date();
-        let sql_query = "INSERT INTO demande_devenir_recruteur (id_utilisateur, id_organisation_cible, nom_organisation_cible, raison, statut_demande, date_creation_demande) VALUES (?,?,?,?,?,?,?)";
+        let sql_query = "INSERT INTO demande_devenir_recruteur (id_candidat, id_organisation_cible, nom_organisation_cible, raison, statut_demande, date_creation_demande) VALUES (?,?,?,?,?,?)";
 
-        db.query(sql_query, [id_utilisateur, id_organisation_cible, nom_organisation_cible, raison, DEFAULT_STATUT_DEMANDE, date_creation_demande], function(err, result) {
+        db.query(sql_query, [id_candidat, id_organisation_cible, nom_organisation_cible, raison, DEFAULT_STATUT_DEMANDE, date_creation_demande], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la creation (createDemandeDevenirRecruteur) de demande de devenir recruteur(id_utilisateur=" + id_utilisateur + ", id_organisation_cible=" + id_organisation_cible + "): " + err);
+                console.log("Erreur lors de la creation (createDemandeDevenirRecruteur) de demande de devenir recruteur(id_candidat=" + id_candidat + ", id_organisation_cible=" + id_organisation_cible + "): " + err);
                 callback(false);
             } else {
                 if (result.affectedRows === 1) {
                     console.log("demande de devenir recruteur(id=", result.insertId, ") creee avec succes. - (createDemandeDevenirRecruteur)");
                     callback(true); // create demande succeeded
                 } else {
-                    console.log("Erreur lors de la creation de demande de devenir recruteur(id_utilisateur=" + id_utilisateur + ", id_organisation_cible=" + id_organisation_cible + "): aucune demande cree /echec de la requete SQL. - (createDemandeDevenirRecruteur)");
+                    console.log("Erreur lors de la creation de demande de devenir recruteur(id_candidat=" + id_candidat + ", id_organisation_cible=" + id_organisation_cible + "): aucune demande cree /echec de la requete SQL. - (createDemandeDevenirRecruteur)");
                     callback(false);
                 }
             }
@@ -1050,20 +1050,20 @@ module.exports = {
         });
     },
 
-    readallDemandeDevenirRecruteurForUtilisateur: function(id_utilisateur, callback) {
+    readallDemandeDevenirRecruteurForUtilisateur: function(id_candidat, callback) {
         // recuperer toutes les demandes de devenir recruteur pour un utilisateur depuis la BD
-        let sql_query = "SELECT * FROM demande_devenir_recruteur WHERE id_utilisateur= ?";
+        let sql_query = "SELECT * FROM demande_devenir_recruteur WHERE id_candidat= ?";
 
-        db.query(sql_query, [id_utilisateur], function(err, result) {
+        db.query(sql_query, [id_candidat], function(err, result) {
             if (err) {
-                console.log("Erreur lors de la lecture (readallDemandeDevenirRecruteurForUtilisateur) de demande de devenir recruteur pour un utilisateur(id_utilisateur=" + id_utilisateur + "): " + err);
+                console.log("Erreur lors de la lecture (readallDemandeDevenirRecruteurForUtilisateur) de demande de devenir recruteur pour un utilisateur(id_candidat=" + id_candidat + "): " + err);
                 callback(null);
             } else {
                 if (result.length > 0) {
-                    console.log("demandes de devenir recruteur pour un utilisateur(id_utilisateur=" + id_utilisateur + ") trouvees. - (readallDemandeDevenirRecruteurForUtilisateur)");
+                    console.log("demandes de devenir recruteur pour un utilisateur(id_candidat=" + id_candidat + ") trouvees. - (readallDemandeDevenirRecruteurForUtilisateur)");
                     callback(result);
                 } else {
-                    console.log("Erreur lors de la lecture de demande de devenir recruteur pour un utilisateur(id_utilisateur=" + id_utilisateur + "): aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirRecruteurForUtilisateur)");
+                    console.log("Erreur lors de la lecture de demande de devenir recruteur pour un utilisateur(id_candidat=" + id_candidat + "): aucune demande trouvee / echec de la requete SQL. - (readallDemandeDevenirRecruteurForUtilisateur)");
                     callback(null);
                 }
             }
@@ -1071,11 +1071,11 @@ module.exports = {
     },
 
 
-    updateDemandeDevenirRecruteur: function (id_demande, id_utilisateur, id_organisation_cible, nom_organisation_cible, raison, callback) {
+    updateDemandeDevenirRecruteur: function (id_demande, id_candidat, id_organisation_cible, nom_organisation_cible, raison, callback) {
         // mettre a jour une demande de devenir recruteur dans la BD
-        let sql_query = "UPDATE demande_devenir_recruteur SET id_utilisateur= ?, id_organisation_cible= ?, nom_organisation_cible= ?, raison= ? WHERE id_demande= ?";
+        let sql_query = "UPDATE demande_devenir_recruteur SET id_candidat= ?, id_organisation_cible= ?, nom_organisation_cible= ?, raison= ? WHERE id_demande= ?";
 
-        db.query(sql_query, [id_utilisateur, id_organisation_cible, nom_organisation_cible, raison, id_demande], function(err, result) {
+        db.query(sql_query, [id_candidat, id_organisation_cible, nom_organisation_cible, raison, id_demande], function(err, result) {
             if (err) {
                 console.log("Erreur lors de la mise a jour de demande de devenir recruteur(id_demande=" + id_demande + "): " + err);
                 callback(false); // update failed
